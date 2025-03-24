@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TableTab")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eec2a590a409807f319d044725fc639a9060673e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54aab6cc26ff42bc2a492bb114c0fc52df253600")]
 [assembly: System.Reflection.AssemblyProductAttribute("TableTab")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TableTab")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
