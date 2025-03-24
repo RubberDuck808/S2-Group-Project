@@ -8,23 +8,23 @@
     "net8.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Pepo's PC\\.nuget\\packages\\": {},
-    "D:\\VisualStudio\\SDK\\NuGetPackages": {}
+    "C:\\Users\\kkoyn\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\VisualStudio\\Projects\\TableTab\\s2-group-project\\TableTab\\TableTab\\TableTab.csproj",
+      "projectUniqueName": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\TableTab.csproj",
       "projectName": "TableTab",
-      "projectPath": "D:\\VisualStudio\\Projects\\TableTab\\s2-group-project\\TableTab\\TableTab\\TableTab.csproj",
-      "packagesPath": "C:\\Users\\Pepo's PC\\.nuget\\packages\\",
-      "outputPath": "D:\\VisualStudio\\Projects\\TableTab\\s2-group-project\\TableTab\\TableTab\\obj\\",
+      "projectPath": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\TableTab.csproj",
+      "packagesPath": "C:\\Users\\kkoyn\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "D:\\VisualStudio\\SDK\\NuGetPackages"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Pepo's PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\kkoyn\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -33,6 +33,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -49,9 +50,8 @@
       "restoreAuditProperties": {
         "enableAudit": "true",
         "auditLevel": "low",
-        "auditMode": "all"
-      },
-      "SdkAnalysisLevel": "9.0.100"
+        "auditMode": "direct"
+      }
     },
     "frameworks": {
       "net8.0": {
@@ -75,7 +75,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
