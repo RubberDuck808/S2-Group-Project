@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\TableTab.props" />
-</Project>
