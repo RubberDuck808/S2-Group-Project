@@ -1,4 +1,4 @@
-﻿namespace TableTab.Models.UI
+﻿namespace TableTab.Models
 {
     public class Admin
     {
