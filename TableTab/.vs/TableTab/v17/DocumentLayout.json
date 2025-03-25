@@ -1,7 +1,24 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\VisualStudio\\Projects\\TableTab\\s2-group-project\\TableTab\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\models\\ui\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\models\\ui\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\models\\ui\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\models\\ui\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\models\\ui\\chef.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\models\\ui\\chef.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\models\\ui\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\models\\ui\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,8 +26,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 9,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\User.cs",
+              "RelativeDocumentMoniker": "TableTab\\Models\\UI\\User.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\User.cs",
+              "RelativeToolTip": "TableTab\\Models\\UI\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-25T11:29:05.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Admin.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Admin.cs",
+              "RelativeDocumentMoniker": "TableTab\\Models\\UI\\Admin.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Admin.cs",
+              "RelativeToolTip": "TableTab\\Models\\UI\\Admin.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-25T11:28:57.241Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
@@ -34,6 +77,36 @@
             {
               "$type": "Bookmark",
               "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Chef.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Chef.cs",
+              "RelativeDocumentMoniker": "TableTab\\Models\\UI\\Chef.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Chef.cs",
+              "RelativeToolTip": "TableTab\\Models\\UI\\Chef.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-25T11:28:35.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Account.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Account.cs",
+              "RelativeDocumentMoniker": "TableTab\\Models\\UI\\Account.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Account.cs",
+              "RelativeToolTip": "TableTab\\Models\\UI\\Account.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-25T11:27:53.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             }
           ]
         },
