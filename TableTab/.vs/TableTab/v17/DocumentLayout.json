@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\kkoyn\\documents\\uni stuff\\semester 2\\tabletab\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\kkoyn\\documents\\uni stuff\\semester 2\\tabletab\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\kkoyn\\documents\\uni stuff\\semester 2\\tabletab\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\kkoyn\\documents\\uni stuff\\semester 2\\tabletab\\s2-group-project\\tabletab\\tabletab\\models\\restaurant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\models\\restaurant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -42,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -70,7 +82,46 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAA4AAAAwAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-31T09:05:12.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-31T09:03:03.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAABEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-31T09:02:48.408Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "SoldItems.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\SoldItems.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\SoldItems.cs",
@@ -82,7 +133,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "Order.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Order.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Order.cs",
@@ -94,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Status.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Status.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Status.cs",
@@ -106,7 +157,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Item.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Item.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Item.cs",
@@ -118,7 +169,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "Ingredient.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Ingredient.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Ingredient.cs",
@@ -130,7 +181,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "Menu.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Menu.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Menu.cs",
@@ -142,7 +193,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "Table.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Table.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Table.cs",
@@ -154,7 +205,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "Restaurant.cs",
               "DocumentMoniker": "C:\\Users\\kkoyn\\Documents\\Uni stuff\\Semester 2\\TableTab\\s2-group-project\\TableTab\\TableTab\\Models\\Restaurant.cs",
               "RelativeDocumentMoniker": "TableTab\\Models\\Restaurant.cs",
