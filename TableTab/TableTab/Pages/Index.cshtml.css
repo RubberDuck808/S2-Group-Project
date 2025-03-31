@@ -1,31 +1,58 @@
-﻿* {
+﻿/* Reset default box sizing */
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+/* Body styling */
+body {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100vh;
+    background-color: #f5f5f5;
     font-family: Arial, sans-serif;
 }
 
-body {
-    background-color: #f5f5f5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-
+/* Fixed header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: white;
+    z-index: 10;
 }
 
+/* Main content container */
 .screen {
     width: 100%;
-    max-width: 430px;
-    height: 100vh; 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 10px; 
-    overflow: hidden;
+    padding: 10px;
+    overflow: auto;
 }
 
+/* Container that holds all menu items */
+.menu-container {
+    display: flex;
+    flex-direction: column; /* Default: Items stacked vertically */
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+}
+
+/* Individual menu item */
+.menu-item {
+    width: 100%;
+    max-width: 430px; /* Default width for small screens */
+}
+
+/* Menu item styling */
 .big-container {
     background-color: #9C2D2F;
     padding: 15px;
@@ -36,10 +63,11 @@ body {
     align-items: center;
     text-align: center;
     width: 100%;
-    max-height: 95vh; 
+    max-height: 95vh;
     overflow-y: auto;
 }
 
+/* Menu image */
 .menu-img {
     width: 100%;
     max-width: 330px;
@@ -47,6 +75,7 @@ body {
     border-radius: 10px 10px 0 0;
 }
 
+/* First row containing item name and price */
 .first-row {
     display: flex;
     justify-content: space-between;
@@ -55,47 +84,88 @@ body {
     font-size: 16px;
 }
 
+/* Item description */
 .description {
     font-size: 14px;
     text-align: left;
     margin-top: 5px;
 }
 
+/* Tab buttons for Ingredients, Allergies, Nutrition */
 .details {
     display: flex;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
     flex-wrap: wrap;
     margin-top: 5px;
 }
 
     .details button {
         padding: 6px 10px;
-        font-size: 13px;
         color: white;
         border-radius: 5px;
         cursor: pointer;
         background-color: transparent;
-        border-style:none;
+        border: none;
     }
 
-
+/* Order button */
 .order-button {
     background-color: #AB844B;
     color: #FFFFFF;
+    border-radius: 20px;
     border: none;
     font-weight: bold;
-    width: 100%;
+    width: 75%;
     cursor: pointer;
+    margin-top: 11px;
 }
 
     .order-button:hover {
         color: antiquewhite;
     }
 
+/* Ingredient, Allergy, and Nutrition lists (hidden by default) */
+.detail-lists {
+    display: none;
+    margin-top: 15px;
+}
+
+.information {
+    margin-top: 15px;
+}
+
+hr {
+    margin: 5px;
+    opacity: 1;
+    height: 1px;
+}
+
+/* Unordered list styling */
+ul {
+    padding-left: 5px;
+    margin-bottom: 0;
+}
+
+li {
+    list-style-type: none;
+    text-align: left;
+}
+
+/* Responsive styles for tablets (≥ 768px) */
 @media (min-width: 768px) {
     .screen {
         max-width: 600px;
+    }
+
+    .menu-container {
+        flex-direction: row; /* Display items in a row */
+        flex-wrap: wrap; /* Wrap if too many items */
+        justify-content: center; /* Center the items */
+    }
+
+    .menu-item {
+        max-width: 300px; /* Reduce width for better fit */
     }
 
     .big-container {
@@ -107,21 +177,21 @@ body {
     }
 }
 
+/* Responsive styles for desktops (≥ 1024px) */
 @media (min-width: 1024px) {
     .screen {
         max-width: 800px;
     }
 
+    .menu-container {
+        justify-content: space-around; /* Spread items evenly */
+    }
+
+    .menu-item {
+        max-width: 250px; /* Reduce width for even layout */
+    }
+
     .big-container {
         padding: 25px;
     }
-}
-
-li {
-    list-style-type: none;
-    text-align:left;
-}
-
-.detail-lists {
-    display: none;
 }
