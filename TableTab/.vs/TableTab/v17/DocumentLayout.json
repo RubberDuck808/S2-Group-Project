@@ -1,7 +1,44 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\VisualStudio\\Projects\\TableTab\\s2-group-project\\TableTab\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\basket.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\basket.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\basket.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\basket.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\wwwroot\\favicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\wwwroot\\favicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\source\\repos\\s2-group-project\\tabletab\\tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,41 +46,120 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Basket.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.css",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Basket.cshtml.css",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.css",
+              "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-03-28T18:01:09.677Z",
+              "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Basket.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Basket.cshtml.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-28T17:59:49.991Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Basket.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Basket.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-28T17:58:06.418Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-28T13:39:14.545Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
-            }
-          ]
-        },
-        {
-          "DockedWidth": 70,
-          "SelectedChildIndex": -1,
-          "Children": [
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\_ViewImports.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-28T13:39:12.54Z"
+            },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-28T13:39:09.419Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "favicon.ico - Icon [32x32, 32 bit, BMP]",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\wwwroot\\favicon.ico",
+              "RelativeDocumentMoniker": "TableTab\\wwwroot\\favicon.ico",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\wwwroot\\favicon.ico - Icon [32x32, 32 bit, BMP]",
+              "RelativeToolTip": "TableTab\\wwwroot\\favicon.ico - Icon [32x32, 32 bit, BMP]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
+              "WhenOpened": "2025-03-28T13:38:59.759Z",
+              "EditorCaption": " - Icon [32x32, 32 bit, BMP]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAABcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-25T12:56:50.411Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "TableTab\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "TableTab\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-03-25T12:56:27.92Z"
             }
           ]
         }

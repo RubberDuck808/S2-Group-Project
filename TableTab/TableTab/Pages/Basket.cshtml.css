@@ -1,0 +1,74 @@
+﻿@page
+
+@model TableTap.Pages.BasketModel <style> body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.basket-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    text-align: center;
+}
+
+.basket-header {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.basket-items p {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.total-table {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    color: white;
+}
+
+.btn-primary {
+    background-color: #388e3c;
+}
+
+.btn-secondary {
+    background-color: #2590fb;
+}
+
+</style >
+
+<div class="basket-container" >
+<div class="basket-header" > Basket Items</div >
+<div class="basket-items" >
+<!-- Replace item details with dashes -->
+@for (int i = 0; i < 6; i++) {
+    <p>---</p>
+}
+
+</div >
+<p class="total-table" > Total: ---</p >
+<p class="total-table" > Table number: ---</p >
+<a href="#" class="btn btn-primary" > Order Now</a >
+<a href="#" class="btn btn-secondary" > Pay Table Bill</a >
+</div >
