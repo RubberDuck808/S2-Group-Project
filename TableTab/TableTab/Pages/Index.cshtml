@@ -6,7 +6,6 @@
 
 <div class="screen">
     <div class="menu-container">
-        <!-- Added this wrapper -->
         @foreach (var item in Model.MenuItems)
         {
             <div class="menu-item p-3">
@@ -22,16 +21,16 @@
                         <p class="description">@item.Description</p>
 
                         <div class="details">
-                            <button class="tab-content" id="ingredients-@item.Id"
-                                    onclick="showTab('ingredients-@item.Id')">
+                            <button class="tab-content" id="btn-ingredients-@item.Id"
+                                    onclick="showTab('ingredients-@item.Id', 'btn-ingredients-@item.Id')">
                                 Ingredients
                             </button>
-                            <button class="tab-content" id="allergies-@item.Id"
-                                    onclick="showTab('allergies-@item.Id')">
+                            <button class="tab-content" id="btn-allergies-@item.Id"
+                                    onclick="showTab('allergies-@item.Id', 'btn-allergies-@item.Id')">
                                 Allergies
                             </button>
-                            <button class="tab-content" id="nutrition-@item.Id"
-                                    onclick="showTab('nutrition-@item.Id')">
+                            <button class="tab-content" id="btn-nutrition-@item.Id"
+                                    onclick="showTab('nutrition-@item.Id', 'btn-nutrition-@item.Id')">
                                 Nutrition
                             </button>
                         </div>
@@ -77,39 +76,27 @@
 </div>
 
 
+
 <script>
-    function showTab(tabId) {
+     function showTab(tabId, buttonId) {
+        let tab = document.getElementById(tabId);
+        let button = document.getElementById(buttonId);
         let allDetails = document.querySelectorAll('.detail-lists');
-        let tabButtons = document.querySelectorAll('.tab-content');
-         allDetails.forEach(detail => {
-        if (detail.id === tabId) {
-            if (detail.style.display === 'block') {
-                detail.style.display = 'none';
-            } else {
-                detail.style.display = 'block';
-            }
-        } else {
-            detail.style.display = 'none';
-        }
-    });
+        let allButtons = document.querySelectorAll('.tab-content');
 
-        tabButtons.forEach(button => {
-        if (button.id === tabId) {
-            if (document.getElementById(tabId).style.display === 'block') {
-                button.style.textDecoration = 'underline';
-            } else {
-                button.style.textDecoration = 'none';
-            }
-        } else {
-            button.style.textDecoration = 'none';
-        }
-    });
+        let isActive = tab.style.display === 'block';
 
-        tabContent.forEach(content => {
-        if (content.id === tabId) {
-                content.style.textDecoration = 'underline';
-            } else {
-                content.style.textDecoration = 'none';
-            }});
+        // Hide all detail sections and remove underline from all buttons
+        allDetails.forEach(detail => detail.style.display = 'none');
+        allButtons.forEach(btn => btn.style.textDecoration = 'none');
+
+        // Toggle visibility and underline
+        if (isActive) {
+            tab.style.display = 'none'; // Keep the details visible
+            button.style.textDecoration = 'none'; // Remove underline
+        } else {
+            tab.style.display = 'block'; // Show the selected details
+            button.style.textDecoration = 'underline'; // Underline the button
+        }
     }
 </script>
