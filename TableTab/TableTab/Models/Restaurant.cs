@@ -6,7 +6,7 @@
         string name;
         string location;
         string contact;
-        user user;
+        User user;
 
         public Restaurant (int id, string name, string location, string contact, User user)
         {
