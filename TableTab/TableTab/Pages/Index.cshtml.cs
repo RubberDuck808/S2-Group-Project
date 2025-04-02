@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
-using TableTab.Models;
-using TableTab.Services;
 
 namespace TableTab.Pages
 {
@@ -15,8 +13,17 @@ namespace TableTab.Pages
         }
         public void OnGet()
         {
-            var menuService = new MenuService();
-            MenuItems = menuService.GetMenuItems();
         }
+
+
+        public void OnPost() 
+        {
+
+        }
+    }
+
+    public class MenuItem
+    {
+
     }
 }
