@@ -2,8 +2,10 @@
 
 namespace TableTab.Services
 {
+    
     public class MenuService
     {
+        
         public List<MenuItem> GetMenuItems()
         {
             return new List<MenuItem>

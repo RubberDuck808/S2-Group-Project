@@ -1,11 +1,12 @@
-﻿namespace TableTab.Models
+﻿using System.Net;
+
+namespace TableTab.Models
 {
     public class Account
     {
         private string name;
         private string password;
         private string email;
-
 
         public void ChangeName(string newName)
         {

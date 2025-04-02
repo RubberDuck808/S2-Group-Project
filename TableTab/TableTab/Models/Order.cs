@@ -8,7 +8,6 @@
         User user;
         DateTime orderdate;
         Status status;
-
         public Order(int id, double totalprice, Table table, User user, DateTime orderdate, Status status)
         {
             this.id = id;
