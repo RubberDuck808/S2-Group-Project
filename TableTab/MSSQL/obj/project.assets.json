@@ -3555,23 +3555,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Pepo's PC\\.nuget\\packages\\": {},
-    "D:\\VisualStudio\\SDK\\NuGetPackages": {}
+    "C:\\Users\\ACER\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\MSSQL.csproj",
+      "projectUniqueName": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\MSSQL\\MSSQL.csproj",
       "projectName": "MSSQL",
-      "projectPath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\MSSQL.csproj",
-      "packagesPath": "C:\\Users\\Pepo's PC\\.nuget\\packages\\",
-      "outputPath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\obj\\",
+      "projectPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\MSSQL\\MSSQL.csproj",
+      "packagesPath": "C:\\Users\\ACER\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\MSSQL\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "D:\\VisualStudio\\SDK\\NuGetPackages"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Pepo's PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\ACER\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3580,14 +3580,15 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Models.csproj": {
-              "projectPath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Models.csproj"
+            "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Models\\Models.csproj": {
+              "projectPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Models\\Models.csproj"
             }
           }
         }
@@ -3600,9 +3601,9 @@
       "restoreAuditProperties": {
         "enableAudit": "true",
         "auditLevel": "low",
-        "auditMode": "all"
+        "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.100"
+      "SdkAnalysisLevel": "9.0.200"
     },
     "frameworks": {
       "net8.0": {
@@ -3628,25 +3629,31 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[8.0.13, 8.0.13]"
+          },
+          {
+            "name": "Microsoft.Net.Sdk.Compilers.Toolset",
+            "version": "[9.0.200, 9.0.200]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[8.0.13, 8.0.13]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[8.0.13, 8.0.13]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.100/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8",
-      "libraryId": "SixLabors.ImageSharp",
-      "targetGraphs": [
-        "net8.0"
-      ]
-    }
-  ]
+  }
 }

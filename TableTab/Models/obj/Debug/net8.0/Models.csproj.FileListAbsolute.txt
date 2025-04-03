@@ -25,3 +25,4 @@ D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Models\obj\Debug\n
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Models\obj\Debug\net8.0\refint\Models.dll
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Models\obj\Debug\net8.0\Models.pdb
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Models\obj\Debug\net8.0\ref\Models.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.csproj.AssemblyReference.cache

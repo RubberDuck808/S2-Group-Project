@@ -1,6 +1,51 @@
 ﻿namespace TableTab.Models
 {
-    public class User
+    public class User : Account 
     {
+        
+         // load existing user from database
+        public User(int id, string name, string email, string passwordHash)
+            : base(id, name, email, passwordHash, "User") // Calls Account constructor
+        {
+            
+        }
+
+       
+        // calls the base Account constructor, setting the role to "User".
+        public User(string name, string email) 
+            : base(name, email, "User") // Calls Account constructor
+        {
+            
+        }
+
+       
+
+       
+        public void PlaceOrder(List<OrderItem> items) // Needs OrderItem class...
+        {
+        
+
+            Console.WriteLine("User action: Placing a new order for user " + this.Email);
+        }
+
+        // Method for a user to view their past orders.
+
+        public List<Order> ViewOrderHistory() 
+        {
+            
+            Console.WriteLine("User action: Viewing order history for user " + this.Email);
+            // Return an empty list for now as a placeholder.
+            return new List<Order>();
+        }
+
+       
+        public void UpdateProfile(string newName, string newEmail)
+        {
+            Console.WriteLine("User action: Updating profile for user " + this.Email);
+            base.ChangeName(newName);  // Calls the ChangeName method from the Account base class
+            base.ChangeEmail(newEmail); // Calls the ChangeEmail method from the Account base class
+                                        // TODO: Add logic elsewhere to actually save these changes to the database.
+        }
+
     }
 }
