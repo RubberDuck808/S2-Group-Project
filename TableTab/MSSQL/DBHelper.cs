@@ -12,6 +12,16 @@ namespace TableTab.Data
             _connection = configuration.GetConnectionString("DefaultConnection");
         }
 
+        public bool AddAccount(Account newAccount, string plainPassword) // placeholder
+        {
+            throw new NotImplementedException();
+        }
+
+        public Account GetAccountByEmail(string email) // placeholder
+        {
+            throw new NotImplementedException();
+        }
+
         public List<object> GetMenuItemsWithQRCode(string qrcode)
         {
             List<object> result = new List<object>();
@@ -30,7 +40,7 @@ namespace TableTab.Data
 
                     while (reader.Read())
                     {
-                        Restaurant restaurant = new Restaurant((int)(reader.GetInt32(reader.GetOrdinal("restaurant_id"))), reader.GetString(reader.GetOrdinal("restaurant_name")), reader.GetString(reader.GetOrdinal("location")), reader.GetString(reader.GetOrdinal("contact")), new User());
+                        Restaurant restaurant = new Restaurant((int)(reader.GetInt32(reader.GetOrdinal("restaurant_id"))), reader.GetString(reader.GetOrdinal("restaurant_name")), reader.GetString(reader.GetOrdinal("location")), reader.GetString(reader.GetOrdinal("contact")), new User()); // fix the paremeters, doesnt work if not specificed.
                         /*{
                             RestaurantId = reader.GetInt32(reader.GetOrdinal("restaurant_id")),
                             Name = reader.GetString(reader.GetOrdinal("restaurant_name")),
@@ -83,6 +93,11 @@ namespace TableTab.Data
                 }
             }
             return result;
+        }
+
+        public Account GetMenuItemsWithQRCode() // PLACEHOLDER!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        {
+            throw new NotImplementedException();
         }
     }
 }

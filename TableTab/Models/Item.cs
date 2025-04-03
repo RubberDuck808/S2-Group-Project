@@ -2,9 +2,9 @@
 {
     public class Item
     {
-        int id;
+        public int id { get; private set; }
         Menu menu;
-        string name;
+        public string name { get; private set; }
         string description;
         double price;
         string category;

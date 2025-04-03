@@ -39,6 +39,11 @@ namespace TableTab.Models
             // PasswordHash will be set later using SetPasswordHash
         }
 
+
+        protected Account()
+        {
+
+        }
         // Method used internally to set the password hash after hashing it // probably better implementation elsewhere
         internal void SetPasswordHash(string hashedPassword)
         {

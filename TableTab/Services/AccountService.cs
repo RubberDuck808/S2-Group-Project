@@ -14,7 +14,7 @@ namespace TableTab.Services
     // It depends on DBHelper for data access and PasswordHelper for hashing.
     public class AccountService // Will need interface : public class AccountService : IAccountService
     {
-        // Dependency on the Data Access Layer (DBHelper)
+       
         private readonly DBHelper _dbHelper;
 
         // Constructor where dependencies are injected.
@@ -36,7 +36,8 @@ namespace TableTab.Services
             }
 
             // Ask DBHelper to find the account by email. TODO : Implement this 
-            Account account = _dbHelper.GetAccountByEmail(email);
+
+            Account account = _dbHelper.GetMenuItemsWithQRCode();  //_dbHelper.GetAccountByEmail(email);
 
             if (account == null)
             {
@@ -61,11 +62,11 @@ namespace TableTab.Services
         }
 
         // Registers a standard User account.
-        // Returns true if successful, false otherwise.
+       
 
         public bool RegisterUser(string name, string email, string plainPassword)
         {
-            // Call the common registration logic, specifying the role.
+            
             return RegisterAccountInternal(name, email, plainPassword, "User");
         }
 
@@ -73,7 +74,7 @@ namespace TableTab.Services
         
         public bool RegisterChef(string name, string email, string plainPassword)
         {
-            // Call the common registration logic, specifying the role.
+            
             return RegisterAccountInternal(name, email, plainPassword, "Chef");
         }
 
@@ -81,12 +82,12 @@ namespace TableTab.Services
         
         public bool RegisterAdmin(string name, string email, string plainPassword)
         {
-            // Call the common registration logic, specifying the role.
+            
             return RegisterAccountInternal(name, email, plainPassword, "Admin");
         }
 
 
-       // registration helper
+       // registration helper, probably will need to implement this elsewhere
         private bool RegisterAccountInternal(string name, string email, string plainPassword, string role)
         {
             
@@ -97,15 +98,15 @@ namespace TableTab.Services
             }
             
 
-            // 2. Check if the email is already used by asking DBHelper.
-            Account existingAccount = _dbHelper.GetAccountByEmail(email);
+            // Check if the email is already used by asking DBHelper.
+            Account existingAccount = _dbHelper.GetAccountByEmail(email); // placeholder implemented
             if (existingAccount != null)
             {
                 Console.WriteLine("Registration Info: Email '" + email + "' is already in use.");
                 return false; // Email already exists
             }
 
-            // 3. Create the right type of Account object based on the role.
+            // Create the right type of Account object based on the role.
             Account newAccount = null; // Start with null
            
             if (string.Equals(role, "User", StringComparison.OrdinalIgnoreCase))
@@ -122,12 +123,12 @@ namespace TableTab.Services
             }
             else
             {
-                // This case should ideally not be reached if called from public methods.
+                // This case should NOT be reached if called from public methods.
                 Console.WriteLine("Registration Error: Invalid role '" + role + "' specified internally.");
                 return false;
             }
 
-            // 4. Ask DBHelper to add the account.
+            // Ask DBHelper to add the account.
             // The DBHelper's AddAccount method is responsible for calling PasswordHelper to hash the password.
             bool wasSuccessful = _dbHelper.AddAccount(newAccount, plainPassword);
 

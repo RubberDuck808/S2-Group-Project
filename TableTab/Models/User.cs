@@ -11,22 +11,26 @@
         }
 
        
-        // calls the base Account constructor, setting the role to "User".
+        // 
         public User(string name, string email) 
             : base(name, email, "User") // Calls Account constructor
         {
             
         }
 
+        public User() // parameterless, check dbhelper
+        {
+            
+        }
        
 
-       
-        public void PlaceOrder(List<OrderItem> items) // Needs OrderItem class...
+       // place order method... WIP
+      /*  public void PlaceOrder(List<Order> items) // Needs OrderItem class...
         {
         
 
             Console.WriteLine("User action: Placing a new order for user " + this.Email);
-        }
+        }*/
 
         // Method for a user to view their past orders.
 

@@ -36,3 +36,11 @@ D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Services\obj\Debug
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Services\obj\Debug\net8.0\refint\Services.dll
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Services\obj\Debug\net8.0\Services.pdb
 D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\Services\obj\Debug\net8.0\ref\Services.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\DTO.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\Helpers.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\Interfaces.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\MSSQL.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\DTO.pdb
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\Helpers.pdb
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\Interfaces.pdb
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Services\bin\Debug\net8.0\MSSQL.pdb
