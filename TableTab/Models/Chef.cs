@@ -1,6 +1,6 @@
 ﻿namespace TableTab.Models
 {
-    public class Chef
+    public class Chef:Account
     {
 
         public void BuyIngridients()

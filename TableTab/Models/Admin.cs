@@ -1,6 +1,6 @@
 ﻿namespace TableTab.Models
 {
-    public class Admin
+    public class Admin:Account
     {
         public void AddChef(Chef chef)
         {

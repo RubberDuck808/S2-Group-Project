@@ -7,6 +7,10 @@
         string name;
         double quantity;
 
+        public Ingredient()
+        {
+
+        }
         public Ingredient(int id, Restaurant restuarant, string name, double quantity)
         {
             this.id = id;

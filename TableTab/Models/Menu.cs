@@ -9,7 +9,9 @@ namespace TableTab.Models
         string name;
         string description;
 
-        public Menu(int id, Restaurant restaurant, string name, string description, DateTime startime, DateTime endtime)
+        public int Id { get; }
+
+        public Menu(int id, Restaurant restaurant, string name, string description)
         {
             this.id = id;
             this.restaurant = restaurant;

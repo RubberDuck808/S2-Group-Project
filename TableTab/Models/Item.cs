@@ -18,7 +18,7 @@
         Status status;
 
         public Item (int id, Menu menu, string name, string desc, double price, string category, string imageurl, bool availability,
-            double calories, double protein, double carbohydrates, double fats, List<Ingredient> ingredients, Status status)
+            double calories, double protein, double carbohydrates, double fats, List<Ingredient> ingredients)
         {
             this.id = id;
             this.menu = menu;

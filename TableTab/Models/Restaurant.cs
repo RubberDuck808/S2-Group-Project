@@ -7,7 +7,7 @@
         string location;
         string contact;
         User user;
-
+        public int Id { get; }
         public Restaurant (int id, string name, string location, string contact, User user)
         {
             this.id = id;

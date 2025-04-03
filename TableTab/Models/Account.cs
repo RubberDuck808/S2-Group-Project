@@ -2,11 +2,11 @@
 
 namespace TableTab.Models
 {
-    public class Account
+    public abstract class Account
     {
-        private string name;
-        private string password;
-        private string email;
+        string name;
+        string password;
+        string email;
 
         public void ChangeName(string newName)
         {
