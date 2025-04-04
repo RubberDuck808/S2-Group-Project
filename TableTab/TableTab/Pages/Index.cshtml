@@ -4,7 +4,57 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-page="menu">
+    <div class="menu-container">
+
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Sushi & Sashimi</div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Noodles</div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Rice Dishes</div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Dim Sum</div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Curry & Soups</div>
+            </div>
+        </div>
+        <div class="menu-item">
+            <div class="menu-card">
+                <div class="menu-image-placeholder"></div>
+                <div class="menu-title">Desserts</div>
+            </div>
+        </div>
+    </div>
+
+
+    @* You don't have to reset browser cache *@
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

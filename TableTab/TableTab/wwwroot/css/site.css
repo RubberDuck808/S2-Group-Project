@@ -1,45 +1,110 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
+/* Base Styles */
 
 html {
-  position: relative;
-  min-height: 100%;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Menu Styles */
+
+.menu-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 10px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    background-color: #fff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.menu-container::-webkit-scrollbar {
+    display: none;
+}
+
+.menu-item {
+    display: inline-block;
+    width: 120px;
+    margin: 0 10px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.menu-card {
+    background-color: #ab844b;
+    border-radius: 10px;
+    padding: 10px;
+    height: 120px;
+    position: relative;
+}
+
+.menu-image-placeholder {
+    width: 100px;
+    height: 80px;
+    background-color: white;
+    border-radius: 5px;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+.menu-title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12px;
+    margin-top: 8px;
+    max-width: 100px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
 
-/*Navbar section*/
+/* Navbar Styles */
+
 
 .navbar-custom {
     background-color: #9C2D2F;
-    min-height: 85px;
+    min-height: 70px;
+    padding: 0.5rem 1rem;
     display: flex;
     justify-content: space-between;
-    width: 100%;
     align-items: center;
 }
 
-.logo-icon{
-    height: 50px;
-    width: 120px;
+.logo-icon {
+    height: 35px;
+    width: auto;
+    max-width: 120px;
 }
 
-.basket-icon{
-    height: 50px;
-    width: 50px;
+.basket-icon {
+    height: 40px;
+    width: 40px;
+}
+
+@media (min-width: 768px) {
+    .navbar-custom {
+        min-height: 85px;
+    }
+
+    .logo-icon {
+        height: 40px;
+        max-width: 150px;
+    }
+
+    .basket-icon {
+        height: 50px;
+        width: 50px;
+    }
 }
