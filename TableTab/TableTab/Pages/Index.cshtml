@@ -1,10 +1,115 @@
-﻿@page
+﻿@page "/"
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Menu";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="screen">
+    <div class="menu-container">
+        <!-- Added this wrapper -->
+        @foreach (var item in Model.MenuItems)
+        {
+            <div class="menu-item p-3">
+                <div class="big-container">
+                    <img src="@item.ImageUrl" class="menu-img" alt="@item.Name">
+
+                    <div class="information">
+                        <div class="first-row">
+                            <p class="item-name">@item.Name</p>
+                            <p class="item-price">$@item.Price</p>
+                        </div>
+
+                        <p class="description">@item.Description</p>
+
+                        <div class="details">
+                            <button class="tab-content" id="ingredients-@item.Id"
+                                    onclick="showTab('ingredients-@item.Id')">
+                                Ingredients
+                            </button>
+                            <button class="tab-content" id="allergies-@item.Id"
+                                    onclick="showTab('allergies-@item.Id')">
+                                Allergies
+                            </button>
+                            <button class="tab-content" id="nutrition-@item.Id"
+                                    onclick="showTab('nutrition-@item.Id')">
+                                Nutrition
+                            </button>
+                        </div>
+
+                        <hr />
+
+                        <div id="ingredients-@item.Id" class="detail-lists">
+                            <h6>Ingredients</h6>
+                            <ul>
+                                @foreach (var ingredient in item.Ingredients)
+                                {
+                                    <li>@ingredient</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div id="allergies-@item.Id" class="detail-lists">
+                            <h6>Allergies</h6>
+                            <ul>
+                                @foreach (var allergy in item.Allergies)
+                                {
+                                    <li>@allergy</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div id="nutrition-@item.Id" class="detail-lists">
+                            <h6>Nutrition</h6>
+                            <ul>
+                                @foreach (var nutrition in item.Nutrition)
+                                {
+                                    <li>@nutrition</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <button class="order-button">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 </div>
+
+
+<script>
+    function showTab(tabId) {
+        let allDetails = document.querySelectorAll('.detail-lists');
+        let tabButtons = document.querySelectorAll('.tab-content');
+         allDetails.forEach(detail => {
+        if (detail.id === tabId) {
+            if (detail.style.display === 'block') {
+                detail.style.display = 'none';
+            } else {
+                detail.style.display = 'block';
+            }
+        } else {
+            detail.style.display = 'none';
+        }
+    });
+
+        tabButtons.forEach(button => {
+        if (button.id === tabId) {
+            if (document.getElementById(tabId).style.display === 'block') {
+                button.style.textDecoration = 'underline';
+            } else {
+                button.style.textDecoration = 'none';
+            }
+        } else {
+            button.style.textDecoration = 'none';
+        }
+    });
+
+        tabContent.forEach(content => {
+        if (content.id === tabId) {
+                content.style.textDecoration = 'underline';
+            } else {
+                content.style.textDecoration = 'none';
+            }});
+    }
+</script>

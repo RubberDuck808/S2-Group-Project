@@ -17,9 +17,9 @@ namespace TableTab.Pages
             // Mock data for the basket items (simulating the content)
             BasketItems = new List<BasketItem>
             {
-                new BasketItem { Name = "Sushi Platter", Quantity = 2, Price = 12.99m },
-                new BasketItem { Name = "Tempura", Quantity = 1, Price = 8.50m },
-                new BasketItem { Name = "Miso Soup", Quantity = 3, Price = 4.25m }
+              //  new BasketItem { Name = "Sushi Platter", Quantity = 2, Price = 12.99m },
+               // new BasketItem { Name = "Tempura", Quantity = 1, Price = 8.50m },
+               // new BasketItem { Name = "Miso Soup", Quantity = 3, Price = 4.25m }
             };
 
             // Calculate the total price based on the mock data
@@ -30,7 +30,7 @@ namespace TableTab.Pages
             }
 
             // Set a mock table number
-            TableNumber = 5; // Example table number for testing
+            //TableNumber = 5; // Example table number for testing
         }
 
         public class BasketItem

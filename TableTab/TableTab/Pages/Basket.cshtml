@@ -1,6 +1,10 @@
 ﻿@page
 @model TableTab.Pages.BasketModel
+@{
+    ViewData["BodyClass"] = "hide-navbar"; // This will apply CSS only for this page
+}
 <div class="basket">
+    <h2 class="basket-title">Basket</h2>
     <div class="basket-items">
         <!-- Loop through basket items and display placeholders (dashes) -->
         <p class="sushi-platter">
@@ -29,14 +33,16 @@
 
     <div class="order-now-button">
         <!-- This could be a button or link for submitting the order -->
-        <a href="#" class="btn btn-primary">Order Now</a>
+        <button id="orderNowButton" class="btn btn-primary">Order Now</button>
+        <p id="orderMessage" class="order-message" style="display: none; text-align: center; font-weight: bold;"></p>
+
     </div>
 
     <div class="pay-bill-button">
-        <!-- Pay Bill link/button -->
-        <a href="#" class="btn btn-secondary">Pay Table Bill</a>
+        <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a>
     </div>
 
     <p class="final-message">This ends your stay at the restaurant</p>
+    
 </div>
 
