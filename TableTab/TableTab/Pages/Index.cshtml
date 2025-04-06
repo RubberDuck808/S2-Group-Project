@@ -4,100 +4,107 @@
     ViewData["Title"] = "Menu";
 }
 
-<div class="screen">
-    <div class="menu-container">
-        <!-- Added this wrapper -->
-            <div class="menu-item p-3">
-                <div class="big-container">
-                    <img src="" class="menu-img" alt="">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-page="menu">
 
-                    <div class="information">
-                        <div class="first-row">
-                            <p class="item-name"></p>
-                            <p class="item-price"></p>
-                        </div>
+    <div class="screen">
 
-                        <p class="description"></p>
-
-                        <div class="details">
-                            <button class="tab-content" id=""
-                                    onclick="showTab('')">
-                                Ingredients
-                            </button>
-                            <button class="tab-content" id=""
-                                    onclick="showTab('')">
-                                Allergies
-                            </button>
-                            <button class="tab-content" id=""
-                                    onclick="showTab('')">
-                                Nutrition
-                            </button>
-                        </div>
-
-                        <hr />
-
-                        <div id="" class="detail-lists">
-                            <h6>Ingredients</h6>
-                            <ul>
-                            
-                            </ul>
-                        </div>
-
-                        <div id="" class="detail-lists">
-                            <h6>Allergies</h6>
-                            <ul>
-                           
-                            </ul>
-                        </div>
-
-                        <div id="nutrition-" class="detail-lists">
-                            <h6>Nutrition</h6>
-                            <ul>
-                              
-                            </ul>
-                        </div>
-
-                        <button class="order-button">Add to Order</button>
-                    </div>
+        <!-- Scrollable category container -->
+        <div class="scroll-container">
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Sushi & Sashimi</div>
                 </div>
             </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Noodles</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Rice Dishes</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Dim Sum</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Curry & Soups</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Desserts</div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
 
+    <div class="menu-container">
+        <!-- Example menu items (can be dynamic or static depending on your use case) -->
+        <div class="menu-item">
+            <div class="big-container">
+                <img src="your_image.jpg" class="menu-img" alt="Menu Item">
+                <div class="information">
+                    <div class="first-row">
+                        <p class="item-name">Item Name</p>
+                        <p class="item-price">$10.00</p>
+                    </div>
+                    <p class="description">A short description of the item.</p>
+                    <div class="details">
+                        <button class="tab-content" onclick="showTab('ingredients')">Ingredients</button>
+                        <button class="tab-content" onclick="showTab('allergies')">Allergies</button>
+                        <button class="tab-content" onclick="showTab('nutrition')">Nutrition</button>
+                    </div>
 
-<script>
-    function showTab(tabId) {
-        let allDetails = document.querySelectorAll('.detail-lists');
-        let tabButtons = document.querySelectorAll('.tab-content');
-         allDetails.forEach(detail => {
-        if (detail.id === tabId) {
-            if (detail.style.display === 'block') {
-                detail.style.display = 'none';
-            } else {
-                detail.style.display = 'block';
-            }
-        } else {
-            detail.style.display = 'none';
-        }
-    });
+                    <hr />
 
-        tabButtons.forEach(button => {
-        if (button.id === tabId) {
-            if (document.getElementById(tabId).style.display === 'block') {
-                button.style.textDecoration = 'underline';
-            } else {
-                button.style.textDecoration = 'none';
-            }
-        } else {
-            button.style.textDecoration = 'none';
-        }
-    });
+                    <div id="ingredients" class="detail-lists">
+                        <h6>Ingredients</h6>
+                        <ul>
+                            <li>Item 1</li>
+                            <li>Item 2</li>
+                        </ul>
+                    </div>
 
-        tabContent.forEach(content => {
-        if (content.id === tabId) {
-                content.style.textDecoration = 'underline';
-            } else {
-                content.style.textDecoration = 'none';
-            }});
-    }
-</script>
+                    <div id="allergies" class="detail-lists">
+                        <h6>Allergies</h6>
+                        <ul>
+                            <li>Allergy 1</li>
+                            <li>Allergy 2</li>
+                        </ul>
+                    </div>
+
+                    <div id="nutrition" class="detail-lists">
+                        <h6>Nutrition</h6>
+                        <ul>
+                            <li>Calories: 200</li>
+                        </ul>
+                    </div>
+
+                    <button class="order-button">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
