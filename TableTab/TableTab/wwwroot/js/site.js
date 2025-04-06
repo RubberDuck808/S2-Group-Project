@@ -73,9 +73,25 @@ class MenuScroller {
     }
 }
 
+class KitchenOrders {
+    constructor() {
+        this.kitchenContainer = document.querySelector('.kitchen-container');
+        if (!this.kitchenContainer) return;
+
+        
+
+    }
+}
+
+
+
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (document.body.dataset.page === 'menu') {
+    const page = document.body.dataset.page;
+
+    if (page === 'menu') {
         new MenuScroller();
+    } else if (page === 'kitchen') {
+        new KitchenOrders();
     }
 });

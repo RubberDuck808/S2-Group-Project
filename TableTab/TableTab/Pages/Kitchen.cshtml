@@ -1,0 +1,160 @@
+﻿@page
+@model TableTab.Pages.KitchenModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Kitchen Display";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #2C2C2C;
+        }
+
+
+        .role-selection {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .role-h2 {
+            color: white;
+        }
+
+        .role-btn {
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+            .role-btn:hover {
+                background-color: #0056b3;
+            }
+
+        #orders-container {
+            display: none;
+            padding: 20px;
+        }
+
+        .test-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .test-btn {
+            padding: 10px 15px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+            .test-btn:hover {
+                background: #e64a19;
+                transform: translateY(-2px);
+            }
+
+        .test-controls {
+            margin-bottom: 10px;
+        }
+
+            .test-controls label {
+                display: block;
+                margin: 5px 0;
+            }
+    </style>
+</head>
+<body data-page="kitchen">
+
+    <!-- Role Selection -->
+    <div id="roleSelection" class="role-selection">
+        <h2 class="role-h2">Select Your Station</h2>
+        <button class="role-btn" data-role="waiter">Waiter</button>
+        <button class="role-btn" data-role="bar">Bar</button>
+        <button class="role-btn" data-role="cook">Cook</button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+        <h2 id="currentOrdersHeader" style="color: white; margin-top: 20px; margin-bottom: 10px;">Current Orders</h2>
+        <div id="orderCount" style="color: white; font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px;">Orders: 0</div> 
+    </div>
+
+
+    <!-- Orders Section -->
+    <div id="orders-container">
+        <!-- Orders will be rendered here -->
+    </div>
+
+    <!-- Test Controls -->
+    <div class="test-panel" id="testPanel">
+        <h3 style="margin-top: 0;">Test Orders</h3>
+        <div class="test-controls">
+            <label>
+                Items: <input type="number" id="testItemCount" value="4" min="1" max="20" style="width: 50px;">
+            </label>
+            <label>
+                <input type="checkbox" id="testAutoMode"> Auto-generate every 5s
+            </label>
+        </div>
+        <button id="testOrderBtn" class="test-btn">Generate Test Order</button>
+        <button id="clearOrdersBtn" class="test-btn" style="background: #607d8b;">Clear All Orders</button>
+    </div>
+
+    <!-- Switch Role Button -->
+    <button id="switchRoleBtn" style="
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            padding: 10px 20px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+        ">
+        Switch Role
+    </button>
+
+    @* You don't have to reset browser cache *@
+
+    @* Theres two scripts, one is kitchen.js which is to test the look (style) etc. 
+    The other is realKitchen.js which will be the actual script for Kitchen view, it will be put in site.js later
+    Please look at realKitchen.js for explaination. *@
+
+
+    <script src="~/js/kitchen.js" asp-append-version="true"></script>
+
+</body>
+</html>
