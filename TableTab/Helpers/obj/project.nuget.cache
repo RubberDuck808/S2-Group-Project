@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "5NwQ3/XfGYk=",
+  "success": true,
+  "projectFilePath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Helpers\\Helpers.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Pepo's PC\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

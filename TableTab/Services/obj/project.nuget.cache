@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "v7i+fnxzWeE=",
+  "dgSpecHash": "1ZImTJz/EVs=",
   "success": true,
   "projectFilePath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\Services.csproj",
   "expectedPackageFiles": [
@@ -9,6 +9,7 @@
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\barcode\\2025.3.4\\barcode.2025.3.4.nupkg.sha512",
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\barcode.detection\\2025.3.4\\barcode.detection.2025.3.4.nupkg.sha512",
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\barcode.slim\\2025.3.4\\barcode.slim.2025.3.4.nupkg.sha512",
+    "C:\\Users\\Pepo's PC\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\bitmiracle.libtiff.net\\2.4.649\\bitmiracle.libtiff.net.2.4.649.nupkg.sha512",
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\google.protobuf\\3.23.0\\google.protobuf.3.23.0.nupkg.sha512",
     "C:\\Users\\Pepo's PC\\.nuget\\packages\\grpc.core.api\\2.62.0\\grpc.core.api.2.62.0.nupkg.sha512",
