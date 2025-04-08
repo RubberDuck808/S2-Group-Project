@@ -2,14 +2,13 @@
 {
     public class Table
     {
-        int id;
-        Restaurant restaurant;
-        string qrcode;
-        public Table(int id, Restaurant restaurant, string qrcode)
+        public int Id { get; set; }
+        public Restaurant Restaurant { get; set; }
+        public string QrCode { get; set; }
+
+        public Table(int id, Restaurant restaurant, string qrCode)
         {
-            this.id = id;
-            this.restaurant = restaurant;
-            this.qrcode = qrcode;
+            Id = id; Restaurant = restaurant; QrCode = qrCode;
         }
     }
 }

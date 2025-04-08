@@ -2,21 +2,14 @@
 {
     public class Ingredient
     {
-        int id;
-        Restaurant restaurant;
-        string name;
-        double quantity;
+        public int Id { get; set; }
+        public Restaurant Restaurant { get; set; }
+        public string Name { get; set; }
+        public double Quantity { get; set; }
 
-        public Ingredient()
+        public Ingredient(int id, Restaurant restaurant, string name, double quantity)
         {
-
-        }
-        public Ingredient(int id, Restaurant restuarant, string name, double quantity)
-        {
-            this.id = id;
-            this.restaurant = restuarant;
-            this.name = name;
-            this.quantity = quantity;
+            Id = id; Restaurant = restaurant; Name = name; Quantity = quantity;
         }
     }
 }
