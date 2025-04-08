@@ -1,0 +1,16 @@
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\runtimes\win-x64\native\ReaderInternals.deployment.json
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\runtimes\win-x64\native\ReaderInterop.dll
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\runtimes\win-x86\native\ReaderInternals.deployment.json
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\runtimes\win-x86\native\ReaderInterop.dll
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\DTO.deps.json
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\DTO.dll
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\bin\Debug\net8.0\DTO.pdb
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.csproj.AssemblyReference.cache
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.GeneratedMSBuildEditorConfig.editorconfig
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.AssemblyInfoInputs.cache
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.AssemblyInfo.cs
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.csproj.CoreCompileInputs.cache
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.dll
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\refint\DTO.dll
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\DTO.pdb
+D:\VisualStudio\Projects\TableTapv2\s2-group-project\TableTab\DTO\obj\Debug\net8.0\ref\DTO.dll

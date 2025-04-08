@@ -111,7 +111,8 @@ namespace TableTab.Data
                                 {
                                     int restaurantId = reader.GetInt32(restIdOrd);
                                     int? ownerId = await reader.IsDBNullAsync(restOwnOrd) ? null : reader.GetInt32(restOwnOrd);
-                                    User placeholderOwner = new User { Id = ownerId ?? 0 };
+                                    User placeholderOwner = new User();
+                                    placeholderOwner.SetId(ownerId);
                                     currentRestaurant = new Restaurant(
                                         restaurantId, reader.GetString(restNameOrd), reader.GetString(restLocOrd),
                                         reader.GetString(restContOrd), placeholderOwner

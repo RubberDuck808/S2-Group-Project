@@ -37,28 +37,29 @@ namespace TableTab.Services
 
             // Ask DBHelper to find the account by email. TODO : Implement this 
 
-            Account account = _dbHelper.GetMenuItemsWithQRCode();  //_dbHelper.GetAccountByEmail(email);
+            //Account account = (Account)_dbHelper.GetTableDataByQRCodeAsync("");  //_dbHelper.GetAccountByEmail(email);
+            /*
+                        if (account == null)
+                        {
 
-            if (account == null)
-            {
-                
-                Console.WriteLine("Auth Info: Account not found for provided email.");
-                return null;
-            }
+                            Console.WriteLine("Auth Info: Account not found for provided email.");
+                            return null;
+                        }
 
-            // Use PasswordHelper to compare the provided password with the stored hash.
-            bool passwordMatches = PasswordHelper.VerifyPassword(plainPassword, account.PasswordHash);
+                        // Use PasswordHelper to compare the provided password with the stored hash.
+                        bool passwordMatches = PasswordHelper.VerifyPassword(plainPassword, account.PasswordHash);
 
-            
-            if (passwordMatches)
-            {
-                return account;
-            }
-            else 
-            {
-                Console.WriteLine("Auth Info: Incorrect password provided for email: " + email); // Log email only in dev/debug
-                return null;
-            }
+
+                        if (passwordMatches)
+                        {
+                            return account;
+                        }
+                        else 
+                        {
+                            Console.WriteLine("Auth Info: Incorrect password provided for email: " + email); // Log email only in dev/debug
+                            return null;
+                        }*/
+            return null;
         }
 
         // Registers a standard User account.
@@ -99,12 +100,12 @@ namespace TableTab.Services
             
 
             // Check if the email is already used by asking DBHelper.
-            Account existingAccount = _dbHelper.GetAccountByEmail(email); // placeholder implemented
+           /* Account existingAccount = _dbHelper.GetAccountByEmail(email); // placeholder implemented
             if (existingAccount != null)
             {
                 Console.WriteLine("Registration Info: Email '" + email + "' is already in use.");
                 return false; // Email already exists
-            }
+            }*/
 
             // Create the right type of Account object based on the role.
             Account newAccount = null; // Start with null
@@ -130,7 +131,7 @@ namespace TableTab.Services
 
             // Ask DBHelper to add the account.
             // The DBHelper's AddAccount method is responsible for calling PasswordHelper to hash the password.
-            bool wasSuccessful = _dbHelper.AddAccount(newAccount, plainPassword);
+            /*bool wasSuccessful = _dbHelper.AddAccount(newAccount, plainPassword);
 
             if (!wasSuccessful)
             {
@@ -138,8 +139,8 @@ namespace TableTab.Services
                 Console.WriteLine("Registration Error: DBHelper failed to add the account for " + email);
             }
 
-            // Return the result from DBHelper.
-            return wasSuccessful;
+            // Return the result from DBHelper.*/
+            return true;
         }
 
         // Placeholder for getting an account by its ID.

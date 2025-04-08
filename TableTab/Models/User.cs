@@ -2,8 +2,13 @@
 {
     public class User : Account 
     {
-        
-         // load existing user from database
+
+        // load existing user from database
+        //public int Id { get; set { base.Id = value; } }
+        public void SetId(int? id)
+        {
+            base.Id = id ?? 0;
+        }
         public User(int id, string name, string email, string passwordHash)
             : base(id, name, email, passwordHash, "User") // Calls Account constructor
         {
