@@ -1,27 +1,254 @@
-html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
 }
 
 body {
+    margin-bottom: 60px;
+}
+
+
+
+/*Navbar section*/
+
+.navbar-custom {
+    background-color: #9C2D2F;
+    min-height: 85px;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
 }
 
-header {
-    flex-shrink: 0; /* Prevents shrinking */
+.logo-icon {
+    height: 50px;
+    width: 120px;
 }
 
-.container {
-    flex-grow: 1; /* Makes main content fill available space */
+.basket-icon {
+    height: 50px;
+    width: 50px;
+}
+
+.basket-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.final-message {
+    text-align: center; /* Centers text horizontally */
+    display: block;
+    margin: 20px auto; /* Adds spacing and centers block elements */
+    font-size: 16px;
+    font-weight: bold;
+}
+/* Basket dropdown styling */
+#basketDropdown {
+    position: fixed;
+    top: -100%; /* Initially hidden above the viewport */
+    /*right: 20px;*/ /* Adjust as needed */
+    width: 350px;
+    height: 500px;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: top 0.5s ease-in-out;
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+    /* When active, slide it down */
+    #basketDropdown.active {
+        top: 85px; /* Adjust so it appears below the navbar */
+    }
+
+/* Style for iframe inside dropdown */
+.basket-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.hide-navbar .navbar {
+    display: none;
+}
+
+.btn {
+    display: block; /* Makes it take full width */
+    width: 100%; /* Ensures it stretches */
+    padding: 12px 0; /* Adjusts button height */
+    font-size: 18px; /* Ensures text is readable */
+    font-weight: bold; /* Makes text bold */
+    text-align: center; /* Centers text */
+    text-decoration: none; /* Removes underline */
+    border-radius: 6px; /* Rounds the corners */
+    color: white !important; /* White text */
+    border: none; /* Removes borders */
+    cursor: pointer; /* Pointer effect on hover */
+}
+
+.btn-secondary {
+    background-color: #2590fb; /* Blue color */
+}
+
+    .btn-secondary:hover {
+        background-color: #1a73e8; /* Darker blue on hover */
+    }
+
+.btn {
+    margin-top: 10px; /* Adds space above each button */
+}
+
+
+/* Menu Styles */
+
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 10px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    background-color: #fff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+    .scroll-container::-webkit-scrollbar {
+        display: none;
+    }
+
+.scroll-item {
+    display: inline-block;
+    width: 120px;
+    margin: 0 10px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.scroll-card {
+    background-color: #ab844b;
+    border-radius: 10px;
+    padding: 10px;
+    height: 120px;
+    position: relative;
+}
+
+.scroll-image-placeholder {
+    width: 100px;
+    height: 80px;
+    background-color: white;
+    border-radius: 5px;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+.scroll-title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12px;
+    margin-top: 8px;
+    max-width: 100px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/*Kitchen*/
+
+#currentOrdersHeader {
+    color: white;
+    padding-left: 20px;
+    display: none;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#orders-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 0 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+}
+
+    #orders-container::-webkit-scrollbar {
+        display: none;
+    }
+
+.order-card {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 15px;
+    border-left: 6px solid #9C2D2F;
+    vertical-align: top;
+    white-space: normal;
+    width: 300px;
+    min-height: 120px;
+    display: inline-block;
+    margin-right: 20px;
+    box-sizing: border-box;
+}
+
+.order-header {
+    margin-bottom: 12px;
     display: flex;
-    flex-direction: column;
-    justify-content: center; /* Centers content */
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
+    .order-header h3 {
+        font-size: 1.1rem;
+        margin: 0 0 6px 0;
+    }
+
+    .order-header span {
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+.order-items {
+    font-size: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+    .order-items li {
+        margin-bottom: 6px;
+    }
+
+.item-quantity {
+    padding: 2px 6px;
+    margin-right: 8px;
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.order-actions {
+    margin-top: 12px;
+    text-align: right;
 main {
 
     display: flex;
@@ -29,14 +256,17 @@ main {
     align-items: center; /* Ensures content is centered */
 }
 
-footer {
-    flex-shrink: 0;
-    text-align: center;
-    padding: 10px;
+.complete-btn {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
-/* Adjust navbar image */
-.navbar-brand img {
-    max-height: 40px; /* Prevents it from stretching */
-    width: auto;
-}
+    .complete-btn:hover {
+        background-color: #45a049;
+    }

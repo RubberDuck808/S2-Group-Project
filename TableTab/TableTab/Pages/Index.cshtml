@@ -4,7 +4,59 @@
     ViewData["Title"] = "Menu";
 }
 
-<div class="screen">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-page="menu">
+
+    <div class="screen">
+
+        <!-- Scrollable category container -->
+        <div class="scroll-container">
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Sushi & Sashimi</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Noodles</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Rice Dishes</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Dim Sum</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Curry & Soups</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Desserts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="menu-container">
         @foreach (var item in Model.MenuItems)
         {
@@ -35,7 +87,7 @@
                             </button>
                         </div>
 
-                        <hr />
+                    <hr />
 
                         <div id="ingredients-@item.Id" class="detail-lists">
                             <h6>Ingredients</h6>
@@ -75,28 +127,6 @@
     </div>
 </div>
 
-
-
-<script>
-     function showTab(tabId, buttonId) {
-        let tab = document.getElementById(tabId);
-        let button = document.getElementById(buttonId);
-        let allDetails = document.querySelectorAll('.detail-lists');
-        let allButtons = document.querySelectorAll('.tab-content');
-
-        let isActive = tab.style.display === 'block';
-
-        // Hide all detail sections and remove underline from all buttons
-        allDetails.forEach(detail => detail.style.display = 'none');
-        allButtons.forEach(btn => btn.style.textDecoration = 'none');
-
-        // Toggle visibility and underline
-        if (isActive) {
-            tab.style.display = 'none'; // Keep the details visible
-            button.style.textDecoration = 'none'; // Remove underline
-        } else {
-            tab.style.display = 'block'; // Show the selected details
-            button.style.textDecoration = 'underline'; // Underline the button
-        }
-    }
-</script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

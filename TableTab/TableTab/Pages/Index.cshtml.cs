@@ -1,18 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using TableTab.Models;
-using TableTab.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace TableTab.Pages
 {
     public class IndexModel : PageModel
     {
         public List<MenuItem> MenuItems { get; set; }
+        public async Task GetTaskAsync()
+        {
 
+        }
         public void OnGet()
         {
-            var menuService = new MenuService();
-            MenuItems = menuService.GetMenuItems();
         }
+
+
+        public void OnPost() 
+        {
+
+        }
+    }
+
+    public class MenuItem
+    {
+
     }
 }
