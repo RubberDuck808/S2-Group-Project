@@ -50,7 +50,7 @@ namespace TableTab.Models
         public void AddMenuItem(Item item) 
         {
           
-            Console.WriteLine("Admin action: Adding menu item '" + item.name + "'"); // item.name doesnt work ? ? ?
+            Console.WriteLine("Admin action: Adding menu item '" + item.Name + "'"); // item.name doesnt work ? ? ?
         }
 
         // Method to remove an item from a menu
@@ -64,7 +64,7 @@ namespace TableTab.Models
         public void UpdateMenuItem(Item item) // Needs an 'Item' class defined elsewhere
         {
        
-            Console.WriteLine("Admin action: Updating menu item with ID " + item.id); // Assumes Item has an Id
+            Console.WriteLine("Admin action: Updating menu item with ID " + item.Id); // Assumes Item has an Id
         }
 
         // Method to change restaurant settings

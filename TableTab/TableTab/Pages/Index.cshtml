@@ -1,7 +1,9 @@
-﻿@page "/"
-@model IndexModel
+﻿@page
+@*  Add the route template if you want cleaner URLs like /Index/qrcode *@
+@* @page "{qr?}" *@
+@model TableTab.Pages.IndexModel
 @{
-    ViewData["Title"] = "Menu";
+    ViewData["Title"] = "Table Details";
 }
 
 <div class="screen">
@@ -11,7 +13,30 @@
         @*     <div class="menu-item p-3"> *@
         @*         <div class="big-container"> *@
         @*             <img src="" class="menu-img" alt=""> *@
+<h1>Table Menu</h1>
 
+@* Display Error Messages first *@
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        <strong>Error:</strong> @Model.ErrorMessage
+    </div>
+}
+@* Display data if it was loaded successfully *@
+else if (Model.TableData != null)
+{
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            @* Safely access Restaurant Name using null-conditional operator *@
+            <h5>Restaurant: @Model.TableData.Restaurant?.Name ?? "N/A"</h5>
+        </div>
+        <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Table ID: @Model.TableData.Id</h6>
+            <p class="card-text">
+                <strong>Location:</strong> @Model.TableData.Restaurant?.Location ?? "N/A"<br>
+                <strong>Contact:</strong> @Model.TableData.Restaurant?.Contact ?? "N/A"<br>
+                <strong>QR Code Scanned:</strong> @Model.TableData.QrCode
+            </p>
         @*             <div class="information"> *@
         @*                 <div class="first-row"> *@
         @*                     <p class="item-name"></p> *@
@@ -45,7 +70,76 @@
         @*                         Nutrition *@
         @*                     </button> *@
         @*                 </div> *@
+            @* Check if Restaurant and Menus exist before trying to loop *@
+            @if (Model.TableData.Restaurant?.Menus != null && Model.TableData.Restaurant.Menus.Any())
+            {
+                <hr />
+                <h4>Menus</h4>
+                foreach (var menu in Model.TableData.Restaurant.Menus)
+                {
+                    <div class="menu-section mt-3 mb-3 p-3 border rounded">
+                        <h5>@menu.Name</h5>
+                        @if (!string.IsNullOrEmpty(menu.Description))
+                        {
+                            <p class="text-muted"><em>@menu.Description</em></p>
+                        }
+                        @* Add Start/End time if your model/view needs it
+                           <small>Active: @menu.StartTime?.ToString("g") - @menu.EndTime?.ToString("g")</small>
+                        *@
 
+                        @if (menu.Items != null && menu.Items.Any())
+                        {
+                            <ul class="list-group list-group-flush">
+                                @foreach (var item in menu.Items)
+                                {
+                                    <li class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">@item.Name</h6>
+                                            <span class="text-success fw-bold">$@item.Price.ToString("F2")</span>
+                                        </div>
+                                        <p class="mb-1">@item.Description</p>
+                                        <small>
+                                            @* Display Category ID - You might want to look up the Category Name here if needed *@
+                                            Category ID: @(item.CategoryId?.ToString() ?? "N/A") |
+                                            Availability: @(item.Availability ? "Available" : "Unavailable") |
+                                            Calories: @(item.Calories?.ToString() ?? "N/A")
+                                        </small>
+
+                                        @if (item.Ingredients != null && item.Ingredients.Any())
+                                        {
+                                            <small class="d-block mt-1"><em>Ingredients: @string.Join(", ", item.Ingredients.Select(i => i.Name))</em></small>
+                                        }
+                                        else
+                                        {
+                                            <small class="d-block mt-1"><em>(No ingredients listed)</em></small>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p><em>No items found in this menu.</em></p>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <p><em>No menus found for this restaurant.</em></p>
+            }
+        </div>
+    </div>
+}
+@* Display a message if no QR code was provided in the URL (and no error occurred) *@
+else if (string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-info" role="alert">
+        Please scan a QR code or provide a QR code in the URL (e.g., add `?qr=yourcode` to the address).
+    </div>
+}
+
+@* No @section Scripts needed if you removed the auto-POST JavaScript *@
         @*                 <hr /> *@
 
         @*                 <div id="" class="detail-lists"> *@
