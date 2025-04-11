@@ -1,7 +1,7 @@
-﻿@page
+﻿@page "/"
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Menu";
 }
 
 <!DOCTYPE html>
@@ -13,48 +13,120 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body data-page="menu">
-    <div class="menu-container">
 
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Sushi & Sashimi</div>
+    <div class="screen">
+
+        <!-- Scrollable category container -->
+        <div class="scroll-container">
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Sushi & Sashimi</div>
+                </div>
             </div>
-        </div>
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Noodles</div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Noodles</div>
+                </div>
             </div>
-        </div>
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Rice Dishes</div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Rice Dishes</div>
+                </div>
             </div>
-        </div>
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Dim Sum</div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Dim Sum</div>
+                </div>
             </div>
-        </div>
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Curry & Soups</div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Curry & Soups</div>
+                </div>
             </div>
-        </div>
-        <div class="menu-item">
-            <div class="menu-card">
-                <div class="menu-image-placeholder"></div>
-                <div class="menu-title">Desserts</div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <div class="scroll-image-placeholder"></div>
+                    <div class="scroll-title">Desserts</div>
+                </div>
             </div>
         </div>
     </div>
 
+    <div class="menu-container">
+        @foreach (var item in Model.MenuItems)
+        {
+            <div class="menu-item p-3">
+                <div class="big-container">
+                    <img src="@item.ImageUrl" class="menu-img" alt="@item.Name">
 
-    @* You don't have to reset browser cache *@
+                    <div class="information">
+                        <div class="first-row">
+                            <p class="item-name">@item.Name</p>
+                            <p class="item-price">$@item.Price</p>
+                        </div>
+
+                        <p class="description">@item.Description</p>
+
+                        <div class="details">
+                            <button class="tab-content" id="btn-ingredients-@item.Id"
+                                    onclick="showTab('ingredients-@item.Id', 'btn-ingredients-@item.Id')">
+                                Ingredients
+                            </button>
+                            <button class="tab-content" id="btn-allergies-@item.Id"
+                                    onclick="showTab('allergies-@item.Id', 'btn-allergies-@item.Id')">
+                                Allergies
+                            </button>
+                            <button class="tab-content" id="btn-nutrition-@item.Id"
+                                    onclick="showTab('nutrition-@item.Id', 'btn-nutrition-@item.Id')">
+                                Nutrition
+                            </button>
+                        </div>
+
+                    <hr />
+
+                        <div id="ingredients-@item.Id" class="detail-lists">
+                            <h6>Ingredients</h6>
+                            <ul>
+                                @foreach (var ingredient in item.Ingredients)
+                                {
+                                    <li>@ingredient</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div id="allergies-@item.Id" class="detail-lists">
+                            <h6>Allergies</h6>
+                            <ul>
+                                @foreach (var allergy in item.Allergies)
+                                {
+                                    <li>@allergy</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div id="nutrition-@item.Id" class="detail-lists">
+                            <h6>Nutrition</h6>
+                            <ul>
+                                @foreach (var nutrition in item.Nutrition)
+                                {
+                                    <li>@nutrition</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <button class="order-button">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>

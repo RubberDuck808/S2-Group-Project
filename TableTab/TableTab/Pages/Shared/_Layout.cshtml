@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -8,7 +9,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TableTab.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="@ViewData["BodyClass"]">
+
     <header>
         <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
             <div class="container navbar-container">
@@ -16,9 +18,16 @@
                     <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
                 </a>
 
-                <a class="Basket" asp-page="/Basket">
+                <!-- Basket Icon (Same as before, just added id="basketToggle") -->
+                <a class="Basket" asp-page="/Basket" id="basketToggle">
                     <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon">
                 </a>
+
+                <!-- Basket Dropdown -->
+                <div id="basketDropdown" class="basket-hidden">
+                    <iframe src="/Basket" class="basket-frame"></iframe>
+                </div>
+
             </div>
         </nav>
     </header>
@@ -41,3 +50,4 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

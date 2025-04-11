@@ -1,20 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
 
 namespace TableTab.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
-
-        public IndexModel(ILogger<IndexModel> logger)
+        public List<MenuItem> MenuItems { get; set; }
+        public async Task GetTaskAsync()
         {
-            _logger = logger;
-        }
 
+        }
         public void OnGet()
         {
+        }
+
+
+        public void OnPost() 
+        {
 
         }
+    }
+
+    public class MenuItem
+    {
+
     }
 }
