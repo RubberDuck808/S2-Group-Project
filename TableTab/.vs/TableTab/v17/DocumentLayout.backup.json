@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|solutionrelative:models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -21,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\tabletab\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{49CA7BD5-FE04-486A-B01F-2392D6948B6C}|DTO\\DTO.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\dto\\basketitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -84,14 +84,14 @@
               "RelativeDocumentMoniker": "Models\\Item.cs",
               "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Item.cs*",
               "RelativeToolTip": "Models\\Item.cs*",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAywB0AAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAywBMAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-14T21:17:03.97Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Interface1.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Interfaces\\Interface1.cs",
               "RelativeDocumentMoniker": "Interfaces\\Interface1.cs",
@@ -104,7 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "site.js",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\wwwroot\\js\\site.js",
               "RelativeDocumentMoniker": "TableTab\\wwwroot\\js\\site.js",
@@ -140,13 +140,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "DBHelper.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
               "RelativeDocumentMoniker": "MSSQL\\DBHelper.cs",
-              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs*",
-              "RelativeToolTip": "MSSQL\\DBHelper.cs*",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAuwJgAAABQAAAAAAAAAA==",
+              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
+              "RelativeToolTip": "MSSQL\\DBHelper.cs",
+              "ViewState": "AgIAAMUAAAAAAAAAAAAcwNMAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-04-14T08:20:16.859Z",
               "EditorCaption": ""
@@ -165,19 +165,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "Index.cshtml.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
               "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.cs",
               "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
               "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAEQAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAAAIwCUAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-13T20:44:02.504Z"
+              "WhenOpened": "2025-04-13T20:44:02.504Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
               "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml",

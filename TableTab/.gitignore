@@ -30,7 +30,8 @@ msbuild.ProjectImports.zip
 
 # Visual Studio 2015
 .vs/
-
+.vs/TableTab
+.vs/ProjectEvaluation
 # If MSBUILDDEBUGENGINE=1 and no directory is specified then MSBuild_Logs/ will be the default
 MSBuild_Logs/
 
