@@ -70,6 +70,7 @@ body {
     transition: top 0.5s ease-in-out;
     border-radius: 10px;
     overflow-y: auto;
+    z-index: 1000;
 }
 
     /* When active, slide it down */
@@ -113,3 +114,156 @@ body {
 .btn {
     margin-top: 10px; /* Adds space above each button */
 }
+
+
+/* Menu Styles */
+
+.scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 15px 10px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    background-color: #fff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    z-index: 10;
+}
+
+    .scroll-container::-webkit-scrollbar {
+        display: none;
+    }
+
+.scroll-item {
+    display: inline-block;
+    width: 120px;
+    margin: 0 10px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.scroll-card {
+    background-color: #ab844b;
+    border-radius: 10px;
+    padding: 10px;
+    height: 120px;
+    position: relative;
+}
+
+.scroll-image-placeholder {
+    width: 100px;
+    height: 80px;
+    background-color: white;
+    border-radius: 5px;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+.scroll-title {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12px;
+    margin-top: 8px;
+    max-width: 100px;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/*Kitchen*/
+
+#currentOrdersHeader {
+    color: white;
+    padding-left: 20px;
+    display: none;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#orders-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 0 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+}
+
+    #orders-container::-webkit-scrollbar {
+        display: none;
+    }
+
+.order-card {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 15px;
+    border-left: 6px solid #9C2D2F;
+    vertical-align: top;
+    white-space: normal;
+    width: 300px;
+    min-height: 120px;
+    display: inline-block;
+    margin-right: 20px;
+    box-sizing: border-box;
+}
+
+.order-header {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+    .order-header h3 {
+        font-size: 1.1rem;
+        margin: 0 0 6px 0;
+    }
+
+    .order-header span {
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+.order-items {
+    font-size: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+    .order-items li {
+        margin-bottom: 6px;
+    }
+
+.item-quantity {
+    padding: 2px 6px;
+    margin-right: 8px;
+    background-color: #eee;
+    border-radius: 4px;
+}
+
+.order-actions {
+    margin-top: 12px;
+    text-align: right;
+}
+
+.complete-btn {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .complete-btn:hover {
+        background-color: #45a049;
+    }
