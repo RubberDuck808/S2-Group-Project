@@ -4,25 +4,24 @@ namespace TableTab.Models
 {
     public class Menu
     {
-        int id;
-        Restaurant restaurant;
-        string name;
-        string description;
+        public int Id { get; set; }
+        public Restaurant Restaurant { get; set; }
+        public string Name { get; set; }
+        public string? Description { get; set; }
+        public DateTime? StartTime { get; set; }
+        public DateTime? EndTime { get; set; }
+        public List<Item> Items { get; set; } = new List<Item>();
 
-        public int Id { get; }
-
-        public Menu(int id, Restaurant restaurant, string name, string description)
+        public Menu(int id, Restaurant restaurant, string name, string? description)
         {
-            this.id = id;
-            this.restaurant = restaurant;
-            this.name = name;
-            this.description = description;
+            Id = id; Restaurant = restaurant; Name = name; Description = description; Items = new List<Item>();
         }
 
         public void ChangeName(string name)
-        { this.name = name;}
+        { this.Name = name; }
 
-        public void ChangeDescription(string description) 
-        { this.description = description;}
+        public void ChangeDescription(string description)
+        { this.Description = description; }
+
     }
 }

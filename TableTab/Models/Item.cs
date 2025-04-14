@@ -2,47 +2,38 @@
 {
     public class Item
     {
-        public int id { get; private set; }
-        Menu menu;
-        public string name { get; private set; }
-        string description;
-        double price;
-        string category;
-        string imageurl;
-        bool availability;
-        double calories;
-        double protein;
-        double carbohydrates;
-        double fats;
-        List<Ingredient> ingredients;
-        Status status;
+        public int Id { get; set; }
+        public Menu Menu { get; set; }
+        public string Name { get; set; }
+        public string? Description { get; set; }
+        public double Price { get; set; }
+        public int? CategoryId { get; set; } // Should be int?
+        public string? ImageUrl { get; set; }
+        public bool Availability { get; set; } // Should be bool
+        public double? Calories { get; set; }
+        public double? Proteins { get; set; }
+        public double? Carbohydrates { get; set; }
+        public double? Fats { get; set; }
+        public List<Ingredient> Ingredients { get; set; } = new List<Ingredient>();
 
-        public Item (int id, Menu menu, string name, string desc, double price, string category, string imageurl, bool availability,
-            double calories, double protein, double carbohydrates, double fats, List<Ingredient> ingredients)
+        // Constructor expects int? for categoryId
+        public Item(int id, Menu menu, string name, string? description, double price,
+                    int? categoryId, string? imageUrl, bool availability, double? calories,
+                    double? proteins, double? carbohydrates, double? fats, List<Ingredient> ingredients)
         {
-            this.id = id;
-            this.menu = menu;
-            this.name = name;
-            this.description = desc;
-            this.price = price;
-            this.category = category;
-            this.imageurl = imageurl;
-            this.availability = availability;
-            this.calories = calories;
-            this.protein = protein;
-            this.carbohydrates = carbohydrates;
-            this.fats = fats;
-            this.ingredients = ingredients;
-            this.status = status;
+            Id = id; Menu = menu; Name = name; Description = description; Price = price;
+            CategoryId = categoryId; ImageUrl = imageUrl; Availability = availability; Calories = calories;
+            Proteins = proteins; Carbohydrates = carbohydrates; Fats = fats; Ingredients = ingredients ?? new List<Ingredient>();
         }
 
-        public void ChangeAvailability(bool availability)
-        { this.availability = availability; }
+        /* public void ChangeAvailability(bool availability)
+         { this.availability = availability; }
 
-        public void ChangePrice(double price)
-        { this.price = price; }
+         public void ChangePrice(double price)
+         { this.price = price; }
 
-        public void ChangeImage(string imageurl)
-        { this.imageurl = imageurl; }
+         public void ChangeImage(string imageurl)
+         { this.imageurl = imageurl; }*/
+
     }
 }
