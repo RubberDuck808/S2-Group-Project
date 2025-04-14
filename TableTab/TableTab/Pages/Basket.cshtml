@@ -1,41 +1,44 @@
 ﻿@page
 @model TableTab.Pages.BasketModel
 @{
-    ViewData["BodyClass"] = "hide-navbar"; // This will apply CSS only for this page
+    ViewData["BodyClass"] = "hide-navbar";
 }
 <div class="basket">
     <h2 class="basket-title">Basket</h2>
-    <div class="basket-items">
-        <!-- Loop through basket items and display placeholders (dashes) -->
-        <p class="sushi-platter">
-            @if (Model.BasketItems.Any())
-            {
-                @foreach (var item in Model.BasketItems)
-                {
-                    <span style="display: block;">---</span>
-                }
-            }
-            else
-            {
-                <span style="display: block;">---</span>
-            }
-        </p>
-    </div>
 
+    <div class="basket-items">
+        @if (Model.BasketItems.Any())
+        {
+            @foreach (var item in Model.BasketItems)
+            {
+                <span style="display: block;">
+                    @item.Name - Quantity: @item.Quantity - Price: @item.Price.ToString("C")
+                </span>
+            }
+        }
+        else
+        {
+            <span style="display: block;">No items in your basket.</span>
+        }
+    </div>
     <div class="total-table-wrapper">
         <p class="total-table">
-            <!-- Show total as 0 or dash if no items are in the basket -->
             Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
-            <!-- Show table number as 0 or dash if not available -->
             Table number: @(Model.TableNumber > 0 ? Model.TableNumber.ToString() : "---")
         </p>
     </div>
 
     <div class="order-now-button">
-        <!-- This could be a button or link for submitting the order -->
-        <button id="orderNowButton" class="btn btn-primary">Order Now</button>
-        <p id="orderMessage" class="order-message" style="display: none; text-align: center; font-weight: bold;"></p>
+        <form method="post">
+            <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
+        </form>
 
+        @if (TempData["OrderSuccess"] != null)
+        {
+            <p class="order-message" style="text-align: center; font-weight: bold;">
+                @TempData["OrderSuccess"]
+            </p>
+        }
     </div>
 
     <div class="pay-bill-button">
@@ -43,6 +46,4 @@
     </div>
 
     <p class="final-message">This ends your stay at the restaurant</p>
-
 </div>
-
