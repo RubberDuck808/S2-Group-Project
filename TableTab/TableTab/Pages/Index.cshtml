@@ -122,10 +122,10 @@
                                         <div id="nutrition-@menuItems.Id" class="detail-lists">
                                             <h6>Nutrition</h6>
                                             <ul>
-                                                @* @foreach (var nutrition in menuItems.Nutrition) *@
-                                                @* { *@
-                                                @*     <li>@nutrition</li> *@
-                                                @* } *@
+                                                @foreach (var nutrition in menuItems.Nutrients) 
+                                                { 
+                                                     <li>@nutrition.Key: @nutrition.Value</li>                                                     
+                                                }
                                             </ul>
                                         </div>
 
