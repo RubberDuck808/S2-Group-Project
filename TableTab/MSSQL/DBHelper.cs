@@ -51,7 +51,7 @@ namespace TableTab.Data
                         i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
                         i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
                         i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
-                        i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates,
+                        i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates, i.fats as ItemFats,
                         ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
                     FROM
                         dbo.Tables AS t
@@ -96,7 +96,7 @@ namespace TableTab.Data
                             int itemImgOrd = reader.GetOrdinal("ItemImageUrl"); int itemAvailOrd = reader.GetOrdinal("ItemAvailability"); // <-- Ordinal for Availability
                             int itemCalOrd = reader.GetOrdinal("ItemCalories"); int itemProtOrd = reader.GetOrdinal("ItemProteins");
                             int itemCarbOrd = reader.GetOrdinal("ItemCarbohydrates"); int ingIdOrd = reader.GetOrdinal("IngredientId");
-                            int ingNameOrd = reader.GetOrdinal("IngredientName");
+                            int ingNameOrd = reader.GetOrdinal("IngredientName"); int itemFatOrd = reader.GetOrdinal("ItemFats");
                             int ingQtyOrd = reader.GetOrdinal("IngredientQuantity");
 
                             while (await reader.ReadAsync())
@@ -157,7 +157,7 @@ namespace TableTab.Data
                                         await reader.IsDBNullAsync(itemCalOrd) ? null : (double?)reader.GetDecimal(itemCalOrd),
                                         await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
                                         await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
-                                        0,
+                                        await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
                                         new List<Ingredient>()
                                     );
                                     items.Add(itemId, currentItem);
