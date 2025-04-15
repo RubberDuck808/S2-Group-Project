@@ -287,6 +287,11 @@ body {
 .order-actions {
     margin-top: 12px;
     text-align: right;
+main {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Ensures content is centered */
 }
 
 .complete-btn {

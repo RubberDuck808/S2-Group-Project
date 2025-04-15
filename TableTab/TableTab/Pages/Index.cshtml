@@ -1,4 +1,5 @@
 ﻿@page "/"
+@using Ninject.Activation
 @model IndexModel
 @{
     ViewData["Title"] = "Menu";
@@ -58,51 +59,101 @@
     </div>
 
     <div class="menu-container">
-        <!-- Example menu items (can be dynamic or static depending on your use case) -->
-        <div class="menu-item">
-            <div class="big-container">
-                <img src="your_image.jpg" class="menu-img" alt="Menu Item">
-                <div class="information">
-                    <div class="first-row">
-                        <p class="item-name">Item Name</p>
-                        <p class="item-price">$10.00</p>
-                    </div>
-                    <p class="description">A short description of the item.</p>
-                    <div class="details">
-                        <button class="tab-content" onclick="showTab('ingredients')">Ingredients</button>
-                        <button class="tab-content" onclick="showTab('allergies')">Allergies</button>
-                        <button class="tab-content" onclick="showTab('nutrition')">Nutrition</button>
-                    </div>
+        @if (Model.TableData != null && Model.TableData.Restaurant?.Menus != null)
+        {
+            
+        
+            @foreach (var menu in Model.TableData.Restaurant.Menus)
+            {
+                @if (menu.Items != null)
+                {
+                    @foreach (var menuItems in menu.Items)
+                    {
+                   
+                        <div class="menu-item p-3">
+                            <div class="big-container">
+                                <img src="@menuItems" class="menu-img" alt="@menuItems.Name">
 
-                    <hr />
+                                <div class="information">
+                                    <div class="first-row">
+                                        <p class="item-name">@menuItems.Name</p>
+                                        <p class="item-price">$@menuItems.Price</p>
+                                    </div>
 
-                    <div id="ingredients" class="detail-lists">
-                        <h6>Ingredients</h6>
-                        <ul>
-                            <li>Item 1</li>
-                            <li>Item 2</li>
-                        </ul>
+                                    <p class="description">@menuItems.Description</p>
+
+                        <div class="details">
+                                        <button class="tab-content" id="btn-ingredients-@menuItems.Id"
+                                                onclick="showTab('ingredients-@menuItems.Id', 'btn-ingredients-@menuItems.Id')">
+                                Ingredients
+                            </button>
+                                        <button class="tab-content" id="btn-allergies-@menuItems.Id"
+                                                onclick="showTab('allergies-@menuItems.Id', 'btn-allergies-@menuItems.Id')">
+                                Allergies
+                            </button>
+                                        <button class="tab-content" id="btn-nutrition-@menuItems.Id"
+                                                onclick="showTab('nutrition-@menuItems.Id', 'btn-nutrition-@menuItems.Id')">
+                                Nutrition
+                            </button>
+                        </div>
+
+                        <hr />
+
+                                        <div id="ingredients-@menuItems.Id" class="detail-lists">
+                                            <h6>Ingredients</h6>
+                                            <ul>
+                                                @foreach (var ingredient in menuItems.Ingredients)
+                                                {
+                                                    <li>@ingredient.Name</li>
+                                                }
+                                            </ul>
+                                        </div>
+
+                                        <div id="allergies-@menuItems.Id" class="detail-lists">
+                                            <h6>Allergies</h6>
+                                            <ul>
+                                                @* @foreach (var allergy in menuItems.Allergies) *@
+                                                @* { *@
+                                                @*     <li>@allergy</li> *@
+                                                @* } *@
+                                            </ul>
+                                        </div>
+
+                                        <div id="nutrition-@menuItems.Id" class="detail-lists">
+                                            <h6>Nutrition</h6>
+                                            <ul>
+                                                @foreach (var nutrition in menuItems.Nutrients) 
+                                                { 
+                                                     <li>@nutrition.Key: @nutrition.Value</li>                                                     
+                                                }
+                                            </ul>
+                                        </div>
+
+                        <form method="post" asp-page-handler="AddToOrder">
+                            <input type="hidden" name="ItemId" value="@menuItems.Id" />
+                            <input type="hidden" name="ItemName" value="@menuItems.Name" />
+                            <input type="hidden" name="ItemPrice" value="@menuItems.Price" />
+                            <input type="hidden" name="qr" value="@HttpContext.Request.Query["qr"]" />
+                            <button type="submit" class="order-button">Add to Order</button>
+                        </form>
                     </div>
-
-                    <div id="allergies" class="detail-lists">
-                        <h6>Allergies</h6>
-                        <ul>
-                            <li>Allergy 1</li>
-                            <li>Allergy 2</li>
-                        </ul>
-                    </div>
-
-                    <div id="nutrition" class="detail-lists">
-                        <h6>Nutrition</h6>
-                        <ul>
-                            <li>Calories: 200</li>
-                        </ul>
-                    </div>
-
-                    <button class="order-button">Add to Order</button>
                 </div>
             </div>
-        </div>
+                    }
+                }
+            }
+
+
+        }
+        else if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <p class="error-message">@Model.ErrorMessage</p>
+        }
+        else
+        {
+            <p>Loading menu items...</p>
+        }
+    
     </div>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
