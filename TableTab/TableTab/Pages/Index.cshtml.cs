@@ -37,7 +37,7 @@ namespace TableTab.Pages
             {
                 ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                return;
+                //return RedirectToPage("/ManualCode");
             }
 
             // Load basket count from session using your custom Get<T> extension

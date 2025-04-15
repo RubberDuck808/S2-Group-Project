@@ -59,4 +59,6 @@ app.UseAuthorization(); // Authorization might depend on session state
 
 app.MapRazorPages(); // Maps endpoints for Razor Pages
 
+app.MapFallbackToPage("/ManualCode");
+
 app.Run();

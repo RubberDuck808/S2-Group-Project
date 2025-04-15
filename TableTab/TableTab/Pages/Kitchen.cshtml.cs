@@ -17,16 +17,22 @@ namespace TableTab.Pages
 
             for (int i = 0; i < baskets.Count; i++)
             {
-                KitchenOrder order = KitchenOrder.Create(
-                    id: 1,
-                    totalPrice: 40.00,
-                    tableNumber: 3,
-                    items: baskets[i],
-                    orderDate: DateTime.Now.AddMinutes(-10)
-                );
+                KitchenOrder order = new KitchenOrder();
+                double itemsPrice = 0;
+                for (int y = 0; y < baskets[i].Count; y++)
+                {
+                    itemsPrice += (double)baskets[i][y].ItemPrice;
+                }
+                order = KitchenOrder.Create(
+                        id: i,
+                        totalPrice: itemsPrice,
+                        tableNumber: 3,
+                        items: baskets[i],
+                        orderDate: DateTime.Now.AddMinutes(-10)
+                    );
                 Orders.Add(order);
             }
-            
+
             /*Orders = new List<KitchenOrder>
             {
                 KitchenOrder.Create(
