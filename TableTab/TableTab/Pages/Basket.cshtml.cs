@@ -62,6 +62,13 @@ namespace TableTab.Pages
             HttpContext.Session.Remove(BasketSessionKey);
             _logger.LogInformation("Basket cleared for session after placing order.");
 
+            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
+
+            baskets.Add(orderItems);
+
+            HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
+
+
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
             return RedirectToPage(new { qr });
         }
@@ -69,13 +76,18 @@ namespace TableTab.Pages
         // --- OnPostClearBasket ---
         public IActionResult OnPostClearBasket([FromQuery] string? qr)
         {
+            var orderItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
+
             // Clear the basket using the built-in ISession.Remove
             HttpContext.Session.Remove(BasketSessionKey);
             _logger.LogInformation("Basket cleared via ClearBasket button for QR '{QrCode}'.", qr);
             TempData["OrderMessage"] = "Your basket has been cleared.";
+            // <--- This is the call using the custom extension
+            //BasketItems = HttpContext.Session.Get<List<BasketItemDTO>>(KitchenSessionKey) ?? new List<BasketItemDTO>();
 
-            HttpContext.Session.Set(KitchenSessionKey, BasketItems); // <--- This is the call using the custom extension
-
+            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
+            baskets.Add(orderItems);
+            HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
 
             return RedirectToPage(new { qr });
         }

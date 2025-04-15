@@ -41,7 +41,8 @@
                 <ul class="order-items">
                     @foreach (var item in order.Items)
                     {
-                        <li class="order-item">@item</li>
+                        <li class="order-item">@item.ItemName</li>
+                        <li class="order-item">@item.ItemPrice</li>
                     }
                 </ul>
 
