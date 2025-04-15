@@ -1,0 +1,59 @@
+﻿@page
+@model TableTab.Pages.KitchenModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Kitchen Display";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #2C2C2C;
+        }
+    </style>
+</head>
+
+<body data-page="kitchen">
+
+    <div id="orders-container">
+        @foreach (var order in Model.Orders)
+        {
+            <div class="order-card"
+                 data-order-id="@order.Id"
+                 data-received-time="@order.OrderDate.ToString("o")"
+                 data-status="@order.Status.ToLower()">
+
+                <div class="order-header">
+                    <h3>#@order.Id</h3>
+                    <div class="order-meta">
+                        <span class="table-badge">Table @order.TableNumber</span>
+                        <span class="order-timer">00:00</span>
+                    </div>
+                </div>
+
+                <ul class="order-items">
+                    @foreach (var item in order.Items)
+                    {
+                        <li class="order-item">@item</li>
+                    }
+                </ul>
+
+                <div class="order-footer">
+                    <span class="order-total">@order.TotalPrice</span>
+                    <button class="complete-btn" data-order-id="@order.Id">
+                        ✓ Complete
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

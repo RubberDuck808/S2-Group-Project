@@ -10,5 +10,6 @@
         {
             Id = id; Restaurant = restaurant; QrCode = qrCode;
         }
+
     }
 }
