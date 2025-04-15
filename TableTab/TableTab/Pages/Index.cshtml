@@ -2,7 +2,7 @@
 @using Ninject.Activation
 @model IndexModel
 @{
-    ViewData["Title"] = "Menu";
+    ViewData["Title"] = "Table Details";
 }
 
 <!DOCTYPE html>
@@ -97,7 +97,45 @@
                             </button>
                         </div>
 
-                        <hr />
+        @*                     <button class="tab-content" id="btn-ingredients-@item.Id" *@
+        @*                             onclick="showTab('ingredients-@item.Id', 'btn-ingredients-@item.Id')"> *@
+        @*                         Ingredients *@
+        @*                     </button> *@
+        @*                     <button class="tab-content" id="btn-allergies-@item.Id" *@
+        @*                             onclick="showTab('allergies-@item.Id', 'btn-allergies-@item.Id')"> *@
+        @*                         Allergies *@
+        @*                     </button> *@
+        @*                     <button class="tab-content" id="btn-nutrition-@item.Id" *@
+        @*                             onclick="showTab('nutrition-@item.Id', 'btn-nutrition-@item.Id')"> *@
+        @*                     <button class="tab-content" id="" *@
+        @*                             onclick="showTab('')"> *@
+        @*                         Ingredients *@
+        @*                     </button> *@
+        @*                     <button class="tab-content" id="" *@
+        @*                             onclick="showTab('')"> *@
+        @*                         Allergies *@
+        @*                     </button> *@
+        @*                     <button class="tab-content" id="" *@
+        @*                             onclick="showTab('')"> *@
+        @*                         Nutrition *@
+        @*                     </button> *@
+        @*                 </div> *@
+            @* Check if Restaurant and Menus exist before trying to loop *@
+            @if (Model.TableData.Restaurant?.Menus != null && Model.TableData.Restaurant.Menus.Any())
+            {
+                <hr />
+                <h4>Menus</h4>
+                foreach (var menu in Model.TableData.Restaurant.Menus)
+                {
+                    <div class="menu-section mt-3 mb-3 p-3 border rounded">
+                        <h5>@menu.Name</h5>
+                        @if (!string.IsNullOrEmpty(menu.Description))
+                        {
+                            <p class="text-muted"><em>@menu.Description</em></p>
+                        }
+                        @* Add Start/End time if your model/view needs it
+                           <small>Active: @menu.StartTime?.ToString("g") - @menu.EndTime?.ToString("g")</small>
+                        *@
 
                                         <div id="ingredients-@menuItems.Id" class="detail-lists">
                                             <h6>Ingredients</h6>
