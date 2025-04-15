@@ -65,8 +65,8 @@ main {
 
 
 .menu-img {
-    width: 100%;
     max-width: 330px;
+    width: 250px;
     height: 180px;
     border-radius: 10px 10px 0 0;
 }
@@ -113,9 +113,6 @@ main {
     margin-top: 11px;
 }
 
-    .order-button:hover {
-        color: antiquewhite;
-    }
 
 .detail-lists {
     display: none;
@@ -178,6 +175,12 @@ li {
         .details button[b-fwnk6dwwrj] {
             padding: 2px 8px;
         }
+    .menu-img {
+        max-width: 330px;
+        width: 220px;
+        height: 180px;
+        border-radius: 10px 10px 0 0;
+    }
 }
 
     @media (min-width: 320px) {
@@ -189,6 +192,8 @@ li {
                 padding: 5px;
                 font-size: 14px;
             }
+
+        
     }
 
     @media (min-width: 375px) {
@@ -201,5 +206,19 @@ li {
                 font-size: 16px;
             }
     }
+
+
+.menu-item:hover .big-container {
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+}
+
+.order-button:hover {
+    transform: scale(1.01);
+    transition: transform 0.2s ease;
+    background-color: #ab8143;
+}
+
+
 
 

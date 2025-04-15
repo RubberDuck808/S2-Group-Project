@@ -25,5 +25,7 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 
+app.MapFallbackToPage("/ManualCode");
+
 app.Run();
 
