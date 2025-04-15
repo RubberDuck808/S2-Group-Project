@@ -161,7 +161,8 @@ body {
     -webkit-overflow-scrolling: touch;
     background-color: #fff;
     scrollbar-width: none;
-    scroll-snap-type: x mandatory;
+    -ms-overflow-style: none;
+    z-index: 10;
 }
 
     .scroll-container::-webkit-scrollbar {
@@ -174,7 +175,6 @@ body {
     margin: 0 10px;
     vertical-align: top;
     text-align: center;
-    scroll-snap-align: start;
 }
 
 .scroll-card {
@@ -185,13 +185,14 @@ body {
     position: relative;
 }
 
-.scroll-image-placeholder {
+.scroll-image {
     width: 100px;
     height: 80px;
-    background-color: white;
+    object-fit: cover;
     border-radius: 5px;
     margin: 0 auto 8px;
     display: block;
+    background-color: white;
 }
 
 .scroll-title {
@@ -206,6 +207,8 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+
 
 /*=====================
     Kitchen Orders
