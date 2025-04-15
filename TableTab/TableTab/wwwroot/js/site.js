@@ -1,4 +1,3 @@
-﻿//// site.js
 
 //class MenuHandler {
 //    constructor(categoryDetailsContainerId, basketItemsListId, basketTotalId, totalAmountId, checkoutBtnId, menuContainerSelector, orderButtonId, orderMessageId, payNowButtonId) {
@@ -272,12 +271,6 @@ function showTab(tabId, buttonId) {
     allDetails.forEach(detail => detail.style.display = 'none');
     allButtons.forEach(btn => btn.style.textDecoration = 'none');
 
-    // Toggle visibility and underline
-    if (isActive) {
-        tab.style.display = 'none'; // Keep the details visible
-        button.style.textDecoration = 'none'; // Remove underline
-    } else {
-        tab.style.display = 'block'; // Show the selected details
-        button.style.textDecoration = 'underline'; // Underline the button
-    }
-}
+    window.menuHandler = menuHandler;
+});
+>>>>>>> ed4abe619d9009de4fdd5e0a496f1ce096082ec1

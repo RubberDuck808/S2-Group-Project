@@ -70,6 +70,7 @@ body {
     transition: top 0.5s ease-in-out;
     border-radius: 10px;
     overflow-y: auto;
+    z-index: 1000;
 }
 
     /* When active, slide it down */
@@ -126,6 +127,7 @@ body {
     background-color: #fff;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    z-index: 10;
 }
 
     .scroll-container::-webkit-scrollbar {

@@ -14,7 +14,7 @@
         public double? Proteins { get; set; }
         public double? Carbohydrates { get; set; }
         public double? Fats { get; set; }
-        public List<double?> Nutrients =new List<double?>();
+        public Dictionary<string, double?> Nutrients = new();
         public List<Ingredient> Ingredients { get; set; } = new List<Ingredient>();
 
         // Constructor expects int? for categoryId
@@ -25,10 +25,11 @@
             Id = id; Menu = menu; Name = name; Description = description; Price = price;
             CategoryId = categoryId; ImageUrl = imageUrl; Availability = availability; Calories = calories;
             Proteins = proteins; Carbohydrates = carbohydrates; Fats = fats; Ingredients = ingredients ?? new List<Ingredient>();
-            Nutrients.Add(proteins);
-            Nutrients.Add(carbohydrates);
-            Nutrients.Add(fats);
+            Nutrients["Proteins"] = proteins;
+            Nutrients["Carbohydrates"] = carbohydrates;
+            Nutrients["Fats"] = fats;
         }
+        
 
         /* public void ChangeAvailability(bool availability)
          { this.availability = availability; }
