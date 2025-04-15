@@ -61,8 +61,6 @@
     <div class="menu-container">
         @if (Model.TableData != null && Model.TableData.Restaurant?.Menus != null)
         {
-            
-        
             @foreach (var menu in Model.TableData.Restaurant.Menus)
             {
                 @if (menu.Items != null)
@@ -72,7 +70,7 @@
                    
                         <div class="menu-item p-3">
                             <div class="big-container">
-                                <img src="@menuItems" class="menu-img" alt="@menuItems.Name">
+                                <img src=@menuItems.ImageUrl class="menu-img" alt="@menuItems.Name">
 
                                 <div class="information">
                                     <div class="first-row">
@@ -163,3 +161,4 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>
+@await Html.PartialAsync("_ManualCodePartial")

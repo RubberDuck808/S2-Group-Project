@@ -22,13 +22,13 @@ namespace TableTab.Pages
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
 
-        public async Task OnGetAsync([FromQuery] string? qr)
+        public async Task<IActionResult> OnGetAsync([FromQuery] string? qr)
         {
             if (string.IsNullOrWhiteSpace(qr))
             {
                 ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                return;
+                return RedirectToPage("/ManualCode");
             }
 
             _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
@@ -54,6 +54,8 @@ namespace TableTab.Pages
                 ErrorMessage = "An error occurred while trying to retrieve table data. Please try again later.";
                 TableData = null;
             }
+
+            return Page();
         }
 
 

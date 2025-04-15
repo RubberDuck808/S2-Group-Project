@@ -65,8 +65,8 @@ main {
 
 
 .menu-img {
-    width: 100%;
     max-width: 330px;
+    width: 250px;
     height: 180px;
     border-radius: 10px 10px 0 0;
 }
@@ -178,6 +178,12 @@ li {
         .details button[b-fwnk6dwwrj] {
             padding: 2px 8px;
         }
+    .menu-img {
+        max-width: 330px;
+        width: 220px;
+        height: 180px;
+        border-radius: 10px 10px 0 0;
+    }
 }
 
     @media (min-width: 320px) {
@@ -189,6 +195,8 @@ li {
                 padding: 5px;
                 font-size: 14px;
             }
+
+        
     }
 
     @media (min-width: 375px) {
