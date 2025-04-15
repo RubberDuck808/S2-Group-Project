@@ -43,32 +43,33 @@ namespace TableTab.Data
                 // SQL Query 
                 const string query = @"
                     SELECT
-                        r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
-                        r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
-                        t.id AS TableId, t.qr_code AS TableQrCode,
-                        m.id AS MenuId, m.name AS MenuName, m.description AS MenuDescription,
-                        m.start_time AS MenuStartTime, m.end_time AS MenuEndTime,
-                        i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
-                        i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
-                        i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
-                        i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates, i.fats as ItemFats,
-                        ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
-                    FROM
-                        dbo.Tables AS t
-                    INNER JOIN
-                        dbo.Restaurants AS r ON t.restaurant_id = r.id
-                    INNER JOIN
-                        dbo.Menus AS m ON r.id = m.restaurant_id
-                    INNER JOIN
-                        dbo.Items AS i ON m.id = i.menu_id
-                    LEFT JOIN
-                        dbo.Item_Ingredients AS ii ON i.id = ii.item_id
-                    LEFT JOIN
-                        dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
-                    WHERE
-                        t.qr_code = @QrCode
-                    ORDER BY
-                        r.id, m.id, i.id, ing.id;";
+    r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
+    r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
+    t.id AS TableId, t.qr_code AS TableQrCode,
+    m.id AS MenuId, m.name AS MenuName, m.description AS MenuDescription,
+    m.start_time AS MenuStartTime, m.end_time AS MenuEndTime,
+    i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
+    i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
+    i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
+    i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates, i.fats as ItemFats,
+	i.milk as ItemMilk, i.eggs as ItemEggs, i.fish as ItemFish, i.peanuts as ItemPeanuts, i.wheat as ItemWheat,i.soybeans as ItemSoybeans,
+    ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
+FROM
+    dbo.Tables AS t
+INNER JOIN
+    dbo.Restaurants AS r ON t.restaurant_id = r.id
+INNER JOIN
+    dbo.Menus AS m ON r.id = m.restaurant_id
+INNER JOIN
+    dbo.Items AS i ON m.id = i.menu_id
+LEFT JOIN
+    dbo.Item_Ingredients AS ii ON i.id = ii.item_id
+LEFT JOIN
+    dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
+WHERE
+    t.qr_code = 'qrcode'
+ORDER BY
+    r.id, m.id, i.id, ing.id;";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
@@ -98,6 +99,9 @@ namespace TableTab.Data
                             int itemCarbOrd = reader.GetOrdinal("ItemCarbohydrates"); int ingIdOrd = reader.GetOrdinal("IngredientId");
                             int ingNameOrd = reader.GetOrdinal("IngredientName"); int itemFatOrd = reader.GetOrdinal("ItemFats");
                             int ingQtyOrd = reader.GetOrdinal("IngredientQuantity");
+                            int itemMilk = reader.GetOrdinal("ItemMilk"); int itemPeanuts = reader.GetOrdinal("ItemPeanuts");
+                            int itemEggs = reader.GetOrdinal("ItemEggs"); int itemWheat = reader.GetOrdinal("ItemWheat");
+                            int itemFish = reader.GetOrdinal("ItemFish"); int itemSoybeans = reader.GetOrdinal("ItemSoybeans");
 
                             while (await reader.ReadAsync())
                             {
@@ -158,6 +162,12 @@ namespace TableTab.Data
                                         await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
                                         await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
                                         await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
+                                        await reader.IsDBNullAsync(itemMilk) ? null : (int?)reader.GetInt32(itemMilk),
+                                        await reader.IsDBNullAsync(itemEggs) ? null : (int?)reader.GetInt32(itemEggs),
+                                        await reader.IsDBNullAsync(itemFish) ? null : (int?)reader.GetInt32(itemFish),
+                                        await reader.IsDBNullAsync(itemPeanuts) ? null : (int?)reader.GetInt32(itemPeanuts),
+                                        await reader.IsDBNullAsync(itemWheat) ? null : (int?)reader.GetInt32(itemWheat),
+                                        await reader.IsDBNullAsync(itemSoybeans) ? null : (int?)reader.GetInt32(itemSoybeans),
                                         new List<Ingredient>()
                                     );
                                     items.Add(itemId, currentItem);
