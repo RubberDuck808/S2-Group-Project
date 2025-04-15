@@ -90,8 +90,7 @@
               "RelativeToolTip": "TableTab\\Pages\\Payment.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-04T12:33:06.097Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-04T12:33:06.097Z"
             },
             {
               "$type": "Document",
@@ -103,8 +102,7 @@
               "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-04T12:28:39.309Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-04T12:28:39.309Z"
             },
             {
               "$type": "Document",
@@ -116,8 +114,7 @@
               "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml",
               "ViewState": "AgIAABsAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-04T12:28:34.926Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-04T12:28:34.926Z"
             },
             {
               "$type": "Document",
@@ -129,8 +126,7 @@
               "RelativeToolTip": "TableTab\\wwwroot\\js\\site.js",
               "ViewState": "AgIAAPEAAAAAAAAAAAAQwAQBAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2025-04-04T12:13:03.506Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-04T12:13:03.506Z"
             },
             {
               "$type": "Document",
@@ -142,8 +138,7 @@
               "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAB8AAAAAAAAAAAAuwDAAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-04T12:13:03.522Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-04T12:13:03.522Z"
             },
             {
               "$type": "Document",
@@ -163,9 +158,9 @@
               "Title": "site.css",
               "DocumentMoniker": "C:\\Users\\user\\source\\repos\\newGroupProject\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
               "RelativeDocumentMoniker": "TableTab\\wwwroot\\css\\site.css",
-              "ToolTip": "C:\\Users\\user\\source\\repos\\newGroupProject\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "TableTab\\wwwroot\\css\\site.css",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAwwIEAAAAQAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\newGroupProject\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css*",
+              "RelativeToolTip": "TableTab\\wwwroot\\css\\site.css*",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAwwHoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2025-04-04T12:13:03.528Z",
               "EditorCaption": ""
@@ -180,8 +175,7 @@
               "RelativeToolTip": "TableTab\\wwwroot\\js\\basket.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2025-04-14T21:00:20.804Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-14T21:00:20.804Z"
             },
             {
               "$type": "Document",
