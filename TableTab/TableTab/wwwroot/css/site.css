@@ -10,6 +10,7 @@ html {
 
 body {
     margin-bottom: 60px;
+    background-color: #F7EBE8;
 }
 
 /* Responsive root font size */
@@ -159,10 +160,11 @@ body {
     padding: 15px 10px;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
-    background-color: #fff;
+    background-color: #F7EBE8;
     scrollbar-width: none;
     -ms-overflow-style: none;
     z-index: 10;
+    max-width: 650px;
 }
 
     .scroll-container::-webkit-scrollbar {
@@ -335,3 +337,5 @@ main {
         padding: 10px;
     }
 }
+
+
