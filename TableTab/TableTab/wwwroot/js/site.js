@@ -259,18 +259,41 @@
 //    window.menuHandler = menuHandler;
 //});
 
-function showTab(tabId, buttonId) {
-    let tab = document.getElementById(tabId);
+//function showTab(tabId, buttonId) {
+//    let tab = document.getElementById(tabId);
+//    let button = document.getElementById(buttonId);
+//    let allDetails = document.querySelectorAll('.detail-lists');
+//    let allButtons = document.querySelectorAll('.tab-content');
+
+//    let isActive = tab.style.display === 'block';
+
+//    // Hide all detail sections and remove underline from all buttons
+//    allDetails.forEach(detail => detail.style.display = 'none');
+//    allButtons.forEach(btn => btn.style.textDecoration = 'none');
+
+//    window.menuHandler = menuHandler;
+//});
+
+
+    function showTab(tabId, buttonId) {
+        let tab = document.getElementById(tabId);
     let button = document.getElementById(buttonId);
     let allDetails = document.querySelectorAll('.detail-lists');
     let allButtons = document.querySelectorAll('.tab-content');
 
     let isActive = tab.style.display === 'block';
 
-    // Hide all detail sections and remove underline from all buttons
-    allDetails.forEach(detail => detail.style.display = 'none');
-    allButtons.forEach(btn => btn.style.textDecoration = 'none');
+        // Hide all detail sections and remove underline from all buttons
+        allDetails.forEach(detail => detail.style.display = 'none');
+        allButtons.forEach(btn => btn.style.textDecoration = 'none');
 
-    window.menuHandler = menuHandler;
-});
->>>>>>> ed4abe619d9009de4fdd5e0a496f1ce096082ec1
+    // Toggle visibility and underline
+    if (isActive) {
+        tab.style.display = 'none'; // Keep the details visible
+    button.style.textDecoration = 'none'; // Remove underline
+        } else {
+        tab.style.display = 'block'; // Show the selected details
+    button.style.textDecoration = 'underline'; // Underline the button
+        }
+    }
+
