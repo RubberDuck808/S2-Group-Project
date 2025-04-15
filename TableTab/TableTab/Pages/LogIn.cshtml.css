@@ -1,0 +1,54 @@
+﻿.full-container {
+    background-color: #9C2D2F;
+    color: white;
+    width: 350px;
+    height: 375px;
+    
+}
+
+main{
+    flex-grow:0;
+}
+
+.full-container img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50px;
+    display: block;
+    margin: auto;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+label {
+    margin-bottom: 5px;
+}
+
+input {
+    margin-bottom: 15px;
+    height: 30px;
+    width: 245px;
+}
+
+h3 {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.form{
+    margin: auto;
+    align-items: center;
+    margin-left: 15%;
+    margin-right: 15%;
+}
+
+#login {
+    width: 150px;
+    border: none;
+    background-color: #C1964B;
+    border-radius: 5px;
+    margin-top: 10px;
+    color: white;
+    margin: 10px auto;
+    display: block;
+}

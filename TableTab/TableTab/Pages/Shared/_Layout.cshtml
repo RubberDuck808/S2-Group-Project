@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -8,25 +9,25 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TableTab.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="@ViewData["BodyClass"]">
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <img class="navbar-brand" asp-area="" asp-page="/Index" src="LogoText.png"/>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
+            <div class="container navbar-container">
+                <a class="Logo" asp-page="/Index">
+                    <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
+                </a>
+
+                <!-- Basket Icon (Same as before, just added id="basketToggle") -->
+                <a class="Basket" asp-page="/Basket" id="basketToggle">
+                    <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon">
+                </a>
+
+                <!-- Basket Dropdown -->
+                <div id="basketDropdown" class="basket-hidden">
+                    <iframe src="/Basket" class="basket-frame"></iframe>
                 </div>
+
             </div>
         </nav>
     </header>
@@ -45,7 +46,9 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/basket.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

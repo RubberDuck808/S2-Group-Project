@@ -8,5 +8,10 @@ namespace TableTab.Pages
         public void OnGet()
         {
         }
+
+        public IActionResult OnPostRedirect(string code)
+        {
+            return RedirectToPage("/Index", new { qr = code });
+        }
     }
 }
