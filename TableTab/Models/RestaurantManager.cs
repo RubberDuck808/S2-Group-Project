@@ -1,6 +1,6 @@
 ﻿namespace TableTab.Models
 {
-    public class RestaurantsManager
+    public class RestaurantManager
     {
         List<Restaurant> restaurants = new List<Restaurant>();
         public void AddRestaurant(Restaurant restaurant)
