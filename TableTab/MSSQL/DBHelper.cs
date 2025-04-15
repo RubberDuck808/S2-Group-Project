@@ -99,8 +99,8 @@ ORDER BY
                             int itemCarbOrd = reader.GetOrdinal("ItemCarbohydrates"); int ingIdOrd = reader.GetOrdinal("IngredientId");
                             int ingNameOrd = reader.GetOrdinal("IngredientName"); int itemFatOrd = reader.GetOrdinal("ItemFats");
                             int ingQtyOrd = reader.GetOrdinal("IngredientQuantity");
-                            int ItemMilk = reader.GetOrdinal("ItemMilk"); int itemPeanuts = reader.GetOrdinal("ItemPeanuts");
-                            int ItemEggs = reader.GetOrdinal("ItemEggs"); int itemWheat = reader.GetOrdinal("ItemWheat");
+                            int itemMilk = reader.GetOrdinal("ItemMilk"); int itemPeanuts = reader.GetOrdinal("ItemPeanuts");
+                            int itemEggs = reader.GetOrdinal("ItemEggs"); int itemWheat = reader.GetOrdinal("ItemWheat");
                             int itemFish = reader.GetOrdinal("ItemFish"); int itemSoybeans = reader.GetOrdinal("ItemSoybeans");
 
                             while (await reader.ReadAsync())
@@ -162,6 +162,12 @@ ORDER BY
                                         await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
                                         await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
                                         await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
+                                        await reader.IsDBNullAsync(itemMilk) ? null : (int?)reader.GetInt32(itemMilk),
+                                        await reader.IsDBNullAsync(itemEggs) ? null : (int?)reader.GetInt32(itemEggs),
+                                        await reader.IsDBNullAsync(itemFish) ? null : (int?)reader.GetInt32(itemFish),
+                                        await reader.IsDBNullAsync(itemPeanuts) ? null : (int?)reader.GetInt32(itemPeanuts),
+                                        await reader.IsDBNullAsync(itemWheat) ? null : (int?)reader.GetInt32(itemWheat),
+                                        await reader.IsDBNullAsync(itemSoybeans) ? null : (int?)reader.GetInt32(itemSoybeans),
                                         new List<Ingredient>()
                                     );
                                     items.Add(itemId, currentItem);
