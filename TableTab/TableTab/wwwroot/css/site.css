@@ -1,18 +1,9 @@
+/*=====================
+    Base Styles
+=====================*/
+
 html {
     font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
     position: relative;
     min-height: 100%;
 }
@@ -21,49 +12,81 @@ body {
     margin-bottom: 60px;
 }
 
+/* Responsive root font size */
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
 
+/* Focus Styles */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
 
-/*Navbar section*/
+/*=====================
+    Navbar
+=====================*/
 
 .navbar-custom {
     background-color: #9C2D2F;
     min-height: 85px;
     display: flex;
     justify-content: space-between;
-    width: 100%;
     align-items: center;
+    width: 100%;
+    padding: 0 20px;
+    flex-wrap: wrap;
 }
 
 .logo-icon {
-    height: 50px;
+    max-width: 100%;
+    height: auto;
     width: 120px;
 }
 
 .basket-icon {
-    height: 50px;
+    max-width: 100%;
+    height: auto;
     width: 50px;
 }
 
 .basket-title {
     text-align: center;
-    font-size: 24px;
+    font-size: clamp(16px, 2vw, 24px);
     font-weight: bold;
     margin-top: 10px;
 }
 
-.final-message {
-    text-align: center; /* Centers text horizontally */
-    display: block;
-    margin: 20px auto; /* Adds spacing and centers block elements */
-    font-size: 16px;
-    font-weight: bold;
+.hide-navbar .navbar {
+    display: none;
 }
-/* Basket dropdown styling */
+
+/*=====================
+    Final Message
+=====================*/
+
+.final-message {
+    text-align: center;
+    margin: 20px auto;
+    font-size: clamp(14px, 1.2vw, 16px);
+    font-weight: bold;
+    display: block;
+}
+
+/*=====================
+    Basket Dropdown
+=====================*/
+
 #basketDropdown {
     position: fixed;
-    top: -100%; /* Initially hidden above the viewport */
-    /*right: 20px;*/ /* Adjust as needed */
-    width: 350px;
+    top: -100%;
+    width: 90%;
+    max-width: 350px;
     height: 500px;
     background-color: white;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
@@ -71,52 +94,64 @@ body {
     border-radius: 10px;
     overflow-y: auto;
     z-index: 1000;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-    /* When active, slide it down */
     #basketDropdown.active {
-        top: 85px; /* Adjust so it appears below the navbar */
+        top: 85px;
     }
 
-/* Style for iframe inside dropdown */
 .basket-frame {
     width: 100%;
     height: 100%;
     border: none;
 }
 
-.hide-navbar .navbar {
-    display: none;
+/* Tablet view: slightly wider */
+@media (min-width: 768px) {
+    #basketDropdown {
+        max-width: 375px;
+    }
 }
 
+/* Desktop view: wider dropdown */
+@media (min-width: 1024px) {
+    #basketDropdown {
+        max-width: 420px;
+    }
+}
+
+/*=====================
+    Buttons
+=====================*/
+
 .btn {
-    display: block; /* Makes it take full width */
-    width: 100%; /* Ensures it stretches */
-    padding: 12px 0; /* Adjusts button height */
-    font-size: 18px; /* Ensures text is readable */
-    font-weight: bold; /* Makes text bold */
-    text-align: center; /* Centers text */
-    text-decoration: none; /* Removes underline */
-    border-radius: 6px; /* Rounds the corners */
-    color: white !important; /* White text */
-    border: none; /* Removes borders */
-    cursor: pointer; /* Pointer effect on hover */
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    color: white !important;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
 }
 
 .btn-secondary {
-    background-color: #2590fb; /* Blue color */
+    background-color: #2590fb;
 }
 
     .btn-secondary:hover {
-        background-color: #1a73e8; /* Darker blue on hover */
+        background-color: #1a73e8;
     }
 
-.btn {
-    margin-top: 10px; /* Adds space above each button */
-}
-
-
-/* Menu Styles */
+/*=====================
+    Scrollable Menu
+=====================*/
 
 .scroll-container {
     width: 100%;
@@ -150,13 +185,14 @@ body {
     position: relative;
 }
 
-.scroll-image-placeholder {
+.scroll-image {
     width: 100px;
     height: 80px;
-    background-color: white;
+    object-fit: cover;
     border-radius: 5px;
     margin: 0 auto 8px;
     display: block;
+    background-color: white;
 }
 
 .scroll-title {
@@ -173,7 +209,10 @@ body {
 }
 
 
-/*Kitchen*/
+
+/*=====================
+    Kitchen Orders
+=====================*/
 
 #currentOrdersHeader {
     color: white;
@@ -200,7 +239,7 @@ body {
 .order-card {
     background: white;
     border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
     padding: 15px;
     border-left: 6px solid #9C2D2F;
     vertical-align: top;
@@ -272,3 +311,27 @@ main {
     .complete-btn:hover {
         background-color: #45a049;
     }
+
+/*=====================
+    Extra Responsive Tweaks
+=====================*/
+
+@media (max-width: 480px) {
+    .basket-title {
+        font-size: 18px;
+    }
+
+    .scroll-item {
+        width: 100px;
+    }
+
+    .order-card {
+        width: 260px;
+    }
+
+    .navbar-custom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+    }
+}
