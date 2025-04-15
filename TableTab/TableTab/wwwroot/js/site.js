@@ -255,26 +255,29 @@ class MenuHandler {
             this.isJumping = false;
         }, 50);
     }
+}
 
-    showTab(tabId, buttonId) {
-        let tab = document.getElementById(tabId);
-        let button = document.getElementById(buttonId);
-        let allDetails = document.querySelectorAll('.detail-lists');
-        let allButtons = document.querySelectorAll('.tab-content');
+function showTab(tabId, buttonId) {
+    let tab = document.getElementById(tabId);
+    let button = document.getElementById(buttonId);
+    let allDetails = document.querySelectorAll('.detail-lists');
+    let allButtons = document.querySelectorAll('.tab-content');
 
-        let isActive = tab.style.display === 'block';
+    let isActive = tab.style.display === 'block';
 
-        allDetails.forEach(detail => detail.style.display = 'none');
-        allButtons.forEach(btn => btn.style.textDecoration = 'none');
+    // Hide all detail sections and remove underline from all buttons
+    allDetails.forEach(detail => detail.style.display = 'none');
+    allButtons.forEach(btn => btn.style.textDecoration = 'none');
 
-        if (!isActive) {
-            tab.style.display = 'block';
-            button.style.textDecoration = 'underline';
-        } else {
-            tab.style.display = 'none';
-            button.style.textDecoration = 'none';
-        }
+    // Toggle visibility and underline
+    if (isActive) {
+        tab.style.display = 'none'; // Keep the details visible
+        button.style.textDecoration = 'none'; // Remove underline
+    } else {
+        tab.style.display = 'block'; // Show the selected details
+        button.style.textDecoration = 'underline'; // Underline the button
     }
+
 }
 
 document.addEventListener("DOMContentLoaded", function () {
