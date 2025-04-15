@@ -112,10 +112,14 @@
                                         <div id="allergies-@menuItems.Id" class="detail-lists">
                                             <h6>Allergies</h6>
                                             <ul>
-                                                @* @foreach (var allergy in menuItems.Allergies) *@
-                                                @* { *@
-                                                @*     <li>@allergy</li> *@
-                                                @* } *@
+                                                @foreach (var allergy in menuItems.Allergens) 
+                                                { 
+                                                    if (@allergy.Value == true)
+                                                    {
+                                                    <li>@allergy.Key</li>
+                                                    }
+                                                     
+                                                } 
                                             </ul>
                                         </div>
 

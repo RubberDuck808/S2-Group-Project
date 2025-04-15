@@ -162,12 +162,12 @@ ORDER BY
                                         await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
                                         await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
                                         await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
-                                        await reader.IsDBNullAsync(itemMilk) ? null : (int?)reader.GetInt32(itemMilk),
-                                        await reader.IsDBNullAsync(itemEggs) ? null : (int?)reader.GetInt32(itemEggs),
-                                        await reader.IsDBNullAsync(itemFish) ? null : (int?)reader.GetInt32(itemFish),
-                                        await reader.IsDBNullAsync(itemPeanuts) ? null : (int?)reader.GetInt32(itemPeanuts),
-                                        await reader.IsDBNullAsync(itemWheat) ? null : (int?)reader.GetInt32(itemWheat),
-                                        await reader.IsDBNullAsync(itemSoybeans) ? null : (int?)reader.GetInt32(itemSoybeans),
+                                        await reader.IsDBNullAsync(itemMilk) ? null : (bool?)reader.GetBoolean(itemMilk),
+                                        await reader.IsDBNullAsync(itemEggs) ? null : (bool?)reader.GetBoolean(itemEggs),
+                                        await reader.IsDBNullAsync(itemFish) ? null : (bool?)reader.GetBoolean(itemFish),
+                                        await reader.IsDBNullAsync(itemPeanuts) ? null : (bool?)reader.GetBoolean(itemPeanuts),
+                                        await reader.IsDBNullAsync(itemWheat) ? null : (bool?)reader.GetBoolean(itemWheat),
+                                        await reader.IsDBNullAsync(itemSoybeans) ? null : (bool?)reader.GetBoolean(itemSoybeans),
                                         new List<Ingredient>()
                                     );
                                     items.Add(itemId, currentItem);
