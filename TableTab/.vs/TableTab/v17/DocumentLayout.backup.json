@@ -1,16 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\models\\categoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|solutionrelative:models\\categoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -18,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -31,32 +22,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CategoryItem.cs",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Models\\CategoryItem.cs",
-              "RelativeDocumentMoniker": "Models\\CategoryItem.cs",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Models\\CategoryItem.cs",
-              "RelativeToolTip": "Models\\CategoryItem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-15T11:35:17.883Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AccountService.cs",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\AccountService.cs",
-              "RelativeDocumentMoniker": "Services\\AccountService.cs",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\AccountService.cs",
-              "RelativeToolTip": "Services\\AccountService.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-15T11:33:51.066Z",
-              "EditorCaption": ""
             }
           ]
         },
