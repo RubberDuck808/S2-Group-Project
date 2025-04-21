@@ -20,20 +20,44 @@ namespace TableTab.Pages
             {
                 KitchenOrder order = new KitchenOrder();
                 double itemsPrice = 0;
-                for (int y = 0; y < baskets[i].Count; y++)
-                {
-                    itemsPrice += (double)baskets[i][y].ItemPrice;
+
+                
+                var grouped = baskets[i]
+                    .GroupBy(item => item.ItemName)
+                    .Select(group => new
+                    {
+                        Name = group.Key,
+                        Quantity = group.Count(),
+                        FirstItem = group.First()
+                    });
+
+                List<BasketItemDTO> groupedItems = new List<BasketItemDTO>();
+
+                foreach(var group in grouped)
+{
+                    itemsPrice += (double)group.FirstItem.ItemPrice * group.Quantity;
+
+                    groupedItems.Add(new BasketItemDTO(
+                        group.FirstItem.ItemId,
+                        group.FirstItem.ItemName,
+                        group.FirstItem.ItemPrice,
+                        group.Quantity
+                    ));
                 }
+
                 order = KitchenOrder.Create(
-                        id: i,
-                        totalPrice: itemsPrice,
-                        tableNumber: 3,
-                        items: baskets[i],
-                        orderDate: DateTime.Now.AddMinutes(-10)
-                    );
+                    id: i,
+                    totalPrice: itemsPrice,
+                    tableNumber: 3,
+                    items: groupedItems,
+                    orderDate: DateTime.Now.AddMinutes(-10)
+                );
+
                 Orders.Add(order);
             }
         }
+
+
         public IActionResult OnPostRemoveItem(int orderId)
         {
             List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
