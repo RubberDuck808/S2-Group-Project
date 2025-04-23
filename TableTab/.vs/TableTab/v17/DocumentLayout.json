@@ -3,12 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,10 +50,6 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
             },
             {
@@ -42,13 +58,78 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "TableTab\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "TableTab\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAiwFsBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-04-23T18:57:28.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAABgAAAAAAAAAAAAiwCgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-04-23T18:54:13.48Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T18:53:56.428Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "_LayoutSidebars.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAACUAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T18:15:37.98Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ManagementStock.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-23T17:51:17.362Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "QRCode.cshtml",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
               "RelativeDocumentMoniker": "TableTab\\Pages\\QRCode.cshtml",
               "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
               "RelativeToolTip": "TableTab\\Pages\\QRCode.cshtml",
-              "ViewState": "AgIAABAAAAAAAAAAAAAIwDwAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-04-22T09:39:39.539Z",
               "EditorCaption": ""
@@ -61,7 +142,7 @@
               "RelativeDocumentMoniker": "TableTab\\Pages\\ManagerMain.cshtml",
               "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagerMain.cshtml",
               "RelativeToolTip": "TableTab\\Pages\\ManagerMain.cshtml",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAQwBEAAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAABsAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-04-22T09:23:13.865Z",
               "EditorCaption": ""
