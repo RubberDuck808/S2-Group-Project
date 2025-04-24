@@ -18,9 +18,10 @@ namespace TableTab.Models
         }
 
         public void ChangeName(string name)
-        { this.Name = name;}
+        { this.Name = name; }
 
-        public void ChangeDescription(string description) 
-        { this.Description = description;}
+        public void ChangeDescription(string description)
+        { this.Description = description; }
+
     }
 }

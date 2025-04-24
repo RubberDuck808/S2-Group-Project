@@ -1,30 +1,52 @@
-﻿.container-code {
+﻿
+.container-code {
     background-color: #EEEEEE;
-    width: 240px;
-    height: 200px;
-    font-size: 25px;
-    padding-top: 15px;
-    text-align:center;
+    max-width: 70vw;
+    width: 100%;
+    height: auto;
+    font-size: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+    margin: 2rem auto;
+    box-sizing: border-box;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Allows the main content to grow properly */
+    /*main {
+    flex-grow: 1;
+}*/
+    body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 main {
-    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
 }
 
 #code {
     border-radius: 15px;
     background-color: #D9D9D9;
-    width: 200px;
+    width: 90%;
+    max-width: 300px;
     border: none;
     margin-top: 10px;
     color: white;
-    padding-left: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 20px;
+    box-sizing: border-box;
 }
 
 input[type=text]:focus {
     background-color: #D0CDCD;
     border: none;
-    outline-width: 0;
+    outline: none;
 }
 
 #button {
@@ -32,13 +54,36 @@ input[type=text]:focus {
     background-color: #2C2727;
     color: white;
     text-align: center;
-    width: 170px;
+    width: 90%;
+    max-width: 250px;
     margin-top: 20px;
+    padding: 0.7rem;
+    font-size: 1rem;
+    cursor: pointer;
+    box-sizing: border-box;
+    /* height: 50px; */
+    /* text-decoration: solid; */
+    font-weight: 500;
+    font-size: 15px;
 }
 
 input[type=text]::placeholder {
-    text-align:left;
-    color:white;
+    text-align: left;
+    color: white;
 }
 
+@media (min-width: 768px) {
+    .container-code {
+        max-width: 400px;
+    }
 
+    #code,
+    #button {
+        font-size: 1.1rem;
+    }
+}
+
+label {
+    display: inline-block;
+    font-weight: 500;
+}

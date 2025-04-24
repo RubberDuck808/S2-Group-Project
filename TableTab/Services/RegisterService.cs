@@ -1,9 +1,9 @@
 ﻿using System;
-using TableTab.Models;   // Using Account, Admin, Chef, User from BLL.Models
-using TableTab.Data;     // Using DBHelper from DAL project
-using TableTab.AccountQuery; //
+using TableTab.Models;   
+using TableTab.Data;     
+using TableTab.AccountQuery; 
 using TableTab.Helpers;
-using DTO;               // Using PasswordHelper from BLL.Helpers
+using DTO;               
 
 namespace TableTab.Services
 {

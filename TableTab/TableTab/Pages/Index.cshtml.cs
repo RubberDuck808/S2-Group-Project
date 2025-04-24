@@ -1,9 +1,13 @@
+// Pages/Index.cshtml.cs
+
 using DTO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
+using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using Helpers; // <--- ADD THIS using directive for your custom extensions
 
 namespace TableTab.Pages
 {
@@ -11,8 +15,8 @@ namespace TableTab.Pages
     {
         private readonly DBHelper _dbHelper;
         private readonly ILogger<IndexModel> _logger;
+        private const string BasketSessionKey = "Basket"; // Define a constant key
 
-        // Constructor to receive DBHelper via Dependency Injection
         public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger)
         {
             _dbHelper = dbHelper;
@@ -21,23 +25,29 @@ namespace TableTab.Pages
 
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
+        public string? CurrentQrCode { get; private set; }
+        public int BasketItemCount { get; private set; }
 
-
+        // --- OnGetAsync ---
         public async Task OnGetAsync([FromQuery] string? qr)
         {
+            CurrentQrCode = qr;
+
             if (string.IsNullOrWhiteSpace(qr))
             {
-                // Option 1: Show a message asking for a QR code
                 ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                return; // Stop processing if no QR code is provided
+                //return RedirectToPage("/ManualCode");
             }
+
+            // Load basket count from session using your custom Get<T> extension
+            var currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey);
+            BasketItemCount = currentBasket?.Count ?? 0;
 
             _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
 
             try
             {
-                // Call your async DBHelper method using the qr code from the query string
                 TableData = await _dbHelper.GetTableDataByQRCodeAsync(qr);
 
                 if (TableData == null)
@@ -53,19 +63,29 @@ namespace TableTab.Pages
             }
             catch (Exception ex)
             {
-                // Log the detailed exception
                 _logger.LogError(ex, "An error occurred while fetching data for QR Code: {QrCode}", qr);
-                // Set a user-friendly error message
-                ErrorMessage = "An error occurred while trying to retrieve table data. Please check the logs or try again later.";
-                TableData = null; // Ensure data is null if an error occurred
+                ErrorMessage = "An error occurred while trying to retrieve table data. Please try again later.";
+                TableData = null;
             }
         }
 
-        // OnPost is not used in this scenario (data loaded on GET)
-        // You can leave it empty or remove it if you don't need POST handling
-        // public void OnPost()
-        // {
-        // }
-    }
+        // --- OnPostAddToOrder ---
+        public IActionResult OnPostAddToOrder(int itemId, string itemName, decimal itemPrice, string qr)
+        {
+            // 1. Get the current basket from Session using your custom Get<T> extension
+            List<BasketItemDTO> currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
 
-}
+            // 2. Add the new item
+            currentBasket.Add(new BasketItemDTO(itemId, itemName, itemPrice));
+            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, currentBasket.Count);
+
+            // 3. Save the updated basket back to Session using your custom Set<T> extension
+            // This calls the Set<List<BasketItemDTO>> method in Helpers/SessionHelper.cs
+            HttpContext.Session.Set(BasketSessionKey, currentBasket); // <--- This is the call using the custom extension
+
+            // 4. Redirect back to the Index page for the *same QR code*
+            //    No need to pass basketJson anymore!
+            return RedirectToPage("./Index", new { qr }); // Redirect back to the menu page
+        }
+    } // End of IndexModel class
+} // End of namespace

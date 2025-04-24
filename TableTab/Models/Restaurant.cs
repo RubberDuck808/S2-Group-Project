@@ -31,5 +31,6 @@
         {
             Id = id; Name = name; Location = location; Contact = contact; Owner = owner; *//* OwnerId = ownerId; *//* Menus = new List<Menu>();
         }*/
+
     }
 }

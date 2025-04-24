@@ -1,21 +1,16 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging; // <-- Added for logging
-using System;
-using System.Collections.Generic;
-using System.Data; // Required for CommandBehavior
-using System.Diagnostics; // <-- Added for Stopwatch
-using System.Linq;
-using System.Text; // <-- Added for StringBuilder
-using System.Threading.Tasks; // Required for async operations
-using TableTab.Models; // Assuming your models are in this namespace
+using Microsoft.Extensions.Logging;
+using System.Data;
+using System.Diagnostics;
+using TableTab.Models;
 
 namespace TableTab.Data
 {
     public class DBHelper
     {
         private readonly string _connection;
-        private readonly ILogger<DBHelper> _logger; // <-- Logger field added
+        private readonly ILogger<DBHelper> _logger; 
 
         // Constructor updated to accept ILogger
         public DBHelper(IConfiguration configuration, ILogger<DBHelper> logger)
@@ -28,8 +23,7 @@ namespace TableTab.Data
             _logger = logger; // Assign logger
         }
 
-        // Returns the specific Table object fully populated, or null if QR code not found
-        // Uses async/await for better scalability/responsiveness
+        
         public async Task<Table?> GetTableDataByQRCodeAsync(string qrcode)
         {
             Table? resultTable = null;
@@ -45,35 +39,36 @@ namespace TableTab.Data
             {
                 await conn.OpenAsync();
 
-                // SQL Query (Seems correct based on prior discussion)
+                // SQL Query 
                 const string query = @"
                     SELECT
-                        r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
-                        r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
-                        t.id AS TableId, t.qr_code AS TableQrCode,
-                        m.id AS MenuId, m.name AS MenuName, m.description AS MenuDescription,
-                        m.start_time AS MenuStartTime, m.end_time AS MenuEndTime,
-                        i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
-                        i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
-                        i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
-                        i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates,
-                        ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
-                    FROM
-                        dbo.Tables AS t
-                    INNER JOIN
-                        dbo.Restaurants AS r ON t.restaurant_id = r.id
-                    INNER JOIN
-                        dbo.Menus AS m ON r.id = m.restaurant_id
-                    INNER JOIN
-                        dbo.Items AS i ON m.id = i.menu_id
-                    LEFT JOIN
-                        dbo.Item_Ingredients AS ii ON i.id = ii.item_id
-                    LEFT JOIN
-                        dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
-                    WHERE
-                        t.qr_code = @QrCode
-                    ORDER BY
-                        r.id, m.id, i.id, ing.id;";
+    r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
+    r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
+    t.id AS TableId, t.qr_code AS TableQrCode,
+    m.id AS MenuId, m.name AS MenuName, m.description AS MenuDescription,
+    m.start_time AS MenuStartTime, m.end_time AS MenuEndTime,
+    i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
+    i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
+    i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
+    i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates, i.fats as ItemFats,
+	i.milk as ItemMilk, i.eggs as ItemEggs, i.fish as ItemFish, i.peanuts as ItemPeanuts, i.wheat as ItemWheat,i.soybeans as ItemSoybeans,
+    ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
+FROM
+    dbo.Tables AS t
+INNER JOIN
+    dbo.Restaurants AS r ON t.restaurant_id = r.id
+INNER JOIN
+    dbo.Menus AS m ON r.id = m.restaurant_id
+INNER JOIN
+    dbo.Items AS i ON m.id = i.menu_id
+LEFT JOIN
+    dbo.Item_Ingredients AS ii ON i.id = ii.item_id
+LEFT JOIN
+    dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
+WHERE
+    t.qr_code = 'qrcode'
+ORDER BY
+    r.id, m.id, i.id, ing.id;";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
@@ -101,8 +96,11 @@ namespace TableTab.Data
                             int itemImgOrd = reader.GetOrdinal("ItemImageUrl"); int itemAvailOrd = reader.GetOrdinal("ItemAvailability"); // <-- Ordinal for Availability
                             int itemCalOrd = reader.GetOrdinal("ItemCalories"); int itemProtOrd = reader.GetOrdinal("ItemProteins");
                             int itemCarbOrd = reader.GetOrdinal("ItemCarbohydrates"); int ingIdOrd = reader.GetOrdinal("IngredientId");
-                            int ingNameOrd = reader.GetOrdinal("IngredientName");
+                            int ingNameOrd = reader.GetOrdinal("IngredientName"); int itemFatOrd = reader.GetOrdinal("ItemFats");
                             int ingQtyOrd = reader.GetOrdinal("IngredientQuantity");
+                            int itemMilk = reader.GetOrdinal("ItemMilk"); int itemPeanuts = reader.GetOrdinal("ItemPeanuts");
+                            int itemEggs = reader.GetOrdinal("ItemEggs"); int itemWheat = reader.GetOrdinal("ItemWheat");
+                            int itemFish = reader.GetOrdinal("ItemFish"); int itemSoybeans = reader.GetOrdinal("ItemSoybeans");
 
                             while (await reader.ReadAsync())
                             {
@@ -144,10 +142,10 @@ namespace TableTab.Data
                                 int itemId = reader.GetInt32(itemIdOrd);
                                 if (!items.TryGetValue(itemId, out Item? currentItem))
                                 {
-                                    
+
                                     int? categoryId = await reader.IsDBNullAsync(itemCatOrd) ? (int?)null : reader.GetInt32(itemCatOrd);
 
-                                    
+
                                     bool availability = reader.GetBoolean(itemAvailOrd);
 
                                     currentItem = new Item(
@@ -156,13 +154,19 @@ namespace TableTab.Data
                                         reader.GetString(itemNameOrd),
                                         await reader.IsDBNullAsync(itemDescOrd) ? null : reader.GetString(itemDescOrd),
                                         (double)reader.GetDecimal(itemPriceOrd),
-                                        categoryId, 
+                                        categoryId,
                                         await reader.IsDBNullAsync(itemImgOrd) ? null : reader.GetString(itemImgOrd),
-                                        availability, 
+                                        availability,
                                         await reader.IsDBNullAsync(itemCalOrd) ? null : (double?)reader.GetDecimal(itemCalOrd),
                                         await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
                                         await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
-                                        0,
+                                        await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
+                                        await reader.IsDBNullAsync(itemMilk) ? null : (bool?)reader.GetBoolean(itemMilk),
+                                        await reader.IsDBNullAsync(itemEggs) ? null : (bool?)reader.GetBoolean(itemEggs),
+                                        await reader.IsDBNullAsync(itemFish) ? null : (bool?)reader.GetBoolean(itemFish),
+                                        await reader.IsDBNullAsync(itemPeanuts) ? null : (bool?)reader.GetBoolean(itemPeanuts),
+                                        await reader.IsDBNullAsync(itemWheat) ? null : (bool?)reader.GetBoolean(itemWheat),
+                                        await reader.IsDBNullAsync(itemSoybeans) ? null : (bool?)reader.GetBoolean(itemSoybeans),
                                         new List<Ingredient>()
                                     );
                                     items.Add(itemId, currentItem);
@@ -216,8 +220,8 @@ namespace TableTab.Data
                         _logger.LogError(ex, "Unexpected error processing data for QR Code: {QrCode}", qrcode);
                         throw;
                     }
-                } 
-            } 
+                }
+            }
 
             return resultTable;
         } // End GetTableDataByQRCodeAsync
@@ -225,100 +229,90 @@ namespace TableTab.Data
 
         // --- Helper Logging Methods ---
 
-       /* private void LogSummaryData(string qrCode, Table tableData, long startTime)
-        {
-            var duration = Stopwatch.GetElapsedTime(startTime);
-            _logger.LogInformation(
-                "Successfully retrieved and processed data for QR Code: {QrCode}. Duration: {DurationMs:F2}ms. Table: {TableId}, Restaurant: {RestaurantId} ('{RestaurantName}')",
-                qrCode,
-                duration.TotalMilliseconds,
-                tableData.Id,
-                tableData.Restaurant?.Id ?? 0,
-                tableData.Restaurant?.Name ?? "N/A"
-            );
+        /* private void LogSummaryData(string qrCode, Table tableData, long startTime)
+         {
+             var duration = Stopwatch.GetElapsedTime(startTime);
+             _logger.LogInformation(
+                 "Successfully retrieved and processed data for QR Code: {QrCode}. Duration: {DurationMs:F2}ms. Table: {TableId}, Restaurant: {RestaurantId} ('{RestaurantName}')",
+                 qrCode,
+                 duration.TotalMilliseconds,
+                 tableData.Id,
+                 tableData.Restaurant?.Id ?? 0,
+                 tableData.Restaurant?.Name ?? "N/A"
+             );
 
-            if (tableData.Restaurant?.Menus != null)
-            {
-                _logger.LogInformation("  Found {MenuCount} menu(s).", tableData.Restaurant.Menus.Count);
-                foreach (var menu in tableData.Restaurant.Menus)
-                {
-                    int itemCount = menu.Items?.Count ?? 0;
-                    _logger.LogInformation("    Menu ID: {MenuId} ('{MenuName}') - Contains {ItemCount} item(s).", menu.Id, menu.Name, itemCount);
-                }
-            }
-            else
-            {
-                _logger.LogInformation("  No menus found for Restaurant ID: {RestaurantId}.", tableData.Restaurant?.Id ?? 0);
-            }
-        }
+             if (tableData.Restaurant?.Menus != null)
+             {
+                 _logger.LogInformation("  Found {MenuCount} menu(s).", tableData.Restaurant.Menus.Count);
+                 foreach (var menu in tableData.Restaurant.Menus)
+                 {
+                     int itemCount = menu.Items?.Count ?? 0;
+                     _logger.LogInformation("    Menu ID: {MenuId} ('{MenuName}') - Contains {ItemCount} item(s).", menu.Id, menu.Name, itemCount);
+                 }
+             }
+             else
+             {
+                 _logger.LogInformation("  No menus found for Restaurant ID: {RestaurantId}.", tableData.Restaurant?.Id ?? 0);
+             }
+         }
 
-        // Optional detailed logger (use with Debug/Trace level)
-        private void LogDetailedData(string qrCode, Table tableData)
-        {
-            var logBuilder = new StringBuilder();
-            logBuilder.AppendLine($"--- Detailed Data for QR Code: {qrCode} ---");
-            logBuilder.AppendLine($"Table ID: {tableData.Id}, QR: {tableData.QrCode}");
+         // Optional detailed logger (use with Debug/Trace level)
+         private void LogDetailedData(string qrCode, Table tableData)
+         {
+             var logBuilder = new StringBuilder();
+             logBuilder.AppendLine($"--- Detailed Data for QR Code: {qrCode} ---");
+             logBuilder.AppendLine($"Table ID: {tableData.Id}, QR: {tableData.QrCode}");
 
-            if (tableData.Restaurant != null)
-            {
-                var r = tableData.Restaurant;
-                logBuilder.AppendLine($"  Restaurant ID: {r.Id}, Name: {r.Name}, Location: {r.Location}, Contact: {r.Contact}, OwnerID: {r.Owner?.Id ?? 0}");
+             if (tableData.Restaurant != null)
+             {
+                 var r = tableData.Restaurant;
+                 logBuilder.AppendLine($"  Restaurant ID: {r.Id}, Name: {r.Name}, Location: {r.Location}, Contact: {r.Contact}, OwnerID: {r.Owner?.Id ?? 0}");
 
-                if (r.Menus != null && r.Menus.Any())
-                {
-                    logBuilder.AppendLine($"  Menus ({r.Menus.Count}):");
-                    foreach (var m in r.Menus)
-                    {
-                        logBuilder.AppendLine($"    Menu ID: {m.Id}, Name: {m.Name}, Desc: {m.Description ?? "N/A"}");
-                        if (m.Items != null && m.Items.Any())
-                        {
-                            logBuilder.AppendLine($"    Items ({m.Items.Count}):");
-                            foreach (var i in m.Items)
-                            {
-                                // Log CategoryId as int?
-                                logBuilder.AppendLine($"      Item ID: {i.Id}, Name: {i.Name}, Price: {i.Price:F2}, CategoryID: {i.CategoryId?.ToString() ?? "NULL"}, Available: {i.Availability}");
-                                if (i.Ingredients != null && i.Ingredients.Any())
-                                {
-                                    logBuilder.Append($"      Ingredients ({i.Ingredients.Count}): ");
-                                    logBuilder.AppendLine(string.Join(", ", i.Ingredients.Select(ing => $"{ing.Name} ({ing.Id})")));
-                                }
-                                else
-                                {
-                                    logBuilder.AppendLine("      Ingredients: (None)");
-                                }
-                            }
-                        }
-                        else
-                        {
-                            logBuilder.AppendLine("    Items: (None)");
-                        }
-                    }
-                }
-                else
-                {
-                    logBuilder.AppendLine("  Menus: (None)");
-                }
-            }
-            else
-            {
-                logBuilder.AppendLine("  Restaurant: (None - Unexpected!)");
-            }
-            logBuilder.AppendLine($"--- End Detailed Data ---");
+                 if (r.Menus != null && r.Menus.Any())
+                 {
+                     logBuilder.AppendLine($"  Menus ({r.Menus.Count}):");
+                     foreach (var m in r.Menus)
+                     {
+                         logBuilder.AppendLine($"    Menu ID: {m.Id}, Name: {m.Name}, Desc: {m.Description ?? "N/A"}");
+                         if (m.Items != null && m.Items.Any())
+                         {
+                             logBuilder.AppendLine($"    Items ({m.Items.Count}):");
+                             foreach (var i in m.Items)
+                             {
+                                 // Log CategoryId as int?
+                                 logBuilder.AppendLine($"      Item ID: {i.Id}, Name: {i.Name}, Price: {i.Price:F2}, CategoryID: {i.CategoryId?.ToString() ?? "NULL"}, Available: {i.Availability}");
+                                 if (i.Ingredients != null && i.Ingredients.Any())
+                                 {
+                                     logBuilder.Append($"      Ingredients ({i.Ingredients.Count}): ");
+                                     logBuilder.AppendLine(string.Join(", ", i.Ingredients.Select(ing => $"{ing.Name} ({ing.Id})")));
+                                 }
+                                 else
+                                 {
+                                     logBuilder.AppendLine("      Ingredients: (None)");
+                                 }
+                             }
+                         }
+                         else
+                         {
+                             logBuilder.AppendLine("    Items: (None)");
+                         }
+                     }
+                 }
+                 else
+                 {
+                     logBuilder.AppendLine("  Menus: (None)");
+                 }
+             }
+             else
+             {
+                 logBuilder.AppendLine("  Restaurant: (None - Unexpected!)");
+             }
+             logBuilder.AppendLine($"--- End Detailed Data ---");
 
-            // Log the entire built string - use Debug or Trace level
-            _logger.LogDebug(logBuilder.ToString());
-        }
-*/
+             // Log the entire built string - use Debug or Trace level
+             _logger.LogDebug(logBuilder.ToString());
+         }
+ */
 
-    } // End DBHelper class
-
-    // --- Placeholder Models (Ensure your actual models match!) ---
-    // --- Make sure Item constructor expects int? for categoryId ---
-
-
-
-
-
-
-   
-} // End namespace TableTab.Data
+    }
+}

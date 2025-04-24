@@ -5,11 +5,14 @@ C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Deb
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Debug\net8.0\Models.deps.json
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Debug\net8.0\Models.dll
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Debug\net8.0\Models.pdb
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Debug\net8.0\DTO.dll
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\bin\Debug\net8.0\DTO.pdb
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.csproj.AssemblyReference.cache
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.AssemblyInfoInputs.cache
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.AssemblyInfo.cs
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.csproj.CoreCompileInputs.cache
+C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.csproj.Up2Date
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.dll
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\refint\Models.dll
 C:\Users\ACER\Desktop\Fontys\C#\Semester 2 Group Project\TableTab\Models\obj\Debug\net8.0\Models.pdb
