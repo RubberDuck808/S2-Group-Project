@@ -3,32 +3,48 @@
   "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\registration.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\registration.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{49CA7BD5-FE04-486A-B01F-2392D6948B6C}|DTO\\DTO.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{49CA7BD5-FE04-486A-B01F-2392D6948B6C}|DTO\\DTO.csproj|solutionrelative:dto\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{49CA7BD5-FE04-486A-B01F-2392D6948B6C}|DTO\\DTO.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\dto\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{49CA7BD5-FE04-486A-B01F-2392D6948B6C}|DTO\\DTO.csproj|solutionrelative:dto\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\services\\registerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\registerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\registration.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\registration.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\acer\\desktop\\fontys\\c#\\semester 2 group project\\tabletab\\tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,88 +70,146 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "site.css",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
-              "RelativeDocumentMoniker": "TableTab\\wwwroot\\css\\site.css",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "TableTab\\wwwroot\\css\\site.css",
-              "ViewState": "AgIAAD4BAAAAAAAAAAAiwFsBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-04-23T18:57:28.076Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "_Layout.cshtml.css",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml.css",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml.css",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml.css",
-              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml.css",
-              "ViewState": "AgIAABgAAAAAAAAAAAAiwCgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-04-23T18:54:13.48Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Login.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Login.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Login.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Login.cshtml",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAkwGUAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-23T18:53:56.428Z"
+              "WhenOpened": "2025-05-04T16:17:58.331Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "_LayoutSidebars.cshtml",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAAACUAAAACAAAAAAAAAA==",
+              "Title": "LogIn.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\LogIn.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\LogIn.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\LogIn.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\LogIn.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:17:23.687Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\LoginService.cs",
+              "RelativeDocumentMoniker": "Services\\LoginService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\LoginService.cs",
+              "RelativeToolTip": "Services\\LoginService.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwEcAAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:14:33.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginDTO.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\DTO\\LoginDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\LoginDTO.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\DTO\\LoginDTO.cs",
+              "RelativeToolTip": "DTO\\LoginDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:15:49.821Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\AccountService.cs",
+              "RelativeDocumentMoniker": "Services\\AccountService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\AccountService.cs",
+              "RelativeToolTip": "Services\\AccountService.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAowBEAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:07:04.05Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Program.cs",
+              "RelativeDocumentMoniker": "TableTab\\Program.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Program.cs",
+              "RelativeToolTip": "TableTab\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:06:18.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RegisterService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\RegisterService.cs",
+              "RelativeDocumentMoniker": "Services\\RegisterService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\Services\\RegisterService.cs",
+              "RelativeToolTip": "Services\\RegisterService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBAAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:04:17.462Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RegisterDTO.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\DTO\\RegisterDTO.cs",
+              "RelativeDocumentMoniker": "DTO\\RegisterDTO.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\DTO\\RegisterDTO.cs",
+              "RelativeToolTip": "DTO\\RegisterDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T16:03:52.55Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Registration.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Registration.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Registration.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Registration.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Registration.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-23T18:15:37.98Z",
+              "WhenOpened": "2025-05-04T16:00:24.539Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "ManagementStock.cshtml",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-23T17:51:17.362Z"
+              "Title": "Registration.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Registration.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Registration.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Registration.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\Registration.cshtml.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAkwDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T15:58:36.821Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "QRCode.cshtml",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\QRCode.cshtml",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\QRCode.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-22T09:39:39.539Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ManagerMain.cshtml",
-              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\ManagerMain.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagerMain.cshtml",
-              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\ManagerMain.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\ManagerMain.cshtml",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAAABsAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-22T09:23:13.865Z"
+              "DocumentIndex": 10,
+              "Title": "Basket.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Basket.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-04T11:10:08.176Z",
+              "EditorCaption": ""
             }
           ]
         },

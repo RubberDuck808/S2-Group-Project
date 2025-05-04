@@ -1,8 +1,5 @@
 ﻿using TableTab.Models;
-using TableTab.Data;
-using TableTab.AccountQuery;
-using DTO;
-using TableTab.Helpers;
+
 
 namespace TableTab.Services
 {
@@ -11,45 +8,57 @@ namespace TableTab.Services
         private readonly LoginService _loginService;
         private readonly RegisterService _registerService;
 
-        // Constructor where dependencies are injected.
-        public AccountService(AccountQueryDB accountQueryDB)
+        
+        public AccountService(LoginService loginService, RegisterService registerService)
         {
-            // Create specialized services using the same DBHelper instance.
-            _loginService = new LoginService(accountQueryDB);
-            _registerService = new RegisterService(accountQueryDB);
+            _loginService = loginService ?? throw new ArgumentNullException(nameof(loginService));
+            _registerService = registerService ?? throw new ArgumentNullException(nameof(registerService));
         }
 
-        // Delegate login/authentication functionality.
+        //  Login Delegations  // WIP
+
+        // Authenticate User 
         public Account AuthenticateUser(string email, string plainPassword)
         {
+            // Delegate to LoginService
             return _loginService.AuthenticateUser(email, plainPassword);
         }
 
-        // Delegate registration functionality.
-        public RegisterDTO RegisterUser(string username, string email, string plainPassword)
+        // Get Account By ID 
+        public Account GetAccountById(int id)
         {
+            
+            return _loginService.GetAccountById(id); 
+        }
+
+        // Update Profile 
+        public bool UpdateUserProfile(int accountId, string newName, string newEmail)
+        {
+            
+            return _loginService.UpdateUserProfile(accountId, newName, newEmail); 
+        }
+
+        // --- Registration Delegations ---
+
+        // Register User 
+        public bool RegisterUser(string username, string email, string plainPassword)
+        {
+            
             return _registerService.RegisterUser(username, email, plainPassword);
         }
 
-        public RegisterDTO RegisterChef(string name, string email, string plainPassword)
+        // Register Chef 
+        public bool RegisterChef(string name, string email, string plainPassword)
         {
+            
             return _registerService.RegisterChef(name, email, plainPassword);
         }
 
-        public RegisterDTO RegisterAdmin(string name, string email, string plainPassword)
+        // Register Admin 
+        public bool RegisterAdmin(string name, string email, string plainPassword)
         {
+            
             return _registerService.RegisterAdmin(name, email, plainPassword);
-        }
-
-       
-        public Account GetAccountById(int id)
-        {
-            return _loginService.GetAccountById(id);
-        }
-
-        public bool UpdateUserProfile(int accountId, string newName, string newEmail)
-        {
-            return _loginService.UpdateUserProfile(accountId, newName, newEmail);
         }
     }
 }

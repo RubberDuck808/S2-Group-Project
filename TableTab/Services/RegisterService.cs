@@ -1,93 +1,92 @@
 ﻿using System;
-using TableTab.Models;   
-using TableTab.Data;     
+using TableTab.Models;
 using TableTab.AccountQuery; 
 using TableTab.Helpers;
-using DTO;               
+using DTO; 
 
-namespace TableTab.Services
+namespace TableTab.Services 
 {
     public class RegisterService
     {
-        private readonly DBHelper _dbHelper;
+        
         private readonly AccountQueryDB _accountQueryDB;
 
-        // Constructor where DBHelper is injected.
+        
         public RegisterService(AccountQueryDB accountQuery)
         {
-            
-            _accountQueryDB = accountQuery;
+            _accountQueryDB = accountQuery ?? throw new ArgumentNullException(nameof(accountQuery));
         }
 
-        // Registers a standard User account.
-        public RegisterDTO RegisterUser(string username, string email, string plainPassword)
+        
+        public bool RegisterUser(string username, string email, string plainPassword)
         {
+            // Delegate to the internal method, specifying the "User" role
             return RegisterAccountInternal(username, email, plainPassword, "User");
         }
 
-        // Registers a Chef account.
-        public RegisterDTO RegisterChef(string name, string email, string plainPassword)
+        // Optional: Keep these if needed elsewhere, also returning bool
+        public bool RegisterChef(string name, string email, string plainPassword)
         {
             return RegisterAccountInternal(name, email, plainPassword, "Chef");
         }
 
-        // Registers an Admin account.
-        public RegisterDTO RegisterAdmin(string name, string email, string plainPassword)
+        public bool RegisterAdmin(string name, string email, string plainPassword)
         {
             return RegisterAccountInternal(name, email, plainPassword, "Admin");
         }
 
-        // Registration helper method.
-        private RegisterDTO RegisterAccountInternal(string name, string email, string plainPassword, string role)
+        // Internal helper method 
+        private bool RegisterAccountInternal(string name, string email, string plainPassword, string role)
         {
-            // Validate input fields.
+            // Basic input validation 
             if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(plainPassword))
             {
-                Console.WriteLine("Registration Error: Required fields (name, email, password) cannot be empty.");
-                return null;
+                Console.WriteLine($"Registration Error: Required fields cannot be empty. Name: '{name}', Email: '{email}'");
+                return false; 
             }
 
-            // Check if the email is already used.
+            // Check if email already exists using DAL
             Account existingAccount = _accountQueryDB.GetAccountByEmail(email);
             if (existingAccount != null)
             {
-                Console.WriteLine("Registration Info: Email '" + email + "' is already in use.");
-                return null;
+                Console.WriteLine($"Registration Info: Email '{email}' is already in use.");
+                return false; // Indicate failure (email taken)
             }
 
-            // Create the correct Account type based on the role.
-            Account newAccount = null;
-            if (string.Equals(role, "User", StringComparison.OrdinalIgnoreCase))
+            // Create the appropriate Account model based on role
+            Account newAccount;
+            switch (role.ToLowerInvariant()) // case-insensitive comparison
             {
-                newAccount = new User(name, email);
-            }
-            else if (string.Equals(role, "Chef", StringComparison.OrdinalIgnoreCase))
-            {
-                newAccount = new Chef(name, email);
-            }
-            else if (string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase))
-            {
-                newAccount = new Admin(name, email);
-            }
-            else
-            {
-                Console.WriteLine("Registration Error: Invalid role '" + role + "' specified internally.");
-                return null;
+                case "user":
+                    newAccount = new User(name, email);
+                    break;
+                case "chef":
+                    newAccount = new Chef(name, email);
+                    break;
+                case "admin":
+                    newAccount = new Admin(name, email);
+                    break;
+                default:
+                    Console.WriteLine($"Registration Error: Invalid role '{role}' specified.");
+                    return false; // Indicate failure (invalid role)
             }
 
-            // Hash the password using PasswordHelper.
+            // Hash the password
             string hashedPassword = PasswordHelper.HashPassword(plainPassword);
 
-            // Ask DBHelper to add the account.
+            // Attempt to add the account via DAL
             bool wasSuccessful = _accountQueryDB.AddAccount(newAccount, hashedPassword);
+
             if (!wasSuccessful)
             {
-                Console.WriteLine("Registration Error: DBHelper failed to add the account for " + email);
-                return null;
+                
+                Console.WriteLine($"Registration Error: Failed to add account for {email} in the database.");
+                return false; // (DB error)
             }
 
-            // Return the DTO with registration information.
-            return new RegisterDTO();
+            // Log success
+            Console.WriteLine($"Successfully registered {role}: {email}");
+            return true; 
         }
     }
 }
