@@ -12,7 +12,6 @@ namespace TableTab.Pages
 
         public void OnGet()
         {
-            // Mock data - leave commented or load real data
             BasketItems = new List<BasketItem>
             {
                 new BasketItem { Name = "Sushi Platter", Quantity = 2, Price = 12.99m },
@@ -26,14 +25,10 @@ namespace TableTab.Pages
                 Total += item.Quantity * item.Price;
             }
 
-            //TableNumber = 5;
+            TableNumber = 5;
         }
-
         public IActionResult OnPost()
         {
-            // This will be triggered when "Order Now" is clicked
-
-            // Send order to database, email kitchen, etc.
             TempData["OrderSuccess"] = "Your order is being prepared.";
 
             return RedirectToPage(); // Reload the same page

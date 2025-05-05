@@ -1,4 +1,5 @@
-﻿namespace TableTab.Models
+﻿using DTO;
+namespace TableTab.Models
 {
     public class KitchenOrder
     {
@@ -6,11 +7,11 @@
         public string TotalPrice { get; set; } 
         public int TableNumber { get; set; }
         public DateTime OrderDate { get; set; }
-        public List<string> Items { get; set; } = new List<string>();
+        public List<BasketItemDTO> Items { get; set; } = new List<BasketItemDTO>();
         public string Status { get; set; } = "Pending";
 
         public static KitchenOrder Create(int id, double totalPrice, int tableNumber,
-                                        List<string> items, DateTime? orderDate = null)
+                                        List<BasketItemDTO> items, DateTime? orderDate = null)
         {
             return new KitchenOrder
             {
@@ -21,5 +22,9 @@
                 Items = items
             };
         }
+        /*public KitchenOrder(List<Item> items) 
+        {
+            Items = items;
+        }*/
     }
 }
