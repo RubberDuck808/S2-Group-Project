@@ -4,7 +4,7 @@
     ViewData["BodyClass"] = "hide-navbar";
 }
 <div class="basket">
-    <h2 class="basket-title">Basket</h2>
+    <h1 class="basket-title">Basket</h1>
 
     <div class="basket-items">
         @if (Model.BasketItems.Any())
@@ -12,7 +12,7 @@
             @foreach (var item in Model.BasketItems)
             {
                 <span style="display: block;">
-                    @item.Name - Quantity: @item.Quantity - Price: @item.Price.ToString("C")
+                    @item.ItemName - Price: @item.ItemPrice.ToString("C")
                 </span>
             }
         }
@@ -24,7 +24,7 @@
     <div class="total-table-wrapper">
         <p class="total-table">
             Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
-            Table number: @(Model.TableNumber > 0 ? Model.TableNumber.ToString() : "---")
+            Table number: "---")
         </p>
     </div>
 
