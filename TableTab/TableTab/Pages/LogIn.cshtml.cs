@@ -24,27 +24,27 @@ namespace TableTab.Pages
         public string ReturnUrl { get; set; }
 
         [TempData]
-        public string ErrorMessage { get; set; } // To show general errors passed via TempData
+        public string ErrorMessage { get; set; } 
 
         public LoginModel(LoginService loginService)
         {
             _loginService = loginService ?? throw new ArgumentNullException(nameof(loginService));
         }
 
-        // Use OnGet, not OnGetAsync unless you have async operations here
+        
         public void OnGet(string returnUrl = null)
         {
             if (!string.IsNullOrEmpty(ErrorMessage))
             {
                 ModelState.AddModelError(string.Empty, ErrorMessage);
             }
-            ReturnUrl = returnUrl ?? Url.Content("~/"); // Set default return URL
+            ReturnUrl = returnUrl ?? Url.Content("~/"); 
         }
 
-        // Changed to OnPostAsync if/when HttpContext.SignInAsync is added
+      
         public IActionResult OnPost(string returnUrl = null)
         {
-            ReturnUrl = returnUrl ?? Url.Content("~/ManagerMain"); // Default redirect after successful login
+            ReturnUrl = returnUrl ?? Url.Content("~/ManagerMain"); 
 
             if (ModelState.IsValid) // Checks validation attributes on LoginDTO (Required, EmailAddress)
             {
@@ -55,13 +55,10 @@ namespace TableTab.Pages
                 {
                     // --- LOGIN SUCCESS ---
                     // !!! CRITICAL NEXT STEP: Implement persistent login !!!
-                    // You MUST add code here to actually sign the user in using
-                    // ASP.NET Core Identity or Cookie Authentication. Otherwise,
-                    // the user will not stay logged in on subsequent requests.
-                    // See previous response for commented-out cookie example.
+                    
                     Console.WriteLine($"Login successful for {authenticatedAccount.Email}. Redirecting to {ReturnUrl}");
 
-                    // Redirect to the target page (e.g., ManagerMain or the original requested URL)
+                    
                     return LocalRedirect(ReturnUrl);
                 }
                 else
@@ -73,9 +70,9 @@ namespace TableTab.Pages
                 }
             }
     
-            // If Input validation fails (e.g., Email format wrong)
+            
             Console.WriteLine("Login attempt failed due to invalid model state.");
-            return Page(); // Show the login page again with validation errors
+            return Page(); 
         }
     }
 }

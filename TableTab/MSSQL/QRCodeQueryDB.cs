@@ -12,7 +12,7 @@ namespace MSSQL
     public class QRCodeQueryDB
     {
         private readonly string _connectionString;
-        private const string DateFormatForDb = "yyyy-MM-dd"; // Format for NCHAR(10) CreatedDate
+        private const string DateFormatForDb = "yyyy-MM-dd";
 
         public QRCodeQueryDB(string connectionString)
         {
@@ -172,5 +172,88 @@ namespace MSSQL
             }
             return deletedFromDb;
         }
+    
+    public async Task<bool> UpdateTableQrCodePathAsync(int tableDbId, string relativeImagePath)
+        {
+            if (string.IsNullOrWhiteSpace(relativeImagePath))
+            {
+                // If path is empty, maybe we want to set qr_code to NULL or just return false
+                // For now, let's assume an empty path means an error or no update.
+                return false;
+            }
+            if (relativeImagePath.Length > 255)
+            {
+                throw new ArgumentOutOfRangeException(nameof(relativeImagePath), "Image path exceeds 255 characters.");
+            }
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                var commandText = @"UPDATE Tables SET qr_code = @RelativeImagePath WHERE id = @TableDbId;";
+                using (var command = new SqlCommand(commandText, connection))
+                {
+                    command.Parameters.AddWithValue("@RelativeImagePath", relativeImagePath);
+                    command.Parameters.AddWithValue("@TableDbId", tableDbId);
+                    int rowsAffected = await command.ExecuteNonQueryAsync();
+                    return rowsAffected > 0;
+                }
+            }
+        }
+
+        
+        public async Task<(int NewTableId, string GeneratedUniqueIdUUID)> AddTableAsync(int restaurantId, string userInputTableNumberString)
+        {
+            if (string.IsNullOrWhiteSpace(userInputTableNumberString))
+            {
+                throw new ArgumentNullException(nameof(userInputTableNumberString), "Table number cannot be empty.");
+            }
+            if (userInputTableNumberString.Length > 50)
+            {
+                throw new ArgumentOutOfRangeException(nameof(userInputTableNumberString), "Table number exceeds 50 characters.");
+            }
+
+            string newUniqueId = Guid.NewGuid().ToString();
+            if (newUniqueId.Length > 255)
+            {
+                newUniqueId = newUniqueId.Substring(0, 255);
+            }
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                
+                var commandText = @"
+                    INSERT INTO Tables (restaurant_id, table_number, unique_id_UUID, CreatedDate, qr_code) 
+                                        -- qr_code is set to NULL by default if not included or explicitly set to NULL
+                    OUTPUT INSERTED.id, INSERTED.unique_id_UUID 
+                                        -- Also output the UUID we just inserted
+                    VALUES (@RestaurantId, @UserInputTableNumber, @UniqueId, @CreatedDateString, NULL); 
+                                        -- Insert NULL for qr_code initially
+                                        -- The unique_id_UUID is inserted here.
+                    ";
+
+                using (var command = new SqlCommand(commandText, connection))
+                {
+                    command.Parameters.AddWithValue("@RestaurantId", restaurantId);
+                    command.Parameters.AddWithValue("@UserInputTableNumber", userInputTableNumberString);
+                    command.Parameters.AddWithValue("@UniqueId", newUniqueId); // Use the generated one
+                    command.Parameters.AddWithValue("@CreatedDateString", (object)DateTime.UtcNow.ToString(DateFormatForDb) ?? DBNull.Value);
+
+                    
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            int newId = reader.GetInt32(0); // First column in OUTPUT is id
+                            string insertedUuid = reader.GetString(1); // Second column is unique_id_UUID
+                            return (newId, insertedUuid);
+                        }
+                    }
+                    throw new Exception("Failed to add table or retrieve output, no ID/UUID returned.");
+                }
+            }
+        }
+        
     }
+
 }

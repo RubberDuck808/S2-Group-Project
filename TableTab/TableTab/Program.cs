@@ -1,9 +1,11 @@
 using TableTab.Data;
-// Required namespaces for session configuration
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
-using System; // Needed for TimeSpan
+using Microsoft.AspNetCore.Http; 
+using System;
+using TableTab.Services;
+using MSSQL;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,9 +22,18 @@ builder.Services.AddScoped<TableTab.Services.AccountService>();
 // AddDistributedMemoryCache is the simplest option for single-server apps.
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddDistributedMemoryCache();
+builder.Services.AddScoped<IQrCodeService, QrCodeService>();
 
-
-
+builder.Services.AddScoped<QRCodeQueryDB>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+    string connectionString = configuration.GetConnectionString("DefaultConnection");
+    if (string.IsNullOrEmpty(connectionString))
+    {
+        throw new InvalidOperationException("Connection string 'DefaultConnection' not found in appsettings.json.");
+    }
+    return new QRCodeQueryDB(connectionString);
+});
 
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>
