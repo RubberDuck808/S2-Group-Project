@@ -4,8 +4,146 @@
     ViewData["Title"] = "Payment";
 }
 
-<h2>Payment</h2>
-<p>Here you can complete your payment.</p>
+<div class="payment-container">
+    <h1 class="payment-title">Complete Payment</h1>
+    <div class="mini-auth-buttons">
+        <a asp-page="/Registration" class="mini-btn">Register</a>
+        <a asp-page="/Login" class="mini-btn">Login</a>
+    </div>
+   
 
-<!-- Example: A "Complete Payment" button -->
-<button id="completePaymentButton" class="btn btn-success">Complete Payment</button>
+    <div class="payment-content">
+        <!-- Order Summary Section -->
+        <div class="order-summary">
+            <h2>Your Orders</h2>
+            
+            @if (Model.AllOrders.Any())
+            {
+                @foreach (var order in Model.AllOrders)
+                {
+                    <div class="order-group">
+                        <h3>Order #@order.OrderId - @order.OrderDate.ToString("g")</h3>
+                        <div class="order-items">
+                            @foreach (var item in order.Items)
+                            {
+                                <div class="order-item">
+                                    <span class="item-name">@item.Name</span>
+                                    <span class="item-quantity">x@item.Quantity</span>
+                                    <span class="item-price">@item.Price.ToString("C")</span>
+                                </div>
+                            }
+                        </div>
+                        <div class="order-total">
+                            <span>Order Total:</span>
+                            <span>@order.Total.ToString("C")</span>
+                        </div>
+                    </div>
+                }
+                
+                <div class="grand-total">
+                    <span>Total Amount Due:</span>
+                    <span>@Model.GrandTotal.ToString("C")</span>
+                </div>
+            }
+            else
+            {
+                <p>No orders found for your table.</p>
+            }
+        </div>
+
+        <!-- Payment Form Section -->
+        <div class="payment-form">
+            <h2>Payment Details</h2>
+            
+            <form method="post">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="Email" required class="form-control" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="Name" required class="form-control" />
+                </div>
+                
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="PaymentMethod" value="creditcard" checked />
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            Credit Card
+                        </label>
+                        
+                        <label class="payment-method">
+                            <input type="radio" name="PaymentMethod" value="ideal" />
+                            <i class="fas fa-university"></i>
+                            iDEAL
+                        </label>
+                        
+                        <label class="payment-method">
+                            <input type="radio" name="PaymentMethod" value="paypal" />
+                            <i class="fab fa-paypal"></i>
+                            PayPal
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="creditcard-fields">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" name="CardNumber" class="form-control" placeholder="1234 5678 9012 3456" />
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" name="Expiry" class="form-control" placeholder="MM/YY" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cvc">CVC</label>
+                            <input type="text" id="cvc" name="Cvc" class="form-control" placeholder="123" />
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Complete Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <p class="final-message">Thank you for dining with us!</p>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Show/hide payment method fields
+            $('input[name="PaymentMethod"]').change(function() {
+                $('#creditcard-fields').toggle($(this).val() === 'creditcard');
+            });
+            
+            // Format card number
+            $('#cardNumber').on('input', function() {
+                var value = $(this).val().replace(/\s+/g, '');
+                if (value.length > 0) {
+                    value = value.match(/.{1,4}/g).join(' ');
+                }
+                $(this).val(value);
+            });
+            
+            // Format expiry date
+            $('#expiry').on('input', function() {
+                var value = $(this).val().replace(/\D/g, '').substring(0, 4);
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2);
+                }
+                $(this).val(value);
+            });
+        });
+    </script>
+}
