@@ -21,6 +21,9 @@ builder.Services.AddScoped<TableTab.Services.AccountService>();
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddDistributedMemoryCache();
 
+
+
+
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>
 {

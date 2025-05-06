@@ -72,7 +72,7 @@ namespace TableTab.Pages
                     return Page(); // Show the login page again with the error message
                 }
             }
-
+    
             // If Input validation fails (e.g., Email format wrong)
             Console.WriteLine("Login attempt failed due to invalid model state.");
             return Page(); // Show the login page again with validation errors

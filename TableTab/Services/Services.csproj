@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="BarCode" Version="2025.3.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Hosting" Version="2.3.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.1" />
   </ItemGroup>
 
