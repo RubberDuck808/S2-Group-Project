@@ -8,6 +8,7 @@
         User user;
         DateTime orderdate;
         Status status;
+        List<Item> items;
         public Order(int id, double totalprice, Table table, User user, DateTime orderdate, Status status)
         {
             this.id = id;

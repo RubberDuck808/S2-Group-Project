@@ -7,9 +7,9 @@
         public string Name { get; set; }
         public string? Description { get; set; }
         public double Price { get; set; }
-        public int? CategoryId { get; set; } // Should be int?
+        public int? CategoryId { get; set; } 
         public string? ImageUrl { get; set; }
-        public bool Availability { get; set; } // Should be bool
+        public bool Availability { get; set; }
         public double? Calories { get; set; }
         public double? Proteins { get; set; }
         public double? Carbohydrates { get; set; }

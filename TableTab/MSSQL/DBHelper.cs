@@ -11,7 +11,7 @@ namespace TableTab.Data
     public class DBHelper:IDBHelper
     {
         private readonly string _connection;
-        private readonly ILogger<DBHelper> _logger; // <-- Logger field added
+        private readonly ILogger<DBHelper> _logger; 
 
         // Constructor updated to accept ILogger
         public DBHelper(IConfiguration configuration, ILogger<DBHelper> logger)
@@ -24,8 +24,7 @@ namespace TableTab.Data
             _logger = logger; // Assign logger
         }
 
-        // Returns the specific Table object fully populated, or null if QR code not found
-        // Uses async/await for better scalability/responsiveness
+        
         public async Task<Table?> GetTableDataByQRCodeAsync(string qrcode)
         {
             Table? resultTable = null;

@@ -1,4 +1,4 @@
-﻿@page
+@page
 @using Ninject.Activation
 @model IndexModel
 @{
@@ -147,87 +147,6 @@
             </div>
                     }
                 }
-
-
-                <div class="menu-container">
-                    @for (int i = 0; i < Model.TableData.Restaurant.Menus.Count; i++)
-                    {
-                        @if (Model.TableData.Restaurant.Menus[i].Items != null)
-                        {
-                            @for (int j = 0; j < Model.TableData.Restaurant.Menus[i].Items.Count; j++)
-                            {
-                                <div class="menu-item p-3">
-                                    <div class="big-container">
-                                        <img src="@Model.TableData.Restaurant.Menus[i].Items[j].ImageUrl" class="menu-img" alt="@Model.TableData.Restaurant.Menus[i].Items[j].Name">
-
-                                        <div class="information">
-                                            <div class="first-row">
-                                                <p class="item-name">@Model.TableData.Restaurant.Menus[i].Items[j].Name</p>
-                                                <p class="item-price">$@Model.TableData.Restaurant.Menus[i].Items[j].Price</p>
-                                            </div>
-
-                                            <p class="description">@Model.TableData.Restaurant.Menus[i].Items[j].Description</p>
-
-                                            <div class="details">
-                                                <button class="tab-content" id="btn-ingredients-@Model.TableData.Restaurant.Menus[i].Items[j].Id"
-                                                        onclick="showTab('ingredients-@Model.TableData.Restaurant.Menus[i].Items[j].Id', 'btn-ingredients-@Model.TableData.Restaurant.Menus[i].Items[j].Id')">
-                                                    Ingredients
-                                                </button>
-                                                <button class="tab-content" id="btn-allergies-@Model.TableData.Restaurant.Menus[i].Items[j].Id"
-                                                        onclick="showTab('allergies-@Model.TableData.Restaurant.Menus[i].Items[j].Id', 'btn-allergies-@Model.TableData.Restaurant.Menus[i].Items[j].Id')">
-                                                    Allergies
-                                                </button>
-                                                <button class="tab-content" id="btn-nutrition-@Model.TableData.Restaurant.Menus[i].Items[j].Id"
-                                                        onclick="showTab('nutrition-@Model.TableData.Restaurant.Menus[i].Items[j].Id', 'btn-nutrition-@Model.TableData.Restaurant.Menus[i].Items[j].Id')">
-                                                    Nutrition
-                                                </button>
-                                            </div>
-
-                                            <hr />
-
-                                            <div id="ingredients-@Model.TableData.Restaurant.Menus[i].Items[j].Id" class="detail-lists">
-                                                <h6>Ingredients</h6>
-                                                <ul>
-                                                    @foreach (var ingredient in Model.TableData.Restaurant.Menus[i].Items[j].Ingredients)
-                                                    {
-                                                        <li>@ingredient</li>
-                                                    }
-                                                </ul>
-                                            </div>
-
-                                            <div id="allergies-@Model.TableData.Restaurant.Menus[i].Items[j].Id" class="detail-lists">
-                                                <h6>Allergies</h6>
-                                                <ul>
-                                                    @* @foreach (var allergy in menuItems.Aller) *@
-                                                    @* { *@
-                                                    @*     <li>@allergy</li> *@
-                                                    @* } *@
-                                                </ul>
-                                            </div>
-
-                                            <div id="nutrition-@Model.TableData.Restaurant.Menus[i].Items[j].Id" class="detail-lists">
-                                                <h6>Nutrition</h6>
-                                                <ul>
-
-                                                    <li>@Model.TableData.Restaurant.Menus[i].Items[j]</li>
-
-                                                </ul>
-                                            </div>
-
-                                            <button method="post" class="order-button">Add to Order</button> @*event to get the element  *@
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                        }
-                    }
-
-                    }
-                </div>
-
-
-
-
             }
 
 

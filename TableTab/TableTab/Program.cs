@@ -11,12 +11,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<DBHelper>();
-
+builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
+builder.Services.AddScoped<TableTab.Services.RegisterService>();
+builder.Services.AddScoped<TableTab.Services.LoginService>();
+builder.Services.AddScoped<TableTab.Services.AccountService>();
 // *** 1. Configure Session State Services ***
 // Add a distributed cache service to store session data.
 // AddDistributedMemoryCache is the simplest option for single-server apps.
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddDistributedMemoryCache();
+
+
+
 
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>
