@@ -6,20 +6,22 @@ using System.Threading.Tasks;
 
 using TableTab.Models;   // Using Account, Admin, Chef, User from BLL.Models
 using TableTab.Data;     // Using DBHelper from DAL project
-using TableTab.Helpers;  // Using PasswordHelper from BLL.Helpers
+using TableTab.Helpers;
+using MSSQL;
+using Interfaces;  // Using PasswordHelper from BLL.Helpers
 
 namespace TableTab.Services 
 {
     // This service handles logic related to user accounts.
     // It depends on DBHelper for data access and PasswordHelper for hashing.
-    public class AccountService // Will need interface : public class AccountService : IAccountService
+    public class AccountService:IAccountService // Will need interface : public class AccountService : IAccountService
     {
 
-            private readonly DBHelper _dbHelper;
+            private readonly IDBHelper _dbHelper;
 
             // Constructor where dependencies are injected.
             // We need DBHelper to talk to the database.
-            public AccountService(DBHelper dbHelper)
+            public AccountService(IDBHelper dbHelper)
             {
                 _dbHelper = dbHelper;
             }

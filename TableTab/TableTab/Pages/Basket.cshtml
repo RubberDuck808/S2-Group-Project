@@ -12,7 +12,7 @@
             @foreach (var item in Model.BasketItems)
             {
                 <span style="display: block;">
-                    @item.ItemName - Price: @item.ItemPrice.ToString("C")
+                    @item.Name - Price: @item.Price.ToString("C")
                 </span>
             }
         }
