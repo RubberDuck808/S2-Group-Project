@@ -3,16 +3,36 @@
   "WorkspaceRootPath": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\rsaencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\rsaencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\rsakeygenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\rsakeygenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\azureservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\azureservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\readqr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\readqr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\privatekeymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\privatekeymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\models\\table.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -53,10 +73,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|solutionrelative:models\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\services\\readqr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F44BC2B8-5701-4BDE-8428-96DD62DEACB7}|Services\\Services.csproj|solutionrelative:services\\readqr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E3911363-7257-4875-8524-1C556E8B51C5}|Helpers\\Helpers.csproj|d:\\visualstudio\\projects\\tabletapv2\\s2-group-project\\tabletab\\helpers\\passwordhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -130,7 +146,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 27,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -158,7 +174,58 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
+              "Title": "AzureService.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\AzureService.cs",
+              "RelativeDocumentMoniker": "Services\\AzureService.cs",
+              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\AzureService.cs",
+              "RelativeToolTip": "Services\\AzureService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAADgvxIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-01T16:35:10.046Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RsaKeyGenerator.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\RsaKeyGenerator.cs",
+              "RelativeDocumentMoniker": "Services\\RsaKeyGenerator.cs",
+              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\RsaKeyGenerator.cs",
+              "RelativeToolTip": "Services\\RsaKeyGenerator.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAwwDEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-01T12:59:23.507Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PrivateKeyManager.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\PrivateKeyManager.cs",
+              "RelativeDocumentMoniker": "Services\\PrivateKeyManager.cs",
+              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\PrivateKeyManager.cs",
+              "RelativeToolTip": "Services\\PrivateKeyManager.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA0AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-25T09:29:06.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RsaEncryptionService.cs",
+              "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\RsaEncryptionService.cs",
+              "RelativeDocumentMoniker": "Services\\RsaEncryptionService.cs",
+              "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\RsaEncryptionService.cs",
+              "RelativeToolTip": "Services\\RsaEncryptionService.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAA8AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-25T08:44:54.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Table.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Table.cs",
               "RelativeDocumentMoniker": "Models\\Table.cs",
@@ -166,12 +233,11 @@
               "RelativeToolTip": "Models\\Table.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-13T19:03:16.725Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-13T19:03:16.725Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
               "Title": "Index.cshtml.css",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.css",
               "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.css",
@@ -179,12 +245,11 @@
               "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.css",
               "ViewState": "AgIAAHUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-04-09T08:17:46.152Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-09T08:17:46.152Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 16,
               "Title": "Item.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Item.cs",
               "RelativeDocumentMoniker": "Models\\Item.cs",
@@ -196,7 +261,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
               "Title": "AccountService.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\AccountService.cs",
               "RelativeDocumentMoniker": "Services\\AccountService.cs",
@@ -208,7 +273,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 3,
               "Title": "ReadQR.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\ReadQR.cs",
               "RelativeDocumentMoniker": "Services\\ReadQR.cs",
@@ -220,7 +285,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 12,
               "Title": "User.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
@@ -232,7 +297,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 19,
               "Title": "Interface1.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Interfaces\\Interface1.cs",
               "RelativeDocumentMoniker": "Interfaces\\Interface1.cs",
@@ -244,7 +309,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 18,
               "Title": "PasswordHelper.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Helpers\\PasswordHelper.cs",
               "RelativeDocumentMoniker": "Helpers\\PasswordHelper.cs",
@@ -256,20 +321,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "DBHelper.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
               "RelativeDocumentMoniker": "MSSQL\\DBHelper.cs",
               "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
               "RelativeToolTip": "MSSQL\\DBHelper.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAAAG0AAAA4AAAAAAAAAA==",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAAAEsAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-02T13:04:22.794Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T13:04:22.794Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 13,
               "Title": "Account.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Account.cs",
               "RelativeDocumentMoniker": "Models\\Account.cs",
@@ -281,7 +345,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 14,
               "Title": "Admin.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Admin.cs",
               "RelativeDocumentMoniker": "Models\\Admin.cs",
@@ -293,7 +357,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 17,
               "Title": "Menu.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Menu.cs",
               "RelativeDocumentMoniker": "Models\\Menu.cs",
@@ -305,7 +369,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 20,
               "Title": "Chef.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Chef.cs",
               "RelativeDocumentMoniker": "Models\\Chef.cs",
@@ -317,7 +381,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 15,
               "Title": "AccountManager.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\AccountManager.cs",
               "RelativeDocumentMoniker": "Models\\AccountManager.cs",
@@ -329,7 +393,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "MenuService.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\MenuService.cs",
               "RelativeDocumentMoniker": "Services\\MenuService.cs",
@@ -341,7 +405,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 21,
               "Title": "Models.csproj",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\Models.csproj",
               "RelativeDocumentMoniker": "Models\\Models.csproj",
@@ -353,7 +417,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 22,
               "Title": "Services.csproj",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Services\\Services.csproj",
               "RelativeDocumentMoniker": "Services\\Services.csproj",
@@ -365,7 +429,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 23,
               "Title": "AllAccounts.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\AllAccounts.cs",
               "RelativeDocumentMoniker": "Models\\AllAccounts.cs",
@@ -377,7 +441,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 24,
               "Title": "RegisterDTO.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\DTO\\RegisterDTO.cs",
               "RelativeDocumentMoniker": "DTO\\RegisterDTO.cs",
@@ -389,7 +453,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 26,
               "Title": "ManualCode.cshtml.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\ManualCode.cshtml.cs",
               "RelativeDocumentMoniker": "TableTab\\Pages\\ManualCode.cshtml.cs",
@@ -401,7 +465,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 25,
               "Title": "MSSQL.csproj",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\MSSQL\\MSSQL.csproj",
               "RelativeDocumentMoniker": "MSSQL\\MSSQL.csproj",
@@ -413,20 +477,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 6,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
               "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml",
               "ToolTip": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
               "RelativeToolTip": "TableTab\\Pages\\Index.cshtml",
-              "ViewState": "AgIAAGcAAAAAAAAAAIAwwIMAAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAAGEAAAAAAAAAAIAwwIMAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-04-02T11:44:26.823Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T11:44:26.823Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 27,
               "Title": "TableTab.csproj",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\TableTab.csproj",
               "RelativeDocumentMoniker": "TableTab\\TableTab.csproj",
@@ -438,7 +501,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 29,
               "Title": "readme.txt",
               "DocumentMoniker": "C:\\Users\\ACER\\.nuget\\packages\\barcode\\2025.3.4\\readme.txt",
               "ToolTip": "C:\\Users\\ACER\\.nuget\\packages\\barcode\\2025.3.4\\readme.txt",
@@ -448,7 +511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "Index.cshtml.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
               "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.cs",
@@ -456,12 +519,11 @@
               "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABQAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-04-02T11:28:19.255Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T11:28:19.255Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 30,
               "Title": "launchSettings.json",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "TableTab\\Properties\\launchSettings.json",
@@ -473,7 +535,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 28,
               "Title": "MenuManager.cs",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\Models\\MenuManager.cs",
               "RelativeDocumentMoniker": "Models\\MenuManager.cs",
@@ -485,7 +547,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 31,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\VisualStudio\\Projects\\TableTapv2\\s2-group-project\\TableTab\\TableTab\\appsettings.json",
               "RelativeDocumentMoniker": "TableTab\\appsettings.json",
@@ -497,7 +559,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 33,
               "Title": "Admin.cs",
               "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Admin.cs",
               "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Admin.cs",
@@ -506,7 +568,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 34,
               "Title": "Chef.cs",
               "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Chef.cs",
               "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Chef.cs",
@@ -515,7 +577,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 32,
               "Title": "Account.cs",
               "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Account.cs",
               "ToolTip": "C:\\Users\\ACER\\Desktop\\Fontys\\C#\\Semester 2 Group Project\\TableTab\\TableTab\\Models\\UI\\Account.cs",
