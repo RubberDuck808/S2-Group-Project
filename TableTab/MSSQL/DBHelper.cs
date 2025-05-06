@@ -1,13 +1,14 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using MSSQL;
 using System.Data;
 using System.Diagnostics;
 using TableTab.Models;
 
 namespace TableTab.Data
 {
-    public class DBHelper
+    public class DBHelper:IDBHelper
     {
         private readonly string _connection;
         private readonly ILogger<DBHelper> _logger; // <-- Logger field added

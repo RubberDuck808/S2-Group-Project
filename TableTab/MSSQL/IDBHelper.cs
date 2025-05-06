@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TableTab.Models;
 
-namespace Interfaces
+namespace MSSQL
 {
-    internal interface IAccountRepository // interface for account
+    public interface IDBHelper
     {
+        Task<Table?> GetTableDataByQRCodeAsync(string qrcode);
     }
 }
