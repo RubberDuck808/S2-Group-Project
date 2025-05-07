@@ -15,6 +15,11 @@
     <header>
         <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
             <div class="container navbar-container">
+                <!-- Arrow Button styled to match site -->
+                <button class="arrow-button me-2">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
                 <a class="Logo" asp-page="/Index">
                     <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
                 </a>
@@ -31,6 +36,17 @@
 
             </div>
         </nav>
+        <!-- Hamburger Slide-Out Menu -->
+        <div id="sideMenu" class="side-menu">
+            <ul>
+                <li><a href="/Menu">Menu</a></li>
+                <li><a href="/Login">Login</a></li>
+                <li><a href="/Registration">Register</a></li>
+            </ul>
+        </div>
+        <div id="overlay" class="overlay"></div>
+
+
     </header>
     <div class="container">
         <main role="main" class="pb-3">
@@ -48,6 +64,8 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/basket.js" asp-append-version="true"></script>
+    <script src="~/js/SideMenu.js" asp-append-version="true"></script>
+
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
