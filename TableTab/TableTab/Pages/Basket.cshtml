@@ -7,22 +7,27 @@
     <h1 class="basket-title">Basket</h1>
 
     <div class="basket-items">
-        @if (Model.BasketItems.Any())
-        {
-            @foreach (var item in Model.BasketItems)
+        <!-- Loop through basket items and display placeholders (dashes) -->
+        <p class="sushi-platter">
+            @if (Model.BasketItems.Any())
             {
+                @foreach (var item in Model.BasketItems)
+                {
                 <span style="display: block;">
                     @item.ItemName - Price: @item.ItemPrice.ToString("C")
                 </span>
+                }
             }
-        }
-        else
-        {
+            else
+            {
             <span style="display: block;">No items in your basket.</span>
-        }
+            }
+        </p>
     </div>
+
     <div class="total-table-wrapper">
         <p class="total-table">
+            <!-- Show total as 0 or dash if no items are in the basket -->
             Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
             Table number: "---")
         </p>
@@ -46,4 +51,6 @@
     </div>
 
     <p class="final-message">This ends your stay at the restaurant</p>
+    
 </div>
+

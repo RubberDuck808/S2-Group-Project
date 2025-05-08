@@ -43,7 +43,7 @@ namespace TableTab.Pages
 
         // --- OnPost (Order Now) ---
         public IActionResult OnPost([FromQuery] string? qr)
-        {
+            {
             // Retrieve the final basket from session using your custom Get<T> extension
             var orderItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
 

@@ -72,15 +72,16 @@
 <a href="#" class="btn btn-primary" > Order Now</a >
 <a href="#" class="btn btn-secondary" > Pay Table Bill</a >
 </div >
+
 /*#payNowButton {
     background-color: #2590fb; /* Custom color */
-color: blue;
-font-size: 16px;
-padding: 12px;
-border-radius: 5px;
-border: none;
-cursor: pointer;
-transition: background-color 0.3s ease;*/
+    color: blue;
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;*/
 }
 
 /*#payNowButton:hover {
@@ -88,11 +89,11 @@ transition: background-color 0.3s ease;*/
 }
 /*.pay-table-bill-button {
     /* Your specific styles for this button */
-background-color:
-color: deepskyblue;
-padding: 10px;
-border-radius: 5px;
-text-decoration: none;*/
+    background-color: 
+    color: deepskyblue;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;*/
 }
 
 .btn {
