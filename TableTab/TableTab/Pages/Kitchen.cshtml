@@ -1,7 +1,7 @@
 ﻿@page
 @model TableTab.Pages.KitchenModel
 @{
-    Layout = null;
+    Layout = null; // No master layout for a dedicated kitchen display
     ViewData["Title"] = "Kitchen Display";
 }
 
@@ -11,59 +11,200 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
-    <style>
-        body {
-            background-color: #2C2C2C;
-        }
-    </style>
+    <link rel="stylesheet" href="~/css/kitchen.css" asp-append-version="true" />
 </head>
-
-<body data-page="kitchen">
+<body>
+    @* <h2 id="currentOrdersHeader">Live Orders</h2> *@
 
     <div id="orders-container">
-        @foreach (var order in Model.Orders)
+        @if (Model.Orders != null && Model.Orders.Any())
         {
-            <div class="order-card"
-                 data-order-id="@order.Id"
-                 data-received-time="@order.OrderDate.ToString("o")"
-                 data-status="@order.Status.ToLower()">
+            @foreach (var order in Model.Orders)
+            {
+                <div class="order-card status-@(order.Status?.ToLower() ?? "pending")"
+                     data-order-id="@order.Id"
+                     data-received-time="@order.OrderDate.ToString("o")">
 
-                <div class="order-header">
-                    <h3>#@order.Id Table @order.TableNumber 00:00</h3>
-                </div>
+                    <div class="order-header">
+                        <h3>#@order.Id T @order.TableNumber</h3>
+                        <span class="timer">00:00</span>
+                    </div>
 
-                <ul class="order-items">
-                    @foreach (var item in order.Items)
+                    <ul class="order-items">
+                        @if (order.Items != null)
+                        {
+                            @foreach (var item in order.Items)
+                            {
+                                <li class="order-item">
+                                    <div class="item-line">
+                                        <span class="item-name">@item.ItemName</span>
+                                        <span class="item-quantity">x @item.ItemQuantity</span>
+                                    </div>
+                                    @* --- NOTES SECTION REMOVED ---
+                    @if (!string.IsNullOrEmpty(item.Notes))
                     {
-                        <li class="order-item">
-                            <span class="item-name">@item.ItemName</span>
-                            <span class="item-quantity">x @item.ItemQuantity</span>
-                        </li>
+                    <span class="item-notes">@item.Notes</span>
                     }
-                </ul>
+                    *@
+                                </li>
+                            }
+                        }
+                    </ul>
 
-
-                <div class="order-footer">
-                    @* <span class="order-total">@order.TotalPrice</span> *@
-                    @* <form method="post" asp-page-handler="AddToOrder">
-                        <input type="hidden" name="ItemId" value="@menuItems.Id" />
-                        <input type="hidden" name="ItemName" value="@menuItems.Name" />
-                        <input type="hidden" name="ItemPrice" value="@menuItems.Price" />
-                        <input type="hidden" name="qr" value="@HttpContext.Request.Query["qr"]" />
-                        <button type="submit" class="order-button">Add to Order</button>
-                    </form> *@
-                    <form method="post" asp-page-handler="RemoveItem">
-                        <input type="hidden" name="orderId" value="@order.Id" />
-                        <button type="submit" class="complete-btn" data-order-id="@order.Id">
-                            Complete
+                    <div class="order-footer">
+                        <button class="complete-btn" onclick="completeOrderOnServer('@order.Id')">
+                            Complete Order
                         </button>
-                    </form>
+                    </div>
                 </div>
-            </div>
+            }
         }
+        @* else
+        {
+        <p id="no-orders-message" style="text-align:center; width:100%; color:#777; font-size:1.2em; margin-top:50px;">Waiting for new orders...</p>
+        } *@
     </div>
 
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script>
+        "use strict";
+
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/orderHub")
+            .configureLogging(signalR.LogLevel.Information)
+            .build();
+
+        const ordersContainer = document.getElementById("orders-container");
+
+        function createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status) {
+            status = status || "pending";
+            let itemsHtml = "";
+            if (items && items.length > 0) {
+                items.forEach(item => {
+                    // SignalR sends camelCase: item.itemName, item.itemQuantity
+                    itemsHtml += `
+                                <li class="order-item">
+                                    <div class="item-line">
+                                        <span class="item-name">${item.itemName || 'N/A'}</span>
+                                        <span class="item-quantity">x ${item.itemQuantity || 0}</span>
+                                    </div>
+        @* --- JAVASCRIPT NOTES SECTION REMOVED ---
+                                       ${item.notes ? \`<span class="item-notes">${item.notes}</span>\` : ''}
+                                    *@
+                                </li>`;
+                });
+            } else {
+                itemsHtml = "<li class='order-item'><div class='item-line'><span>No items</span></div></li>";
+            }
+
+            return `
+                        <div class="order-card status-${status.toLowerCase()}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}">
+                            <div class="order-header">
+                                <h3>#${orderId} T ${tableId}</h3>
+                                <span class="timer">00:00</span>
+                            </div>
+                            <ul class="order-items">
+                                ${itemsHtml}
+                            </ul>
+                            <div class="order-footer">
+                                 <button class="complete-btn" onclick="completeOrderOnServer('${orderId}')">
+                                    Complete Order
+                                </button>
+                            </div>
+                        </div>
+                    `;
+        }
+
+        function addOrderToDisplay(orderId, tableId, items, receivedTimeIso, status) {
+            const cardHtml = createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status);
+            ordersContainer.insertAdjacentHTML('afterbegin', cardHtml);
+            const newCard = ordersContainer.firstChild;
+            startTimerForCard(newCard);
+            // ensureNoOrdersMessageVisibility(); // You can uncomment this if you implement the no-orders message
+        }
+
+        function startTimerForCard(cardElement) {
+            const timerSpan = cardElement.querySelector('.timer');
+            const receivedTimeStr = cardElement.dataset.receivedTime;
+            if (!timerSpan || !receivedTimeStr) return;
+
+            const receivedDate = new Date(receivedTimeStr);
+
+            function updateDisplay() {
+                if (!document.body.contains(cardElement)) {
+                    clearInterval(cardElement.timerIntervalId);
+                    return;
+                }
+                const now = new Date();
+                const diffSeconds = Math.floor((now - receivedDate) / 1000);
+                const minutes = Math.floor(diffSeconds / 60);
+                const seconds = diffSeconds % 60;
+                timerSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+            updateDisplay();
+            if (cardElement.timerIntervalId) clearInterval(cardElement.timerIntervalId);
+            cardElement.timerIntervalId = setInterval(updateDisplay, 1000);
+        }
+
+        function completeOrderOnServer(orderId) {
+            console.log("Attempting to complete order:", orderId);
+            connection.invoke("CompleteOrderOnServer", orderId)
+                .catch(err => console.error("Error calling CompleteOrderOnServer:", err.toString()));
+        }
+
+        connection.on("ReceiveOrder", (orderId, tableId, items, receivedTimeIso, status) => {
+            console.log("ReceiveOrder event:", orderId, tableId, items, receivedTimeIso, status);
+            addOrderToDisplay(orderId, tableId, items, receivedTimeIso, status);
+        });
+
+        connection.on("OrderWasCompleted", (orderId) => {
+            console.log(`Order ${orderId} was completed.`);
+            const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
+            if (card) {
+                if (card.timerIntervalId) clearInterval(card.timerIntervalId);
+                card.classList.remove('status-pending', 'status-preparing');
+                card.classList.add('status-completed');
+
+                const completeButton = card.querySelector('.complete-btn');
+                if (completeButton) {
+                    completeButton.textContent = "Completed";
+                    completeButton.disabled = true;
+                    completeButton.style.backgroundColor = "grey";
+                }
+            }
+        });
+
+        connection.on("OrderUpdateStatus", (orderId, newStatus) => {
+            console.log(`Order ${orderId} status updated to ${newStatus}.`);
+            const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
+            if (card) {
+                card.className = card.className.replace(/\bstatus-\w+/g, '');
+                card.classList.add(`status-${newStatus.toLowerCase()}`);
+            }
+        });
+
+        async function startSignalRConnection() {
+            try {
+                await connection.start();
+                console.log("SignalR Connected to OrderHub.");
+                document.querySelectorAll('#orders-container .order-card').forEach(startTimerForCard);
+                // ensureNoOrdersMessageVisibility(); // You can uncomment this if you implement the no-orders message
+            } catch (err) {
+                console.error("SignalR Connection Error: ", err);
+                setTimeout(startSignalRConnection, 5000);
+            }
+        }
+
+        connection.onclose(async () => {
+            console.log("SignalR connection closed. Attempting to reconnect...");
+            await startSignalRConnection();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startSignalRConnection();
+        });
+
+    </script>
 </body>
 </html>
