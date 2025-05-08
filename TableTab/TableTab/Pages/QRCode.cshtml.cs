@@ -124,7 +124,7 @@ namespace TableTab.Pages
 
                 // 6. Save the table info (including user input table number and relative image path) to Database
                 await _qrCodeDb.AddTableAsync(_currentRestaurantId, FormInputTableNumber, relativeImagePathForDb);
-                SuccessMessage = $"Table '{FormInputTableNumber}' added successfully. QR image saved as '{fileName}'.";
+                SuccessMessage = $"Table '{FormInputTableNumber}' added successfully.";
             }
             catch (ArgumentOutOfRangeException ex) 
             {

@@ -52,7 +52,6 @@
                         </button>
                     </td>
                 </tr>
-                <!-- More rows -->
             </tbody>
         </table>
     </div>
@@ -72,22 +71,37 @@
                         <label for="itemName" class="form-label">Name</label>
                         <input type="text" class="form-control" id="itemName" />
                     </div>
+
                     <div class="mb-3">
                         <label for="itemQuantity" class="form-label">Quantity</label>
                         <input type="number" class="form-control" id="itemQuantity" />
                     </div>
+
                     <div class="mb-3">
                         <label for="itemUnit" class="form-label">Unit</label>
                         <input type="text" class="form-control" id="itemUnit" />
                     </div>
+
+                    <!-- Categories Section -->
                     <div class="mb-3">
-                        <label for="itemCategory" class="form-label">Category</label>
-                        <input type="text" class="form-control" id="itemCategory" />
+                        <h5 class="mb-2">Categories</h5>
+                        <div class="border rounded p-3 bg-light">
+                            <div class="row">
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="@category.Name" id="chk@category.Id">
+                                            <label class="form-check-label" for="chk@category.Id">@category.Name</label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button class="btn btn-primary">Add Item</button>
             </div>
         </div>

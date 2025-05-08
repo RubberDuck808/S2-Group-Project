@@ -33,18 +33,15 @@ namespace TableTab.Pages
         {
             CurrentQrCode = qr;
 
-            if (string.IsNullOrWhiteSpace(qr))
-            {
-                ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
-                _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                //return RedirectToPage("/ManualCode");
-            }
-
-            // Load basket count from session using your custom Get<T> extension
             var currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey);
             BasketItemCount = currentBasket?.Count ?? 0;
 
-            _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
+            if (string.IsNullOrWhiteSpace(qr))
+            {
+                _logger.LogWarning("Index page loaded without a QR code query parameter.");
+                ErrorMessage = "You are viewing a sample menu. QR code not detected.";
+                return; // Skip DB call; TableData remains null
+            }
 
             try
             {

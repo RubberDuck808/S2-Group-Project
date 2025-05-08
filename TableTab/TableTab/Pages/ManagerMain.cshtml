@@ -1,6 +1,7 @@
 ﻿@page
 @model TableTab.Pages.ManagerMainModel
 @{
+    ViewData["Title"] = "Stock Management";
 }
 
 <div class="d-flex">
@@ -12,10 +13,12 @@
 
             </li>
             <li>
-                <a href="/MenuItems" class="nav-link">Menu Items</a>
+                <a href="/EdiAddMenuItem" class="nav-link">
+                    Menu Items
+                </a>
             </li>
             <li>
-                <a href="/Stock" class="nav-link">
+                <a href="/ManagementStock" class="nav-link">
                     <i class="fas fa-bread-slice"></i> Stock Management
                 </a>
             </li>

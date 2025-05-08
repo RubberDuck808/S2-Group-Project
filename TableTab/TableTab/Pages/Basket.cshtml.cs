@@ -1,16 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
+using System.Linq;
+using DTO;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using Helpers;
+
 
 namespace TableTab.Pages
 {
     public class BasketModel : PageModel
     {
-        public List<BasketItem> BasketItems { get; set; } = new List<BasketItem>();
-        public decimal Total { get; set; }
-        public int TableNumber { get; set; }
+        private readonly ILogger<BasketModel> _logger;
+        private const string BasketSessionKey = "Basket"; // Use the same key
+        private const string KitchenSessionKey = "KitchenOrder"; // Define a constant key
 
-        public void OnGet()
+        public BasketModel(ILogger<BasketModel> logger)
         {
             _logger = logger;
         }
@@ -56,7 +62,6 @@ namespace TableTab.Pages
             _logger.LogInformation("Basket cleared for session after placing order.");
 
             List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-
             baskets.Add(orderItems);
 
             HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
@@ -78,14 +83,12 @@ namespace TableTab.Pages
             // <--- This is the call using the custom extension
             //BasketItems = HttpContext.Session.Get<List<BasketItemDTO>>(KitchenSessionKey) ?? new List<BasketItemDTO>();
 
-            return RedirectToPage(); // Reload the same page
+            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
+            baskets.Add(orderItems);
+            HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
+
+            return RedirectToPage(new { qr });
         }
 
-        public class BasketItem
-        {
-            public string Name { get; set; }
-            public int Quantity { get; set; }
-            public decimal Price { get; set; }
-        }
     }
 }

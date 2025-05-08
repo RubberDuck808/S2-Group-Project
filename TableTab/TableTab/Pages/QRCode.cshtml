@@ -23,28 +23,59 @@
         max-width: 100%;
         max-height: 70vh; /* Limit height in modal */
     }
+
+    i.bi-trash {
+        color:darkred;
+    }
+
+    .btn-outline-danger i.bi-trash {
+    transition: color 0.2s ease;
+    }
+
+    i.bi-download{
+    color:darkgreen}
+
+
+
 </style>
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 fw-bold">@ViewData["Title"]</h1>
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTableModal">
-            <i class="bi bi-plus-circle me-2"></i> Add Table
+
+    <h1 class="h3 fw-bold text-center p-3">@ViewData["Title"]</h1>
+
+    <div class="d-flex justify-content-center mb-4">
+        <button type="button" class="btn btn-primary btn-sm px-3 py-1"
+                data-bs-toggle="modal" data-bs-target="#addTableModal"
+                style="width: fit-content; min-width: 120px;">
+            <i class="bi bi-plus-circle me-1"></i> Add Table
         </button>
     </div>
+    
 
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @Model.SuccessMessage
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <div class="toast align-items-center text-white bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @Model.SuccessMessage
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
         </div>
     }
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @Model.ErrorMessage
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <div class="toast align-items-center text-white bg-danger border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @Model.ErrorMessage
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
         </div>
     }
 
@@ -60,77 +91,26 @@
     }
     else
     {
-        <!-- Card View - simplified for brevity, focus is on table view now -->
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-            @foreach (var table in Model.TablesForDisplay)
-            {
-                <div class="col">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Table @table.UserInputTableNumber</h5>
-                            @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
-                            {
-                                <img src="@Url.Content(table.QrCodeImagePath)" alt="QR for @table.UserInputTableNumber"
-                                     class="qr-code-thumbnail img-fluid mt-2" style="max-width: 100px;"
-                                     data-bs-toggle="modal" data-bs-target="#qrEnlargeModal"
-                                     data-qr-src="@Url.Content(table.QrCodeImagePath)" data-qr-title="Table @table.UserInputTableNumber" />
-                            }
-                            else
-                            {
-                                <p class="text-muted small">No QR Image</p>
-                            }
-                            <p class="card-text text-muted small mt-2">Created: @table.CreatedDate.ToString("yyyy-MM-dd")</p>
-                        </div>
-                        <div class="card-footer bg-light">
-                            <div class="btn-group w-100">
-                                @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
-                                {
-                                    <a href="@Url.Content(table.QrCodeImagePath)"
-                                       download="@($"QR_Table_{table.UserInputTableNumber?.Replace(" ", "_").Replace("/", "-")}.png")"
-                                       class="btn btn-sm btn-outline-secondary w-50">
-                                        <i class="bi bi-download"></i> Download
-                                    </a>
-                                }
-                                <form method="post" asp-page-handler="DeleteTable" asp-route-tableDbId="@table.DbId"
-                                      onsubmit="return confirm('Are you sure you want to delete Table @table.UserInputTableNumber and its QR image?');"
-                                      style="display:inline;" class="w-50">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">
-                                        <i class="bi bi-trash"></i> Delete
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-
-
-        <!-- Table list view (this might be redundant if you like the card view better) -->
-        <h2 class="h4 mt-5 mb-3">All Tables (List View)</h2>
-        <div class="table-responsive border rounded">
-            <table class="table table-hover mb-0 align-middle">
-                <thead class="table-light">
+        <!-- Table view of QR codes -->
+        <div class="table-responsive border rounded mx-auto" style="max-width: 700px;">
+            <table class="table table-hover mb-0 align-middle small shadow p-3 rounded-top" style="font-size: 0.9rem;">
+                <thead class="table-light thead-light">
                     <tr>
                         <th>Table Number</th>
-                        <th>QR Image Path</th>
-                        <th>Created Date</th>
                         <th>QR Code</th>
-                        <th class="text-end">Actions</th>
+                        <th class="text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var table in Model.TablesForDisplay)
                     {
                         <tr>
-                            <td>@table.UserInputTableNumber</td>
-                            <td style="word-break:break-all; max-width: 150px;"><small>@table.QrCodeImagePath</small></td>
-                            <td>@table.CreatedDate.ToString("yyyy-MM-dd")</td>
+                            <td class="display-6">@table.UserInputTableNumber</td>
                             <td>
                                 @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
                                 {
                                     <img src="@Url.Content(table.QrCodeImagePath)" alt="QR Code for Table @table.UserInputTableNumber"
-                                         class="qr-code-thumbnail"
+                                         class="qr-code-thumbnail" style="border: 1px solid #000000;"
                                          data-bs-toggle="modal" data-bs-target="#qrEnlargeModal"
                                          data-qr-src="@Url.Content(table.QrCodeImagePath)" data-qr-title="Table @table.UserInputTableNumber" />
                                 }
@@ -139,15 +119,18 @@
                                     <span>-</span>
                                 }
                             </td>
-                            <td class="text-end">
+                            <td class="text-center">
                                 <div class="btn-group">
                                     @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
                                     {
+
                                         <a href="@Url.Content(table.QrCodeImagePath)"
                                            download="@($"QR_Table_{table.UserInputTableNumber?.Replace(" ", "_").Replace("/", "-")}.png")"
-                                           class="btn btn-outline-secondary btn-sm">
-                                            <i class="bi bi-download me-1"></i> Download
+                                           class="btn btn-outline-success btn-sm d-flex flex-column align-items-center">
+                                            <i class="bi bi-download"></i>
+                                            <span class="small">Download</span>
                                         </a>
+  
                                     }
                                     <form method="post" asp-page-handler="DeleteTable" asp-route-tableDbId="@table.DbId" onsubmit="return confirm('Are you sure you want to delete Table @table.UserInputTableNumber and its QR image?');" style="display:inline;">
                                         <button type="submit" class="btn btn-outline-danger btn-sm">
@@ -182,7 +165,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">Save Table & Generate QR</button>
                 </div>
             </form>
@@ -196,7 +178,6 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="qrEnlargeModalLabel">QR Code</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center">
                 <img id="enlargedQrImage" src="" alt="Enlarged QR Code" class="img-fluid" />
@@ -230,5 +211,14 @@
                 });
             }
         });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.forEach(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+            });
+        });
+    
     </script>
 }

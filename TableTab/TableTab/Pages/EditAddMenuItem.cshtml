@@ -2,6 +2,7 @@
 @model TableTab.Pages.EditAddMenuItemModel
 @{
     ViewData["Title"] = "Add New Menu Item";
+    Layout = "_LayoutSidebars";
 }
 
 
@@ -25,7 +26,6 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">Category</label>
-                    @* Uncomment and bind as needed *@
                     @* 
                     <select asp-for="MenuItem.Category" class="form-control">
                         @foreach (var cat in AddEditModel.Categories)
