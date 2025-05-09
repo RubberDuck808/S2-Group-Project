@@ -11,5 +11,7 @@
             Id = id; Restaurant = restaurant; QrCode = qrCode;
         }
 
+        public Table() { }
+
     }
 }

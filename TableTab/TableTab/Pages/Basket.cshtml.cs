@@ -1,20 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
+using DTO;
 
 namespace TableTab.Pages
 {
     public class BasketModel : PageModel
     {
-        public List<BasketItem> BasketItems { get; set; } = new List<BasketItem>();
+        public List<BasketItemDTO> BasketItems { get; set; } = new List<BasketItemDTO>();
         public decimal Total { get; set; }
         public int TableNumber { get; set; }
 
         public void OnGet()
         {
-            BasketItems = new List<BasketItem>
+            BasketItems = new List<BasketItemDTO>
             {
-                new BasketItem { Name = "Sushi Platter", Quantity = 2, Price = 12.99m },
+                new BasketItemDTO {ItemId = 0, ItemName = "Sushi Platter", ItemPrice = 12.99m, ItemQuantity = 2,}
                 // new BasketItem { Name = "Tempura", Quantity = 1, Price = 8.50m },
                 // new BasketItem { Name = "Miso Soup", Quantity = 3, Price = 4.25m }
             };
@@ -22,7 +23,7 @@ namespace TableTab.Pages
             Total = 0;
             foreach (var item in BasketItems)
             {
-                Total += item.Quantity * item.Price;
+                Total += item.ItemQuantity * item.ItemPrice;
             }
 
             TableNumber = 5;
