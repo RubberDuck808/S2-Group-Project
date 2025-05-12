@@ -9,7 +9,7 @@ namespace TableTab.Pages
 {
     public class KitchenModel : PageModel
     {
-        private const string KitchenSessionKey = "KitchenOrder"; // Define a constant key
+        private const string KitchenSessionKey = "KitchenOrder"; 
 
         public List<KitchenOrder> Orders = new List<KitchenOrder>();
         public void OnGet()

@@ -2,79 +2,377 @@
 @model TableTab.Pages.QRCodeModel
 @{
     Layout = "_LayoutSidebars";
+    ViewData["Title"] = "QR Code & Table Management";
 }
 
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 fw-bold">QR Code Management</h1>
-    </div>
+<style>
+    .qr-code-thumbnail {
+        cursor: pointer;
+        max-width: 75px;
+        max-height: 75px;
+        border: 1px solid #ddd;
+    }
 
-    <div class="text-center py-5 border rounded bg-light mb-5">
-        <h2 class="h5 mb-2">No QR Codes Yet</h2>
-        <p class="text-muted mb-3">Add your first table QR code to get started.</p>
-        <button class="btn btn-primary">
-            <i class="bi bi-plus-circle me-2"></i> Add QR Code
+        .qr-code-thumbnail:hover {
+            border-color: #007bff;
+        }
+
+    #qrEnlargeModal .modal-body img {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        max-height: 70vh; /* Limit height in modal */
+    }
+
+    i.bi-download {
+        color: darkgreen
+    }
+
+    .Btn {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+    }
+
+    .svgIcon {
+        fill: #243010;
+        height: 20px;
+        transition: transform 0.3s ease, fill 0.3s ease;
+        margin-bottom: 4px; /* Reduce space below the download icon */
+    }
+
+    .icon2 {
+        width: 18px;
+        height: 5px;
+        border-bottom: 2px solid #243010;
+        border-left: 2px solid #243010;
+        border-right: 2px solid #243010;
+        margin-top: 4px;
+        transition: border-color 0.3s ease;
+    }
+
+    .label {
+        margin-top: 8px;
+        color: white;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        font-weight:600;
+    }
+
+    /* Hover effect: sliding icon down */
+    .Btn:hover {
+        background-color: #709255;
+    }
+
+        .Btn:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+    /*Delete button*/
+    .delete-button {
+        position: relative;
+        padding: 0.5em;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1em;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .trash-svg {
+        width: 20px; 
+        height: 20px; 
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        overflow: visible;
+        margin-bottom: 6px; 
+    }
+
+    #lid-group {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .delete-button:hover #lid-group {
+        transform: rotate(-28deg) translateY(2px);
+    }
+
+    .delete-button:active #lid-group {
+        transform: rotate(-12deg) scale(0.98);
+    }
+
+    .delete-button:hover .trash-svg {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .delete-button:active .trash-svg {
+        transform: scale(0.96) rotate(-1deg);
+    }
+
+    .Btn-d{
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* justify-content: center; */
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width:70px;
+    }
+
+
+    .Btn-d:hover {
+            background-color: #9C5663;
+    }
+
+        .Btn-d:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn-d:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+
+        /*qr image*/
+    .qr-code-thumbnail {
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .qr-code-thumbnail:hover {
+            transform: scale(1.2); /* Adjust size as needed */
+            z-index: 1000;
+            position: relative;
+        }
+</style>
+
+<div class="container py-5">
+
+    <h1 class="h3 fw-bold text-center p-3">@ViewData["Title"]</h1>
+
+    <div class="d-flex justify-content-center mb-4">
+        <button type="button" class="btn btn-primary btn-sm px-3 py-1"
+                data-bs-toggle="modal" data-bs-target="#addTableModal"
+                style="width: fit-content; min-width: 120px;">
+            <i class="bi bi-plus-circle me-1"></i> Add Table
         </button>
     </div>
 
-    <!-- Example QR code card -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
-        <div class="col">
-            <div class="card h-100">
-                <div class="card-body d-flex justify-content-between align-items-start">
-                    <div>
-                        <h5 class="card-title">Table 1</h5>
-                        <p class="card-text text-muted">Created: 2024-04-21</p>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <div class="toast align-items-center text-white bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @Model.SuccessMessage
                     </div>
-                    <div class="btn-group">
-                        <button class="btn btn-outline-secondary btn-sm">
-                            <i class="bi bi-pencil"></i>
-                        </button>
-                        <button class="btn btn-outline-danger btn-sm">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="card-footer text-center bg-white">
-                    <!-- QR Code Image Placeholder -->
-                    <div class="p-3 border rounded">QR Code goes here</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
                 </div>
             </div>
         </div>
-    </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <div class="toast align-items-center text-white bg-danger border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @Model.ErrorMessage
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
 
-    <!-- Table section -->
-    <div class="table-responsive border rounded">
-        <table class="table table-hover mb-0">
-            <thead class="table-light">
-                <tr>
-                    <th>Table Number</th>
-                    <th>Created Date</th>
-                    <th>QRCode</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Example row -->
-                <tr>
-                    <td>Table 1</td>
-                    <td>2024-04-21</td>
-                    <td><img /></td>
-                    <td class="text-end">
-                        <div class="btn-group">
-                            <button class="btn btn-outline-secondary btn-sm">
-                                <i class="bi bi-download me-1"></i> Download
-                            </button>
-                            <button class="btn btn-outline-danger btn-sm">
-                                <i class="bi bi-trash me-1"></i> Delete
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-                <!-- More rows go here dynamically -->
-            </tbody>
-        </table>
+    @if (Model.TablesForDisplay == null || !Model.TablesForDisplay.Any())
+    {
+        <div class="text-center py-5 border rounded bg-light mb-5">
+            <h2 class="h5 mb-2">No Tables Yet</h2>
+            <p class="text-muted mb-3">Add your first table to generate and save a QR code image.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTableModal">
+                <i class="bi bi-plus-circle me-2"></i> Add Table
+            </button>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive border rounded mx-auto" style="max-width: 700px;">
+            <table class="table table-hover mb-0 align-middle small shadow p-3 rounded-top" style="font-size: 0.9rem;">
+                <thead class="table-light thead-light">
+                    <tr>
+                        <th>Table Number</th>
+                        <th>QR Code</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var table in Model.TablesForDisplay)
+                    {
+                        <tr>
+                            <td class="display-6">@table.UserInputTableNumber</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
+                                {
+
+                                    <img src="@Url.Content(table.QrCodeImagePath)" alt="QR Code for Table @table.UserInputTableNumber"
+                                         class="qr-code-thumbnail" style="border: 1px solid #000000;"
+                                         data-bs-toggle="modal" data-bs-target="#qrEnlargeModal"
+                                         data-qr-src="@Url.Content(table.QrCodeImagePath)" data-qr-title="Table @table.UserInputTableNumber" />
+                                }
+                                else
+                                {
+                                    <span>-</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group">
+                                    @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
+                                    {
+
+                                        <a href="@Url.Content(table.QrCodeImagePath)" 
+                                        download="@($"QR_Table_{table.UserInputTableNumber?.Replace(" ", "_").Replace("/", "-")}.png")" class="Btn text-decoration-none" title="Download QR Code">
+                                            <svg class="svgIcon" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32v306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
+                                            </svg>
+                                            <span class="icon2"></span>
+                                            <span class="label">Download</span>
+                                        </a>
+
+                                    }
+                                    <form method="post" asp-page-handler="DeleteTable" asp-route-tableDbId="@table.DbId" onsubmit="return confirm('Are you sure you want to delete Table @table.UserInputTableNumber?');" style="display:inline;">
+                                        <button type="submit" aria-label="Delete item" class="delete-button Btn-d">
+                                            <svg class="trash-svg"
+                                                 viewBox="0 -10 64 74"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <g id="trash-can">
+                                                    <rect x="12.5"
+                                                          y="20"
+                                                          width="45"
+                                                          height="50"
+                                                          rx="3"
+                                                          ry="3"
+                                                          fill="#820000">
+                                                    </rect>
+
+                                                    <g transform-origin="12 18" id="lid-group">
+                                                        <rect x="9.5"
+                                                              y="8"
+                                                              width="54"
+                                                              height="6"
+                                                              rx="2"
+                                                              ry="2"
+                                                              fill="#9F1212">
+                                                        </rect>
+                                                        <rect x="24"
+                                                              y="3.5"
+                                                              width="24"
+                                                              height="4"
+                                                              rx="2"
+                                                              ry="2"
+                                                              fill="#9F1212">
+                                                        </rect>
+                                                    </g>
+                                                </g>
+                                            </svg>
+                                            <span class="label">Delete</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="addTableModal" tabindex="-1" aria-labelledby="addTableModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="AddTable">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addTableModalLabel">Add New Table</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="FormInputTableNumber" class="form-label"></label>
+                        <input asp-for="FormInputTableNumber" class="form-control" placeholder="e.g., 5, 76, 12" />
+                        <span asp-validation-for="FormInputTableNumber" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Table & Generate QR</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="modal fade" id="qrEnlargeModal" tabindex="-1" aria-labelledby="qrEnlargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="qrEnlargeModalLabel">QR Code</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="enlargedQrImage" src="" alt="Enlarged QR Code" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var qrEnlargeModal = document.getElementById('qrEnlargeModal');
+            if (qrEnlargeModal) {
+                qrEnlargeModal.addEventListener('show.bs.modal', function (event) {
+                    var button = event.relatedTarget; // Image that triggered the modal
+                    var qrSrc = button.getAttribute('data-qr-src');
+                    var qrTitle = button.getAttribute('data-qr-title');
+
+                    var modalTitle = qrEnlargeModal.querySelector('.modal-title');
+                    var modalImage = qrEnlargeModal.querySelector('#enlargedQrImage');
+
+                    modalTitle.textContent = 'QR Code for ' + qrTitle;
+                    modalImage.src = qrSrc;
+                });
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.forEach(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+            });
+        });
+
+    </script>
+}
