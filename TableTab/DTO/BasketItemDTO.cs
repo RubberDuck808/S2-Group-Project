@@ -8,6 +8,9 @@ namespace DTO
 {
     public class BasketItemDTO
     {
+
+        public BasketItemDTO() { }
+
         public BasketItemDTO(int itemId, string itemName, decimal itemPrice, int itemQuantity)
         {
             ItemId = itemId;
