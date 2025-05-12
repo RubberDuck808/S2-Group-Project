@@ -41,7 +41,7 @@ namespace TableTab.Data
                 await conn.OpenAsync();
 
                 // SQL Query 
-                const string query = @"
+                string query = $@"
                     SELECT
     r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
     r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
@@ -67,7 +67,7 @@ LEFT JOIN
 LEFT JOIN
     dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
 WHERE
-    t.qr_code = 'qrcode'
+    t.unique_id_UUID = '{qrcode}'
 ORDER BY
     r.id, m.id, i.id, ing.id;";
 
