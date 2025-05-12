@@ -62,7 +62,7 @@ namespace TableTab.Pages
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Error loading tables: {ex.Message}";
+                ErrorMessage = $"Error loading the tables.";
                
             }
         }
@@ -132,7 +132,7 @@ namespace TableTab.Pages
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Error adding table or saving QR image: {ex.Message}";
+                ErrorMessage = $"Error adding table: {ex.Message}";
                 
             }
 
@@ -153,7 +153,7 @@ namespace TableTab.Pages
 
                 if (deleted)
                 {
-                    SuccessMessage = "Table and its QR image (if any) deleted successfully.";
+                    SuccessMessage = "Table deleted successfully.";
                 }
                 else
                 {
