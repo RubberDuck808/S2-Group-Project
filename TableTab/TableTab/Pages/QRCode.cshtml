@@ -25,18 +25,138 @@
     }
 
     i.bi-trash {
-        color:darkred;
+        color: darkred;
     }
 
     .btn-outline-danger i.bi-trash {
-    transition: color 0.2s ease;
+        transition: color 0.2s ease;
     }
 
-    i.bi-download{
-    color:darkgreen}
+    i.bi-download {
+        color: darkgreen
+    }
+
+    .Btn {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* justify-content: center; */
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+    }
+
+    .svgIcon {
+        fill: #243010;
+        height: 20px;
+        transition: transform 0.3s ease, fill 0.3s ease;
+        margin-bottom: 4px; /* Reduce space below the download icon */
+    }
+
+    .icon2 {
+        width: 18px;
+        height: 5px;
+        border-bottom: 2px solid #243010;
+        border-left: 2px solid #243010;
+        border-right: 2px solid #243010;
+        margin-top: 4px;
+        transition: border-color 0.3s ease;
+    }
+
+    .label {
+        margin-top: 8px;
+        color: white;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        font-weight:600;
+    }
+
+    /* Hover effect: sliding icon down */
+    .Btn:hover {
+        background-color: #709255;
+    }
+
+        .Btn:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+    /*Delete button*/
+    .delete-button {
+        position: relative;
+        padding: 0.5em;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1em;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .trash-svg {
+        width: 20px; 
+        height: 20px; 
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        overflow: visible;
+        margin-bottom: 6px; 
+    }
+
+    #lid-group {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .delete-button:hover #lid-group {
+        transform: rotate(-28deg) translateY(2px);
+    }
+
+    .delete-button:active #lid-group {
+        transform: rotate(-12deg) scale(0.98);
+    }
+
+    .delete-button:hover .trash-svg {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .delete-button:active .trash-svg {
+        transform: scale(0.96) rotate(-1deg);
+    }
+
+    .Btn-d{
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* justify-content: center; */
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width:70px;
+    }
 
 
+    .Btn-d:hover {
+            background-color: #9C5663;
+    }
 
+        .Btn-d:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn-d:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
 </style>
 
 <div class="container py-5">
@@ -50,7 +170,7 @@
             <i class="bi bi-plus-circle me-1"></i> Add Table
         </button>
     </div>
-    
+
 
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
     {
@@ -91,7 +211,6 @@
     }
     else
     {
-        <!-- Table view of QR codes -->
         <div class="table-responsive border rounded mx-auto" style="max-width: 700px;">
             <table class="table table-hover mb-0 align-middle small shadow p-3 rounded-top" style="font-size: 0.9rem;">
                 <thead class="table-light thead-light">
@@ -109,6 +228,7 @@
                             <td>
                                 @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
                                 {
+
                                     <img src="@Url.Content(table.QrCodeImagePath)" alt="QR Code for Table @table.UserInputTableNumber"
                                          class="qr-code-thumbnail" style="border: 1px solid #000000;"
                                          data-bs-toggle="modal" data-bs-target="#qrEnlargeModal"
@@ -124,17 +244,51 @@
                                     @if (!string.IsNullOrEmpty(table.QrCodeImagePath))
                                     {
 
-                                        <a href="@Url.Content(table.QrCodeImagePath)"
-                                           download="@($"QR_Table_{table.UserInputTableNumber?.Replace(" ", "_").Replace("/", "-")}.png")"
-                                           class="btn btn-outline-success btn-sm d-flex flex-column align-items-center">
-                                            <i class="bi bi-download"></i>
-                                            <span class="small">Download</span>
+                                        <a href="@Url.Content(table.QrCodeImagePath)" download class="Btn text-decoration-none" title="Download QR Code">
+                                            <svg class="svgIcon" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32v306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z" />
+                                            </svg>
+                                            <span class="icon2"></span>
+                                            <span class="label">Download</span>
                                         </a>
-  
+
                                     }
-                                    <form method="post" asp-page-handler="DeleteTable" asp-route-tableDbId="@table.DbId" onsubmit="return confirm('Are you sure you want to delete Table @table.UserInputTableNumber and its QR image?');" style="display:inline;">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">
-                                            <i class="bi bi-trash me-1"></i> Delete
+                                    <form method="post" asp-page-handler="DeleteTable" asp-route-tableDbId="@table.DbId" onsubmit="return confirm('Are you sure you want to delete Table @table.UserInputTableNumber?');" style="display:inline;">
+                                        <button type="submit" aria-label="Delete item" class="delete-button Btn-d">
+                                            <svg class="trash-svg"
+                                                 viewBox="0 -10 64 74"
+                                                 xmlns="http://www.w3.org/2000/svg">
+                                                <g id="trash-can">
+                                                    <rect x="12.5"
+                                                          y="20"
+                                                          width="45"
+                                                          height="50"
+                                                          rx="3"
+                                                          ry="3"
+                                                          fill="#820000">
+                                                    </rect>
+
+                                                    <g transform-origin="12 18" id="lid-group">
+                                                        <rect x="9.5"
+                                                              y="8"
+                                                              width="54"
+                                                              height="6"
+                                                              rx="2"
+                                                              ry="2"
+                                                              fill="#9F1212">
+                                                        </rect>
+                                                        <rect x="24"
+                                                              y="3.5"
+                                                              width="24"
+                                                              height="4"
+                                                              rx="2"
+                                                              ry="2"
+                                                              fill="#9F1212">
+                                                        </rect>
+                                                    </g>
+                                                </g>
+                                            </svg>
+                                            <span class="label">Delete</span>
                                         </button>
                                     </form>
                                 </div>
@@ -147,7 +301,6 @@
     }
 </div>
 
-<!-- Add Table Modal (no changes needed here) -->
 <div class="modal fade" id="addTableModal" tabindex="-1" aria-labelledby="addTableModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -172,18 +325,15 @@
     </div>
 </div>
 
-<!-- QR Code Enlarge Modal -->
 <div class="modal fade" id="qrEnlargeModal" tabindex="-1" aria-labelledby="qrEnlargeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="qrEnlargeModalLabel">QR Code</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center">
                 <img id="enlargedQrImage" src="" alt="Enlarged QR Code" class="img-fluid" />
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -219,6 +369,6 @@
                 toast.show();
             });
         });
-    
+
     </script>
 }

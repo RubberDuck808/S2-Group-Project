@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managementstock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managementstock.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,10 +27,6 @@
       "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\categoryitemquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\mssql\\accountquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\accountquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -38,60 +38,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ManagementStock.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-08T11:37:36.093Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ManagementStock.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:37:34.164Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "EditAddMenuItem.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-08T11:35:59.227Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "CategoryItemQueryDb.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
-              "RelativeDocumentMoniker": "MSSQL\\CategoryItemQueryDb.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
-              "RelativeToolTip": "MSSQL\\CategoryItemQueryDb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:31:07.453Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
@@ -110,7 +58,57 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "QRCode.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\QRCode.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\QRCode.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAYwEkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-11T16:30:23.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ManagementStock.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-08T11:37:34.164Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "EditAddMenuItem.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\EditAddMenuItem.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\EditAddMenuItem.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-08T11:35:59.227Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "CategoryItemQueryDb.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
+              "RelativeDocumentMoniker": "MSSQL\\CategoryItemQueryDb.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
+              "RelativeToolTip": "MSSQL\\CategoryItemQueryDb.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-08T11:31:07.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "QRCode.cshtml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml.cs",
               "RelativeDocumentMoniker": "TableTab\\Pages\\QRCode.cshtml.cs",
@@ -123,7 +121,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "EditAddMenuItem.cshtml.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
               "RelativeDocumentMoniker": "TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
@@ -131,8 +129,7 @@
               "RelativeToolTip": "TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:34:14.552Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-08T11:34:14.552Z"
             },
             {
               "$type": "Document",
@@ -144,8 +141,7 @@
               "RelativeToolTip": "MSSQL\\AccountQueryDB.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAADoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:31:01.94Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-08T11:31:01.94Z"
             }
           ]
         },
