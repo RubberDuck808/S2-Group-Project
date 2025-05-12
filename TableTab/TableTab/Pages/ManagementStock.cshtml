@@ -66,24 +66,24 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form>
+                <form method="post" asp-page-handler="AddItem">
                     <div class="mb-3">
                         <label for="itemName" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="itemName" />
+                        <input type="text" class="form-control" id="itemName" name="ItemName" />
                     </div>
 
                     <div class="mb-3">
                         <label for="itemQuantity" class="form-label">Quantity</label>
-                        <input type="number" class="form-control" id="itemQuantity" />
+                        <input type="number" class="form-control" id="itemQuantity" name="ItemQuantity" />
                     </div>
 
-                    <div class="mb-3">
+                    @* <div class="mb-3">
                         <label for="itemUnit" class="form-label">Unit</label>
                         <input type="text" class="form-control" id="itemUnit" />
-                    </div>
+                    </div> *@
 
                     <!-- Categories Section -->
-                    <div class="mb-3">
+                    @* <div class="mb-3">
                         <h5 class="mb-2">Categories</h5>
                         <div class="border rounded p-3 bg-light">
                             <div class="row">
@@ -98,11 +98,11 @@
                                 }
                             </div>
                         </div>
-                    </div>
+                    </div> *@
                 </form>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary">Add Item</button>
+                <button class="btn btn-primary">Add Ingredient</button>
             </div>
         </div>
     </div>

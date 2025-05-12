@@ -15,6 +15,7 @@ builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<TableTab.Services.RegisterService>();
 builder.Services.AddScoped<TableTab.Services.LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();
+builder.Services.AddScoped<TableTab.Services.IngredientService>();
 // *** 1. Configure Session State Services ***
 // Add a distributed cache service to store session data.
 // AddDistributedMemoryCache is the simplest option for single-server apps.

@@ -2,16 +2,22 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MSSQL;
 using TableTab.Models;
-
+using TableTab.Services;
+using DTO;
 namespace TableTab.Pages
 {
     public class ManagementStockModel : PageModel
     {
         private readonly CategoryItemQueryDb _categoryItemQueryDb;
         private readonly IConfiguration _configuration;
+        private IngredientService  _ingredientService;
         //private readonly IWebHostEnvironment _hostingEnvironment;
+        [BindProperty]
+        public string ItemName { get; set; }
 
-        public ManagementStockModel(IConfiguration configuration)
+        [BindProperty]
+        public int ItemQuantity { get; set; }
+        public ManagementStockModel(IConfiguration configuration,IngredientService ingredientService)
         {
             _configuration = configuration;
             //_hostingEnvironment = hostingEnvironment;
@@ -21,6 +27,7 @@ namespace TableTab.Pages
                 throw new InvalidOperationException("Connection string 'DefaultConnection' not found in configuration.");
             }
             _categoryItemQueryDb = new CategoryItemQueryDb(connectionString);
+            _ingredientService = ingredientService;
         }
 
         public List<CategoryItem> Categories { get; private set; }
@@ -28,6 +35,18 @@ namespace TableTab.Pages
         public async Task OnGetAsync()
         {
             Categories = await _categoryItemQueryDb.GetCategories();
+        }
+        public IActionResult OnPostAddItem()
+        {
+            
+            Console.WriteLine($"Received: {ItemName}, {ItemQuantity}");
+
+            Ingredient ingredient = new Ingredient();
+            ingredient.Name = ItemName;
+            ingredient.Quantity = ItemQuantity;
+            _ingredientService.AddIngredient(ingredient);
+
+            return RedirectToPage(); 
         }
     }
 }

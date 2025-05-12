@@ -26,6 +26,10 @@
         {
 
         }
+        public User(int id)
+        {
+            Id = id;
+        }
 
 
         // place order method... WIP
