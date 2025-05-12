@@ -1,5 +1,3 @@
-// Pages/Basket.cshtml.cs
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
@@ -7,7 +5,8 @@ using System.Linq;
 using DTO;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
-using Helpers; // <--- ADD THIS using directive for your custom extensions
+using Helpers;
+
 
 namespace TableTab.Pages
 {
@@ -63,7 +62,6 @@ namespace TableTab.Pages
             _logger.LogInformation("Basket cleared for session after placing order.");
 
             List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-
             baskets.Add(orderItems);
 
             HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
@@ -91,5 +89,6 @@ namespace TableTab.Pages
 
             return RedirectToPage(new { qr });
         }
+
     }
 }

@@ -33,18 +33,15 @@ namespace TableTab.Pages
         {
             CurrentQrCode = qr;
 
-            if (string.IsNullOrWhiteSpace(qr))
-            {
-                ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
-                _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                //return RedirectToPage("/ManualCode");
-            }
-
-            // Load basket count from session using your custom Get<T> extension
             var currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey);
             BasketItemCount = currentBasket?.Count ?? 0;
 
-            _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
+            if (string.IsNullOrWhiteSpace(qr))
+            {
+                _logger.LogWarning("Index page loaded without a QR code query parameter.");
+                ErrorMessage = "You are viewing a sample menu. QR code not detected.";
+                return; // Skip DB call; TableData remains null
+            }
 
             try
             {
@@ -70,14 +67,14 @@ namespace TableTab.Pages
         }
 
         // --- OnPostAddToOrder ---
-        public IActionResult OnPostAddToOrder(int itemId, string itemName, decimal itemPrice, string qr)
+        public IActionResult OnPostAddToOrder(int itemId, string itemName, decimal itemPrice, int itemQuantity, string qr)
         {
             // 1. Get the current basket from Session using your custom Get<T> extension
             List<BasketItemDTO> currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
 
             // 2. Add the new item
-            currentBasket.Add(new BasketItemDTO(itemId, itemName, itemPrice));
-            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, currentBasket.Count);
+            currentBasket.Add(new BasketItemDTO(itemId, itemName, itemPrice, itemQuantity));
+            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, itemQuantity, currentBasket.Count);
 
             // 3. Save the updated basket back to Session using your custom Set<T> extension
             // This calls the Set<List<BasketItemDTO>> method in Helpers/SessionHelper.cs

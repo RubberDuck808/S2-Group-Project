@@ -1,9 +1,12 @@
-﻿using TableTab.Models;
+﻿using Interfaces;
+using TableTab.Models;
 
 
 namespace TableTab.Services
 {
-    public class AccountService
+    // This service handles logic related to user accounts.
+    // It depends on DBHelper for data access and PasswordHelper for hashing.
+    public class AccountService:IAccountService // Will need interface : public class AccountService : IAccountService
     {
         private readonly LoginService _loginService;
         private readonly RegisterService _registerService;

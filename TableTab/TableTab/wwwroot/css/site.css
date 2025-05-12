@@ -680,8 +680,6 @@ select {
     text-overflow: ellipsis;
 }
 
-
-
 /*=====================
     Kitchen Orders
 =====================*/
@@ -695,13 +693,15 @@ select {
 }
 
 #orders-container {
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    padding: 0 20px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin-bottom: 20px;
+    display: flex; 
+    flex-direction: row; 
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px; 
+    margin: 0 auto; 
+    overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; 
+    align-items: flex-start; 
 }
 
     #orders-container::-webkit-scrollbar {
@@ -709,80 +709,66 @@ select {
     }
 
 .order-card {
-    background: white;
-    border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-    padding: 15px;
-    border-left: 6px solid #9C2D2F;
-    vertical-align: top;
-    white-space: normal;
-    width: 300px;
-    min-height: 120px;
-    display: inline-block;
-    margin-right: 20px;
-    box-sizing: border-box;
+    background-color: #fff;
+    color: #000;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
 }
 
 .order-header {
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    width: 100%;
+    text-align: center; 
+    margin-bottom: 15px;
 }
 
     .order-header h3 {
-        font-size: 1.1rem;
-        margin: 0 0 6px 0;
-    }
-
-    .order-header span {
-        font-size: 0.9rem;
-        color: #777;
+        font-weight: 700;
+        font-size: 1.8rem; 
+        margin: 0;
+        color: #333; 
     }
 
 .order-items {
-    font-size: 0.9rem;
     list-style: none;
     padding: 0;
-    margin: 0;
-    flex-grow: 1;
+    margin: 0 0 20px 0;
+    width: 100%;
+    border-top: 2px solid #000;
+    padding-top: 15px;
 }
 
     .order-items li {
-        margin-bottom: 6px;
+        font-size: 1.5rem;
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
-.item-quantity {
-    padding: 2px 6px;
-    margin-right: 8px;
-    background-color: #eee;
-    border-radius: 4px;
-}
-
-.order-actions {
-    margin-top: 12px;
-    text-align: right;
-main {
-
+.order-footer {
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: center; /* Ensures content is centered */
+    justify-content: center; 
+    margin-top: auto; 
 }
 
 .complete-btn {
-    padding: 8px 15px;
-    font-size: 0.8rem;
-    background-color: #4CAF50;
+    background-color: #24C33F;
+    font-weight: 700;
     color: white;
     border: none;
-    border-radius: 4px;
+    padding: 12px 25px; 
+    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    font-size: 1.2rem; 
 }
 
-    .complete-btn:hover {
-        background-color: #45a049;
-    }
+
 
 /*=====================
     Extra Responsive Tweaks

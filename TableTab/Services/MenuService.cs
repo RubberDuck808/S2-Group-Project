@@ -1,9 +1,10 @@
-﻿using TableTab.Models;
+﻿using Interfaces;
+using TableTab.Models;
 
 namespace TableTab.Services
 {
     
-    public class MenuService
+    public class MenuService:IMenuService
     {
         
         public List<MenuItem> GetMenuItems()
