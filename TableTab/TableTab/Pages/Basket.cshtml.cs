@@ -6,6 +6,10 @@ using DTO;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
 using Helpers;
+using TableTab.Services;
+using Interfaces;
+using TableTab.Interfaces;
+using Stripe;
 
 
 namespace TableTab.Pages
@@ -15,10 +19,12 @@ namespace TableTab.Pages
         private readonly ILogger<BasketModel> _logger;
         private const string BasketSessionKey = "Basket"; // Use the same key
         private const string KitchenSessionKey = "KitchenOrder"; // Define a constant key
+        private readonly IPaymentService _paymentService;
 
-        public BasketModel(ILogger<BasketModel> logger)
+        public BasketModel(ILogger<BasketModel> logger, IPaymentService paymentService)
         {
             _logger = logger;
+            _paymentService = paymentService;
         }
 
         public List<BasketItemDTO> BasketItems { get; set; } = new List<BasketItemDTO>();
@@ -36,6 +42,8 @@ namespace TableTab.Pages
 
             // Calculate total
             Total = BasketItems.Sum(item => item.ItemPrice);
+
+            _logger.LogInformation($"Total: {Total} eur");
 
             // Handle TableNumber if needed (fetch via qr or pass as parameter)
         }
@@ -71,6 +79,51 @@ namespace TableTab.Pages
             return RedirectToPage(new { qr });
         }
 
+        public IActionResult OnPostCompletePayment([FromQuery] string? qr)
+        {
+            // 1. Get basket items from session
+            var basketItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey)
+                             ?? new List<BasketItemDTO>();
+
+            // 2. Validate basket
+            if (!basketItems.Any())
+            {
+                TempData["Error"] = "Your basket is empty";
+                return RedirectToPage(new { qr });
+            }
+
+            // 3. Calculate total in euros
+            var totalEur = basketItems.Sum(item => item.ItemPrice);
+
+            // 4. Convert to cents and validate
+            var totalCents = (long)(totalEur * 100); // Convert euros to cents
+
+            if (totalCents < 1) // Stripe requires minimum 1 cent
+            {
+                TempData["Error"] = "Minimum payment amount is €0.01";
+                return RedirectToPage(new { qr });
+            }
+
+            try
+            {
+                // 5. Create Stripe session with amount in cents
+                var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
+                return new RedirectResult(sessionUrl);
+            }
+            catch (StripeException e)
+            {
+                _logger.LogError(e, "Stripe error");
+                TempData["Error"] = $"Payment error: {e.Message}";
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "Payment processing failed");
+                TempData["Error"] = "Payment system unavailable";
+            }
+
+            return RedirectToPage(new { qr });
+        }
+
         // --- OnPostClearBasket ---
         public IActionResult OnPostClearBasket([FromQuery] string? qr)
         {
@@ -89,6 +142,7 @@ namespace TableTab.Pages
 
             return RedirectToPage(new { qr });
         }
+
 
     }
 }

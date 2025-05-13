@@ -14,16 +14,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
-
-StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Value;
-
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<TableTab.Services.RegisterService>();
 builder.Services.AddScoped<TableTab.Services.LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();
 builder.Services.AddScoped<TableTab.Services.RestaurantService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<TableTab.Interfaces.IPaymentService, TableTab.Services.StripePaymentService>();
 builder.Services.AddScoped<RestaurantDB>();
 // *** 1. Configure Session State Services ***
 // Add a distributed cache service to store session data.
@@ -32,7 +30,7 @@ builder.Services.AddScoped<RestaurantDB>();
 builder.Services.AddDistributedMemoryCache();
 
 
-
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>

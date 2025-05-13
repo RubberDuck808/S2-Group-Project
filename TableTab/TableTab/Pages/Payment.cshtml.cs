@@ -42,40 +42,7 @@ namespace TableTab.Pages
             GrandTotal = AllOrders.Sum(o => o.Total);
         }
 
-        public IActionResult OnPost()
-        {
-            var options = new SessionCreateOptions
-            {
-                PaymentMethodTypes = new List<string>
-            {
-                "card",
-            },
-                LineItems = new List<SessionLineItemOptions>
-            {
-                new SessionLineItemOptions
-                {
-                    PriceData = new SessionLineItemPriceDataOptions
-                    {
-                        UnitAmount = 999, // amount in cents (e.g., €9.99)
-                        Currency = "eur",
-                        ProductData = new SessionLineItemPriceDataProductDataOptions
-                        {
-                            Name = "Pizza Order",
-                        },
-                    },
-                    Quantity = 1,
-                },
-            },
-                Mode = "payment",
-                SuccessUrl = "https://yourdomain.com/success",
-                CancelUrl = "https://yourdomain.com/cancel",
-            };
-
-            var service = new SessionService();
-            Session session = service.Create(options);
-
-            return Redirect(session.Url);
-        }
+        
 
         public class Order
         {
