@@ -14,6 +14,11 @@
 
         }
 
+        public User(int id)
+        {
+            SetId(id);
+        }
+
 
         // 
         public User(string name, string email)

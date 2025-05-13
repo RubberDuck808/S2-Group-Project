@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Stripe.Checkout;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -41,19 +42,39 @@ namespace TableTab.Pages
             GrandTotal = AllOrders.Sum(o => o.Total);
         }
 
-        public IActionResult OnPost(string Email, string Name, string PaymentMethod)
+        public IActionResult OnPost()
         {
-            // Process payment with Mollie here
-            // In a real app, you would:
-            // 1. Validate the form
-            // 2. Create a Mollie payment request
-            // 3. Redirect to Mollie's payment page
+            var options = new SessionCreateOptions
+            {
+                PaymentMethodTypes = new List<string>
+            {
+                "card",
+            },
+                LineItems = new List<SessionLineItemOptions>
+            {
+                new SessionLineItemOptions
+                {
+                    PriceData = new SessionLineItemPriceDataOptions
+                    {
+                        UnitAmount = 999, // amount in cents (e.g., €9.99)
+                        Currency = "eur",
+                        ProductData = new SessionLineItemPriceDataProductDataOptions
+                        {
+                            Name = "Pizza Order",
+                        },
+                    },
+                    Quantity = 1,
+                },
+            },
+                Mode = "payment",
+                SuccessUrl = "https://yourdomain.com/success",
+                CancelUrl = "https://yourdomain.com/cancel",
+            };
 
-            // For now, we'll just simulate a successful payment
-            TempData["PaymentSuccess"] = true;
+            var service = new SessionService();
+            Session session = service.Create(options);
 
-            // In a real app, you would clear all orders for this table
-            return RedirectToPage("/PaymentConfirmation");
+            return Redirect(session.Url);
         }
 
         public class Order

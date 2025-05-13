@@ -3,48 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\basket.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\qrcode.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|solutionrelative:models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\editaddmenuitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\editaddmenuitem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managementstock.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managementstock.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\shared\\_layoutsidebars.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\managermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\tabletab\\pages\\editaddmenuitem.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09125636-219F-4DD5-BD02-ADD730A26553}|TableTab\\TableTab.csproj|solutionrelative:tabletab\\pages\\editaddmenuitem.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\mssql\\categoryitemquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\categoryitemquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\mssql\\accountquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1650CEF-D013-4449-9AB3-6288B4B92EDF}|MSSQL\\MSSQL.csproj|solutionrelative:mssql\\accountquerydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|c:\\users\\user\\desktop\\tabletap1\\s2-group-project\\tabletab\\models\\restaurant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBAD77F7-DD7D-43F0-A0CB-E94464B8D457}|Models\\Models.csproj|solutionrelative:models\\restaurant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -74,143 +54,81 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Basket.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Basket.cshtml.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Basket.cshtml.cs",
-              "RelativeToolTip": "TableTab\\Pages\\Basket.cshtml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-12T08:59:00.427Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Payment.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Payment.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Payment.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Payment.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\Payment.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-12T08:56:38.965Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\appsettings.json",
-              "RelativeDocumentMoniker": "TableTab\\appsettings.json",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\appsettings.json",
-              "RelativeToolTip": "TableTab\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-05-12T08:11:23.947Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "_LayoutSidebars.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\Shared\\_LayoutSidebars.cshtml",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAACoAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-12T08:02:30.556Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ManagerMain.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagerMain.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagerMain.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagerMain.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\ManagerMain.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-12T08:01:59.383Z",
+              "Title": "Index.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.css",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.css",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.css",
+              "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.css",
+              "ViewState": "AgIAALEAAAAAAAAAAAAIwOAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-12T21:02:38.562Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "QRCode.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\QRCode.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\QRCode.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\QRCode.cshtml",
-              "ViewState": "AgIAADMBAAAAAAAAAAAIwDgBAABWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-11T16:30:23.628Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "ManagementStock.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "RelativeToolTip": "TableTab\\Pages\\ManagementStock.cshtml.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "Item.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\Models\\Item.cs",
+              "RelativeDocumentMoniker": "Models\\Item.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\Models\\Item.cs",
+              "RelativeToolTip": "Models\\Item.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:37:34.164Z",
+              "WhenOpened": "2025-05-12T21:00:07.269Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "EditAddMenuItem.cshtml",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "RelativeToolTip": "TableTab\\Pages\\EditAddMenuItem.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-08T11:35:59.227Z",
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "TableTab\\Pages\\Index.cshtml.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAAAFcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-12T17:54:57.907Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "CategoryItemQueryDb.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
-              "RelativeDocumentMoniker": "MSSQL\\CategoryItemQueryDb.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\CategoryItemQueryDb.cs",
-              "RelativeToolTip": "MSSQL\\CategoryItemQueryDb.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:31:07.453Z"
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "TableTab\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\Index.cshtml",
+              "RelativeToolTip": "TableTab\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAN0AAAAAAAAAAAAAAPEAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-12T17:53:19.844Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "EditAddMenuItem.cshtml.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
-              "RelativeDocumentMoniker": "TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
-              "RelativeToolTip": "TableTab\\Pages\\EditAddMenuItem.cshtml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "Restaurant.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\Models\\Restaurant.cs",
+              "RelativeDocumentMoniker": "Models\\Restaurant.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\Models\\Restaurant.cs",
+              "RelativeToolTip": "Models\\Restaurant.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA4AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:34:14.552Z"
+              "WhenOpened": "2025-05-12T17:22:29.412Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "AccountQueryDB.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\AccountQueryDB.cs",
-              "RelativeDocumentMoniker": "MSSQL\\AccountQueryDB.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\AccountQueryDB.cs",
-              "RelativeToolTip": "MSSQL\\AccountQueryDB.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAADoAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "DBHelper.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
+              "RelativeDocumentMoniker": "MSSQL\\DBHelper.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\TableTap1\\s2-group-project\\TableTab\\MSSQL\\DBHelper.cs",
+              "RelativeToolTip": "MSSQL\\DBHelper.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAYwBwAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-08T11:31:01.94Z"
+              "WhenOpened": "2025-05-12T13:33:22.094Z",
+              "EditorCaption": ""
             }
           ]
         },

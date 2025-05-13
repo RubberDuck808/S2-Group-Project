@@ -3,18 +3,28 @@ using TableTab.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
-using System; // Needed for TimeSpan
+using System;
+using Stripe;
+using Models;
+using MSSQL; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
+
+StripeConfiguration.ApiKey = builder.Configuration.GetSection("Stripe:SecretKey").Value;
 
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<TableTab.Services.RegisterService>();
 builder.Services.AddScoped<TableTab.Services.LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();
+builder.Services.AddScoped<TableTab.Services.RestaurantService>();
+builder.Services.AddScoped<RestaurantDB>();
 // *** 1. Configure Session State Services ***
 // Add a distributed cache service to store session data.
 // AddDistributedMemoryCache is the simplest option for single-server apps.
