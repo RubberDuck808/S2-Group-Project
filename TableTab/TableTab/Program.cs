@@ -3,7 +3,9 @@ using TableTab.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
-using System; // Needed for TimeSpan
+using System;
+using MSSQL;
+using TableTab.Services; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,8 +23,9 @@ builder.Services.AddScoped<TableTab.Services.AccountService>();
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddDistributedMemoryCache();
 
-
-
+builder.Services.AddScoped<ManageMenuDB>();
+builder.Services.AddScoped<MenuItemService>();
+builder.Services.AddScoped<ImageFileService>();
 
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>

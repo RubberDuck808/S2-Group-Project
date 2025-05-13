@@ -1,4 +1,4 @@
-// Pages/Index.cshtml.cs
+
 
 using DTO;
 using Microsoft.AspNetCore.Mvc;
@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
-using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
-using Helpers; // <--- ADD THIS using directive for your custom extensions
+using Microsoft.AspNetCore.Http; 
+using Helpers; 
 
 namespace TableTab.Pages
 {
