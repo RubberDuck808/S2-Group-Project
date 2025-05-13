@@ -12,6 +12,7 @@ builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
+builder.Services.AddScoped<MSSQL.IngredientQueryDB>();
 builder.Services.AddScoped<TableTab.Services.RegisterService>();
 builder.Services.AddScoped<TableTab.Services.LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();

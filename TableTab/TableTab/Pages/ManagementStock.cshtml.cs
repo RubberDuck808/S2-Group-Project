@@ -26,15 +26,42 @@ namespace TableTab.Pages
             {
                 throw new InvalidOperationException("Connection string 'DefaultConnection' not found in configuration.");
             }
-            _categoryItemQueryDb = new CategoryItemQueryDb(connectionString);
+             _categoryItemQueryDb = new CategoryItemQueryDb(connectionString);
             _ingredientService = ingredientService;
         }
 
         public List<CategoryItem> Categories { get; private set; }
+        public List<Ingredient> Ingredients { get; private set; }
 
+        [BindProperty] public int EditId { get; set; }
+        [BindProperty] public string EditName { get; set; }
+        [BindProperty] public double EditQuantity { get; set; }
+        [BindProperty]
+        public int DeleteId { get; set; }
+
+        public IActionResult OnPostDelete()
+        {
+            _ingredientService.DeleteIngredient(DeleteId);
+            return RedirectToPage();
+        }
+
+        public IActionResult OnPostEditItem()
+        {
+            Ingredient ingredient = new Ingredient
+            {
+                Id = EditId,
+                Name = EditName,
+                Quantity = EditQuantity
+            };
+
+            _ingredientService.UpdateIngredient(ingredient);
+
+            return RedirectToPage();
+        }
         public async Task OnGetAsync()
         {
-            Categories = await _categoryItemQueryDb.GetCategories();
+           Categories = await _categoryItemQueryDb.GetCategories();
+           Ingredients = _ingredientService.GetIngredients();
         }
         public IActionResult OnPostAddItem()
         {

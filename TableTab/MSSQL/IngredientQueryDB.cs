@@ -44,7 +44,7 @@ namespace MSSQL
                             string name = reader.GetString(2);
                             string location = reader.GetString(3);
                             string contact = reader.GetString(4);
-                            string publicKey = reader.GetString(5);
+                            //string publicKey = reader.GetString(5);
                             User user = new User(id1);
                             Restaurant restaurant = new Restaurant(id1,name,location,contact,user);
                             return restaurant;
@@ -81,6 +81,75 @@ namespace MSSQL
                     cmd.Parameters.AddWithValue("@quantity", quantity);
 
                     cmd.ExecuteNonQuery();
+                }
+            }
+        }
+        public List<Ingredient> GetAllIngredients(Restaurant restaurant)
+        { 
+            var ingredients = new List<Ingredient>();
+
+            using (SqlConnection conn = new SqlConnection(_connection))
+            {
+                conn.Open();
+
+                string sql = @"
+            SELECT id, restaurant_id, name, quantity
+            FROM Ingredients
+            WHERE restaurant_id = @restaurantId;";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@restaurantId", restaurant.Id);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+
+                            int Id = reader.GetInt32(0);
+
+                            string Name = reader.GetString(2);
+                            double Quantity = (double)reader.GetDecimal(3);
+                            Ingredient ing = new Ingredient(Id,restaurant,Name,Quantity);
+                            ingredients.Add(ing);
+                        }
+                    }
+                }
+            }
+
+            return ingredients;
+        }
+        public void UpdateIngredient(Ingredient ingredient)
+        {
+            using (SqlConnection connection = new SqlConnection(_connection))
+            {
+                string query = @"UPDATE Ingredients
+                         SET name = @name,
+                             quantity = @quantity
+                         WHERE id = @id";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", ingredient.Id);
+                    command.Parameters.AddWithValue("@name", ingredient.Name);
+                    command.Parameters.AddWithValue("@quantity", ingredient.Quantity);
+
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+        public void DeleteIngredient(int id)
+        {
+            using (SqlConnection connection = new SqlConnection(_connection))
+            {
+                connection.Open();
+                string query = "DELETE FROM Ingredients WHERE id = @id";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    command.ExecuteNonQuery();
                 }
             }
         }
