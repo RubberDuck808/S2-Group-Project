@@ -46,7 +46,7 @@
                     </ul>
 
                     <div class="order-footer">
-                        <button class="complete-btn" onclick="changeOrderStatus('@order.Id')">Start Preparing</button>
+                        <button class="complete-btn" onclick="((e)=>e.preventDefault())();">Start Preparing</button>
                     </div>
                 </div>
             }
@@ -103,7 +103,15 @@
 
         // 2. Create Order Card HTML
         // (Based on "DESIGN", incorporates "notes" from "WEB SOCKETS", button logic driven by status)
-        function createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status) {
+
+
+        // VERY IMPORTANT PREVENT FUNCTION SO IT DOENST RELOAD THE PAGE
+        function test(e) {
+            e.preventDefault();
+            console.log("test");
+        }
+
+        function createOrderCardHtml(orderId, tableNumber, items, receivedTimeIso, status) {
             const currentStatus = status?.toLowerCase() || 'pending';
             let itemsHtml = "";
             if (items && items.length > 0) {
@@ -129,18 +137,18 @@
             }
             // Add other statuses if needed (e.g., 'done' for a "Serve" button)
 
-            clientSideDisplayCounter++;
+            clientSideDisplayCounter++; // Assuming clientSideDisplayCounter is defined globally or in a higher scope
 
             return `
                 <div class="order-card status-${currentStatus}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}" data-status="${currentStatus}">
                     <div class="order-header">
-                        <h3>#${clientSideDisplayCounter} Table: ${tableId}</h3>
+                        <h3>#${clientSideDisplayCounter} Table: ${tableNumber}</h3>
                         <span class="timer">00:00</span>
                         <span class="status-indicator">${currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1)}</span>
                     </div>
                     <ul class="order-items">${itemsHtml}</ul>
                     <div class="order-footer">
-                        <button class="complete-btn" onclick="handleOrderStatusChange('${orderId}')" ${buttonDisabled ? 'disabled' : ''} style="${buttonDisabled ? 'background-color: grey;' : ''}">
+                                <button class="complete-btn" onclick="test(event);" ${buttonDisabled ? 'disabled' : ''} style="${buttonDisabled ? 'background-color: grey;' : ''}">
                             ${buttonText}
                         </button>
                     </div>

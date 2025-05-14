@@ -1,5 +1,5 @@
 ﻿@page
-@model UserManagementModel
+@model TableTab.Pages.UserManagementModel
 @{
     ViewData["Title"] = "User Management";
     Layout = "_LayoutSidebars";
@@ -13,11 +13,29 @@
         Add New User
     </button>
 
+    @* Display TempData messages if you have them (from previous example) *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
     <!-- Users Table -->
     <div class="card">
         <div class="card-body">
             <table class="table table-striped table-hover">
-                <thead>
+                <thead class="table-dark">
+                    @* Added table-dark for better contrast on header *@
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
@@ -27,23 +45,36 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var user in Model.Users)
+                    @if (Model.Users != null && Model.Users.Any())
+                    {
+                        @foreach (var user in Model.Users)
+                        {
+                            <tr>
+                                <td>@user.Id</td>
+                                <td>@user.Name</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    <span class="badge @(user.Role.ToLowerInvariant() == "admin" ? "bg-primary" : user.Role.ToLowerInvariant() == "chef" ? "bg-success" : "bg-secondary")">
+                                        @user.Role
+                                    </span>
+                                </td>
+                                <td>
+                                    @* TODO: Implement Edit button to open an Edit modal or page *@
+                                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="openEditUserModal(@user.Id)">Edit</button>
+
+                                    @* TODO: Implement Delete form/handler *@
+                                    <form method="post" asp-page-handler="DeleteUser" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete user @user.Name?.Replace("'", "\\'")?');">
+                                        <input type="hidden" name="userIdToDelete" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
                     {
                         <tr>
-                            <td>@user.Id</td>
-                            <td>@user.Name</td>
-                            <td>@user.Email</td>
-                            <td>
-                                <span class="badge
-                                    @(user.Role == "Admin" ? "bg-primary" :
-                                      user.Role == "Chef" ? "bg-success" : "bg-secondary")">
-                                    @user.Role
-                                </span>
-                            </td>
-                            <td>
-                                <button class="btn btn-sm btn-outline-primary">Edit</button>
-                                <button class="btn btn-sm btn-outline-danger">Delete</button>
-                            </td>
+                            <td colspan="5" class="text-center">No users found.</td>
                         </tr>
                     }
                 </tbody>
@@ -56,31 +87,49 @@
 <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
+            @* Ensure this form posts to the correct handler in your PageModel *@
             <form method="post" asp-page-handler="AddUser">
                 <div class="modal-header">
                     <h5 class="modal-title" id="addUserModalLabel">Add New User</h5>
-                    <button type="button" class="btn-close" data-bs-close="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    @* For displaying errors related to the AddUserModel as a whole or general errors *@
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
                     <div class="mb-3">
-                        <label for="userName" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="userName" name="Name" required>
+                        <label asp-for="AddUserModel.Name" class="form-label"></label>
+                        <input asp-for="AddUserModel.Name" class="form-control" />
+                        <span asp-validation-for="AddUserModel.Name" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label for="userEmail" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="userEmail" name="Email" required>
+                        <label asp-for="AddUserModel.Email" class="form-label"></label>
+                        <input asp-for="AddUserModel.Email" type="email" class="form-control" />
+                        <span asp-validation-for="AddUserModel.Email" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label for="userRole" class="form-label">Role</label>
-                        <select class="form-select" id="userRole" name="Role" required>
+                        <label asp-for="AddUserModel.Password" class="form-label"></label>
+                        <input asp-for="AddUserModel.Password" type="password" class="form-control" />
+                        <span asp-validation-for="AddUserModel.Password" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="AddUserModel.ConfirmPassword" class="form-label"></label>
+                        <input asp-for="AddUserModel.ConfirmPassword" type="password" class="form-control" />
+                        <span asp-validation-for="AddUserModel.ConfirmPassword" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="AddUserModel.Role" class="form-label"></label>
+                        <select asp-for="AddUserModel.Role" class="form-select">
                             <option value="">Select a role</option>
                             <option value="Admin">Admin</option>
                             <option value="Chef">Chef</option>
                             <option value="User">User</option>
                         </select>
+                        <span asp-validation-for="AddUserModel.Role" class="text-danger"></span>
                     </div>
                 </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">Add User</button>
                 </div>
             </form>
@@ -88,11 +137,108 @@
     </div>
 </div>
 
+@* In UserManagement.cshtml, after the #addUserModal div *@
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @* This form will be submitted via AJAX or a standard POST to OnPostEditUserAsync *@
+            <form id="editUserForm" method="post" asp-page-handler="EditUser">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editUserModalLabel">Edit User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    @* Hidden field for User ID being edited *@
+                    <input type="hidden" asp-for="EditUserModel.Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="EditUserModel.Name" class="form-label"></label>
+                        <input asp-for="EditUserModel.Name" class="form-control" />
+                        <span asp-validation-for="EditUserModel.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="EditUserModel.Email" class="form-label"></label>
+                        <input asp-for="EditUserModel.Email" type="email" class="form-control" />
+                        <span asp-validation-for="EditUserModel.Email" class="text-danger"></span>
+                    </div>
+                    <hr />
+                    <p class="text-muted small">Only fill password fields if you want to change the password.</p>
+                    <div class="mb-3">
+                        <label asp-for="EditUserModel.NewPassword" class="form-label"></label>
+                        <input asp-for="EditUserModel.NewPassword" type="password" class="form-control" />
+                        <span asp-validation-for="EditUserModel.NewPassword" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="EditUserModel.ConfirmNewPassword" class="form-label"></label>
+                        <input asp-for="EditUserModel.ConfirmNewPassword" type="password" class="form-control" />
+                        <span asp-validation-for="EditUserModel.ConfirmNewPassword" class="text-danger"></span>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label asp-for="EditUserModel.Role" class="form-label"></label>
+                        <select asp-for="EditUserModel.Role" class="form-select">
+                            <option value="">Select a role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Chef">Chef</option>
+                            <option value="User">User</option>
+                        </select>
+                        <span asp-validation-for="EditUserModel.Role" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
     <script>
-        // Show success message if added successfully
-        if ('@TempData["SuccessMessage"]' !== '') {
-            alert('@TempData["SuccessMessage"]');
+        function openEditUserModal(userId) {
+            console.log("Fetching details for user ID: " + userId);
+            // Use fetch API to get user details from the server
+            fetch(`?handler=UserDetails&id=${userId}`) // Calls OnGetUserDetailsAsync
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data) {
+                        // Populate the Edit User Modal form fields
+                        document.getElementById('EditUserModel_Id').value = data.id;
+                        document.getElementById('EditUserModel_Name').value = data.name;
+                        document.getElementById('EditUserModel_Email').value = data.email;
+                        document.getElementById('EditUserModel_Role').value = data.role;
+                        // Clear password fields
+                        document.getElementById('EditUserModel_NewPassword').value = '';
+                        document.getElementById('EditUserModel_ConfirmNewPassword').value = '';
+
+                        // Show the modal
+                        var editModal = new bootstrap.Modal(document.getElementById('editUserModal'));
+                        editModal.show();
+                    } else {
+                        alert('User details not found.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching user details:', error);
+                    alert('Error fetching user details. Please try again.');
+                });
         }
+
+        // Your existing script for TempData success message (optional)
+        // if ('@TempData["SuccessMessage"]' !== '') {
+        //     alert('@TempData["SuccessMessage"]');
+        // }
     </script>
+}
 }

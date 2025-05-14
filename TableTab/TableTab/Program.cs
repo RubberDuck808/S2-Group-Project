@@ -44,7 +44,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 
-
+builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
@@ -81,6 +81,8 @@ app.UseAuthorization(); // Authorization might depend on session state
 
 app.MapRazorPages();
 app.MapHub<TableTab.Services.OrderHubService>("/orderHub");
+
+app.UseDeveloperExceptionPage();
 
 app.MapFallbackToPage("/ManualCode");
 
