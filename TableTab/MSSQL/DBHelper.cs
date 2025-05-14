@@ -229,6 +229,7 @@ ORDER BY
 
 
         public async Task<Table?> GetTableByQrCodeAsync(string qrCode)
+        
         {
             if (string.IsNullOrWhiteSpace(qrCode))
             {
@@ -237,9 +238,12 @@ ORDER BY
             }
 
             Table? table = null;
-            // IMPORTANT: Ensure this WHERE clause targets the correct column for your QR code string.
-            // If 'IndexModel.Qr' (or the 'qr' parameter) holds a value that matches 'unique_id_UUID', use that.
-            string sql = "SELECT Id, restaurant_id, qr_code, unique_id_UUID FROM dbo.Tables WHERE unique_id_UUID = @QrCodeToSearch";
+            // Updated SQL to include table_number
+            // Also, ensure all columns you might need for the Table object are selected.
+            // Based on your image, I'll select Id, qr_code (as the path), unique_id_UUID (as the actual QR code value), and table_number.
+            // The original query selected restaurant_id and qr_code (path), but didn't use them in the Table object.
+            // I'll adjust to what seems most logical for the Table object based on the original code's usage.
+            string sql = "SELECT Id, qr_code, table_number, unique_id_UUID FROM dbo.Tables WHERE unique_id_UUID = @QrCodeToSearch";
             _logger.LogInformation("DBHelper.GetTableByQrCodeAsync: Attempting to fetch table with unique_id_UUID = {QrCodeToSearch}", qrCode);
 
             try
@@ -256,14 +260,17 @@ ORDER BY
                             if (await reader.ReadAsync())
                             {
                                 int tableId = reader.GetInt32(reader.GetOrdinal("Id"));
-                                string dbQrCodeValue = reader.GetString(reader.GetOrdinal("unique_id_UUID")); // Or "QrCode" column
+                                string dbUniqueIdUuidValue = reader.GetString(reader.GetOrdinal("unique_id_UUID"));
+                                string tableNumber = reader.GetString(reader.GetOrdinal("table_number"));
+
 
                                 table = new Table
                                 {
                                     Id = tableId,
-                                    QrCode = dbQrCodeValue
+                                    QrCode = dbUniqueIdUuidValue, 
+                                    TableNumber = tableNumber   
                                 };
-                                _logger.LogInformation("DBHelper.GetTableByQrCodeAsync: Found Table - ID: {TableId}, DB QrCode Value: {DbQrCode}", table.Id, table.QrCode);
+                                _logger.LogInformation("DBHelper.GetTableByQrCodeAsync: Found Table - ID: {TableId}, Unique ID UUID: {DbUniqueIdUuid}, Table Number: {TableNum}", table.Id, table.QrCode, table.TableNumber);
                             }
                             else
                             {
@@ -276,7 +283,7 @@ ORDER BY
             catch (Exception ex)
             {
                 _logger.LogError(ex, "DBHelper.GetTableByQrCodeAsync: Error fetching table by QR code: {QrCodeToSearch}", qrCode);
-                return null;
+                return null; // Return null on error as per original logic
             }
             return table;
         }

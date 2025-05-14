@@ -69,6 +69,8 @@ app.UseAuthorization(); // Authorization might depend on session state
 app.MapRazorPages();
 app.MapHub<TableTab.Services.OrderHubService>("/orderHub");
 
+app.UseDeveloperExceptionPage();
+
 app.MapFallbackToPage("/ManualCode");
 
 app.Run();

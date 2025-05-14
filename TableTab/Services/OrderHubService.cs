@@ -34,37 +34,45 @@ namespace TableTab.Services // Your Hub's namespace
             _orders.Add(order);
         }
 
-        public async Task SendOrderToKitchen(IHubContext<OrderHubService> _context ,Order order) {
-
-            if (Clients?.All == null){
-            Console.WriteLine("Clients.All is null");
-             } 
-        
-            _logger.LogInformation($"New order received: ID {order.Id} from Table {order.Table?.QrCode}");
-
-            var orderId = order.Id.ToString();
-            var tableIdentifier = order.Table?.QrCode ?? "N/A";
-
-            var itemsForClient = order.Items
-                .GroupBy(i => new { i.Id, i.Name }) 
-                .Select(g => new
+        public async Task SendOrderToKitchen(IHubContext<OrderHubService> _context, Order order)
+        {
+            try
+            {
+                if (_context?.Clients?.All == null)
                 {
-                    itemName = g.Key.Name,
-                    itemQuantity = g.Count() 
-                }).ToList();
+                    _logger.LogWarning("OrderHubService.SendOrderToKitchen: Clients.All is null.");
+                    return;
+                }
 
-            var receivedTimeIso = order.OrderDate.ToString("o");
-            var statusString = order.Status.ToString();
+                _logger.LogInformation("New order received: ID {OrderId} from Table {TableNumber}", order.Id, order.Table?.TableNumber);
 
+                var orderId = order.Id.ToString();
+                var tableIdentifier = order.Table?.TableNumber ?? "N/A";
 
-             await _context.Clients.All.SendAsync("ReceiveOrder",
-                orderId,
-                tableIdentifier,
-                itemsForClient,
-                receivedTimeIso,
-                statusString);
+                var itemsForClient = order.Items
+                    .GroupBy(i => new { i.Id, i.Name })
+                    .Select(g => new
+                    {
+                        itemName = g.Key.Name,
+                        itemQuantity = g.Count()
+                    }).ToList();
 
+                var receivedTimeIso = order.OrderDate.ToString("o");
+                var statusString = order.Status.ToString();
+
+                await _context.Clients.All.SendAsync("ReceiveOrder",
+                    orderId,
+                    tableIdentifier,
+                    itemsForClient,
+                    receivedTimeIso,
+                    statusString);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error in SendOrderToKitchen while broadcasting order {OrderId}", order.Id);
+            }
         }
+
 
         public async Task CompleteOrderOnServer(string orderId)
         {
