@@ -88,7 +88,7 @@
 
 
 
-        function changeOrderStatus(orderId) {
+                function changeOrderStatus(orderId) {
             const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
             if (!card) return;
 
@@ -96,28 +96,37 @@
             const button = card.querySelector('.complete-btn');
             const statusIndicator = card.querySelector('.status-indicator');
 
+            clearInterval(card.timerIntervalId); // stop old timer
+
             if (currentStatus === 'pending') {
                 card.dataset.status = 'preparing';
-                card.classList.remove('status-pending');
-                card.classList.add('status-preparing');
+                card.classList.replace('status-pending', 'status-preparing');
                 button.textContent = 'Complete Order';
                 statusIndicator.textContent = 'Preparing';
-            } else if (currentStatus === 'preparing') {
-                card.dataset.status = 'done';
-                card.classList.remove('status-preparing');
-                card.classList.add('status-done');
-                button.textContent = 'Completed';
-                button.disabled = true;
-                button.style.backgroundColor = 'gray';
-                statusIndicator.textContent = 'Done';
-
-                clearInterval(card.timerIntervalId);
-                card.remove();
+                card.dataset.receivedTime = new Date().toISOString();
+                startTimerForCard(card);
+                return;
             }
 
-            sortOrderCards();
+            if (currentStatus === 'preparing') {
+                card.dataset.status = 'done';
+                card.classList.replace('status-preparing', 'status-done');
+                button.textContent = 'Serve';
+                statusIndicator.textContent = 'Ready to Serve';
+                card.dataset.receivedTime = new Date().toISOString(); // reset for 2-minute serve window
+                startTimerForCard(card);
+                return;
+            }
 
+            if (currentStatus === 'done') {
+                // Final state, remove card
+                card.remove();
+                return;
+            }
         }
+
+
+
 
 
         // Receive order status update (e.g. "PREPARING", "DONE")
@@ -191,14 +200,13 @@
         function startTimerForCard(cardElement) {
             const timerSpan = cardElement.querySelector('.timer');
             const receivedTimeStr = cardElement.dataset.receivedTime;
+            const status = cardElement.dataset.status;
 
-            if (!timerSpan || !receivedTimeStr) {
-                console.warn("Timer or received time missing for order:", cardElement.dataset.orderId);
-                return;
-            }
+            if (!timerSpan || !receivedTimeStr) return;
 
             const receivedDate = new Date(receivedTimeStr);
-            console.log("Starting timer for order", cardElement.dataset.orderId, "received at", receivedDate);
+            let countdownDuration = (status === 'done') ? 1 * 60 * 1000 : 1.5 * 60 * 1000;
+            const deadline = new Date(receivedDate.getTime() + countdownDuration);
 
             function updateDisplay() {
                 if (!document.body.contains(cardElement)) {
@@ -207,10 +215,32 @@
                 }
 
                 const now = new Date();
-                const diffSeconds = Math.floor((now - receivedDate) / 1000);
-                const minutes = Math.floor(diffSeconds / 60);
-                const seconds = diffSeconds % 60;
-                timerSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                let diff = deadline - now;
+                let isOverdue = false;
+
+                if (diff < 0) {
+                    isOverdue = true;
+                    diff = Math.abs(diff);
+                }
+
+                const minutes = Math.floor(diff / 60000);
+                const seconds = Math.floor((diff % 60000) / 1000);
+                const timeString = `${isOverdue ? '-' : ''}${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                timerSpan.textContent = timeString;
+
+                // Blinking conditions
+                const overdueMinutes = (now - deadline) / 60000;
+
+                if ((status === 'pending' || status === 'preparing') && overdueMinutes >= 1) {
+                    cardElement.classList.add('blink-red');
+                } else if (status === 'done' && isOverdue) {
+                    cardElement.classList.add('blink-red');
+                } else {
+                    cardElement.classList.remove('blink-red');
+                }
+
+                // Optional: color timer text red if overdue
+                timerSpan.style.color = isOverdue ? 'red' : '';
             }
 
             updateDisplay();
@@ -218,10 +248,8 @@
         }
 
 
-        connection.onclose(async () => {
-            console.log("SignalR disconnected. Attempting reconnect...");
-            await startSignalRConnection();
-        });
+
+
 
 
 
