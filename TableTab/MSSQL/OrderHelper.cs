@@ -236,17 +236,19 @@ namespace MSSQL
                     try
                     {
                         string orderInsertQuery = @"
-                            INSERT INTO dbo.Orders (order_date, user_id, table_id, total_price)
-                            VALUES (@OrderDateTime, @UserId, @TableId, @TotalPrice);
+                            INSERT INTO dbo.Orders (order_date, user_id, table_id, total_price, status)
+                            VALUES (@OrderDateTime, @UserId, @TableId, @TotalPrice, @Status);
                             SELECT SCOPE_IDENTITY();";
                         int newOrderId;
                         double calculatedTotalPrice = 0;
                         using (var orderCommand = new SqlCommand(orderInsertQuery, connection, transaction))
                         {
-                            orderCommand.Parameters.AddWithValue("@OrderDateTime", newOrderEntity.OrderDate.TimeOfDay);
+                            orderCommand.Parameters.AddWithValue("@OrderDateTime", newOrderEntity.OrderDate);
                             orderCommand.Parameters.AddWithValue("@UserId", (object)orderUser?.Id ?? DBNull.Value);
                             orderCommand.Parameters.AddWithValue("@TableId", (object)table?.Id ?? DBNull.Value);
                             orderCommand.Parameters.AddWithValue("@TotalPrice", newOrderEntity.TotalPrice);
+                            orderCommand.Parameters.AddWithValue("@Status", initialStatusEnum.ToString());
+
                             var result = await orderCommand.ExecuteScalarAsync();
                             if (result == null || !int.TryParse(result.ToString(), out newOrderId)) throw new Exception("Failed to get new Order ID.");
                             newOrderEntity.Id = newOrderId;
@@ -295,16 +297,44 @@ namespace MSSQL
         // CORRECTED UpdateOrderStatusAsync for ENUM
         public async Task<bool> UpdateOrderStatusAsync(int orderId, string newStatusName)
         {
-            _logger.LogWarning("UpdateOrderStatusAsync: Status changes are not persisted to dbo.Orders.");
+            // Validate new status string against the enum
             TableTab.Models.Status? parsedStatus = await GetStatusByNameAsync(newStatusName);
             if (!parsedStatus.HasValue)
             {
                 _logger.LogError("Status name '{NewStatusName}' is not a valid Status enum value.", newStatusName);
                 return false;
             }
-            // Logical update successful if status name is valid.
-            return true;
+
+            try
+            {
+                using (var connection = GetConnection())
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE dbo.Orders SET status = @Status WHERE id = @OrderId;";
+                    using (var command = new SqlCommand(updateQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@Status", parsedStatus.Value.ToString());
+                        command.Parameters.AddWithValue("@OrderId", orderId);
+
+                        int rowsAffected = await command.ExecuteNonQueryAsync();
+                        if (rowsAffected == 0)
+                        {
+                            _logger.LogWarning("Order ID {OrderId} not found for status update.", orderId);
+                            return false;
+                        }
+
+                        _logger.LogInformation("Order ID {OrderId} status updated to '{Status}'.", orderId, parsedStatus.Value);
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to update status for Order ID {OrderId}", orderId);
+                return false;
+            }
         }
+
 
         // CORRECTED GetOrderByIdAsync for ENUM Status
         public async Task<Order> GetOrderByIdAsync(int orderId)
@@ -443,6 +473,80 @@ namespace MSSQL
             catch (Exception ex) { _logger.LogError(ex, "Error in GetMenuByIdAsync for MenuId {MenuId}", menuId); }
             return menu;
         }
+
+
+        public async Task<List<Order>> GetActiveOrdersAsync()
+        {
+            var orders = new List<Order>();
+
+            string query = @"
+        SELECT o.id AS OrderId, o.order_date, o.total_price, o.table_id, o.user_id,
+               t.id AS TableId, t.qr_code,
+               od.item_id, od.quantity,
+               i.name AS ItemName, i.price AS ItemPrice
+        FROM dbo.Orders o
+        JOIN dbo.Order_Details od ON o.id = od.order_id
+        JOIN dbo.Items i ON od.item_id = i.id
+        LEFT JOIN dbo.Tables t ON o.table_id = t.id
+        WHERE o.status IS NULL OR o.status != @ServedStatus
+        ORDER BY o.id DESC;";
+
+            using (var conn = GetConnection())
+            {
+                await conn.OpenAsync();
+                using (var cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ServedStatus", TableTab.Models.Status.SERVED.ToString());
+
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        var orderDict = new Dictionary<int, Order>();
+
+                        while (await reader.ReadAsync())
+                        {
+                            int orderId = reader.GetInt32(reader.GetOrdinal("OrderId"));
+
+                            if (!orderDict.ContainsKey(orderId))
+                            {
+                                var table = new Table(
+                                    reader.GetInt32(reader.GetOrdinal("TableId")),
+                                    null,
+                                    reader.IsDBNull(reader.GetOrdinal("qr_code")) ? null : reader.GetString(reader.GetOrdinal("qr_code"))
+                                );
+
+                                var order = new Order(
+                                    orderId,
+                                    (double)reader.GetDecimal(reader.GetOrdinal("total_price")),
+                                    table,
+                                    null, // User is optional
+                                    DateTime.Today + reader.GetTimeSpan(reader.GetOrdinal("order_date")),
+                                    TableTab.Models.Status.PENDING, // Default if not stored
+                                    new List<BasketItemDTO>()
+                                );
+
+                                orderDict[orderId] = order;
+                            }
+
+                            // Add item
+                            var item = new BasketItemDTO
+                            {
+                                ItemId = reader.GetInt32(reader.GetOrdinal("item_id")),
+                                ItemName = reader.GetString(reader.GetOrdinal("ItemName")),
+                                ItemPrice = reader.GetDecimal(reader.GetOrdinal("ItemPrice")),
+                                ItemQuantity = reader.GetInt32(reader.GetOrdinal("quantity"))
+                            };
+
+                            orderDict[orderId].Items.Add(item);
+                        }
+
+                        orders = orderDict.Values.ToList();
+                    }
+                }
+            }
+
+            return orders;
+        }
+
 
         // ... GetRestaurantByIdAsync (no change for Status enum) ...
         private async Task<Restaurant> GetRestaurantByIdAsync(int restaurantId)

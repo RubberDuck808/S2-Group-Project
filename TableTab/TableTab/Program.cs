@@ -1,70 +1,63 @@
 using TableTab.Data;
-// Required namespaces for session configuration
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
-using System; // Needed for TimeSpan
+using TableTab;
+using MSSQL;
+using Serilog;
+using Serilog.Sinks.File;
+
+
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Debug()
+    .WriteTo.Console()
+    .WriteTo.File("Logs/log.txt", rollingInterval: RollingInterval.Day)
+    .CreateLogger();
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Use Serilog instead of built-in logging providers
+builder.Host.UseSerilog();
+
+// Do NOT use AddFile or other built-in providers
+// builder.Logging.ClearProviders(); <-- no need for this anymore
+// builder.Logging.AddConsole();    <-- Serilog already does it
+// builder.Logging.AddDebug();      <-- optional, but Serilog handles debug info too
+// builder.Logging.AddFile(...);    <-- REMOVE this line
+
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddSignalR();
 
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<TableTab.Services.RegisterService>();
 builder.Services.AddScoped<TableTab.Services.LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();
-// *** 1. Configure Session State Services ***
-// Add a distributed cache service to store session data.
-// AddDistributedMemoryCache is the simplest option for single-server apps.
-// For multi-server or scalable scenarios, consider Redis or SQL Server cache.
+builder.Services.AddScoped<OrderHelper>();
+
 builder.Services.AddDistributedMemoryCache();
-
-
-
-
-// Add the session service and configure its options.
 builder.Services.AddSession(options =>
 {
-    // Set how long a session can be idle before it's abandoned.
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Adjust as needed
-
-    // Configure the session cookie.
-    options.Cookie.HttpOnly = true; // Prevent client-side script access
-    options.Cookie.IsEssential = true; // Mark the cookie as essential for GDPR compliance features
-    // options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Recommended for HTTPS-only sites
-    // options.Cookie.SameSite = SameSiteMode.Strict; // Helps prevent CSRF attacks
-    options.Cookie.Name = ".TableTab.Session"; // Optional: Give your session cookie a unique name
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.Name = ".TableTab.Session";
 });
-// *** End Session State Service Configuration ***
-
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
-app.UseRouting(); // Routing must come before session and authorization
-
-// *** 2. Enable Session Middleware ***
-// IMPORTANT: Call UseSession() AFTER UseRouting() and BEFORE UseAuthorization() and MapRazorPages().
-// This makes session data available to the subsequent middleware components.
+app.UseRouting();
 app.UseSession();
-// *** End Enable Session Middleware ***
+app.UseAuthorization();
 
-app.UseAuthorization(); // Authorization might depend on session state
-
-app.MapRazorPages(); // Maps endpoints for Razor Pages
-
+app.MapHub<OrderHub>("/orderHub");
+app.MapRazorPages();
 app.MapFallbackToPage("/ManualCode");
 
 app.Run();

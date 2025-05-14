@@ -26,7 +26,8 @@
 
                 <!-- Basket Dropdown -->
                 <div id="basketDropdown" class="basket-hidden">
-                    <iframe src="/Basket" class="basket-frame"></iframe>
+                    <iframe id="basketIframe" class="basket-frame"></iframe>
+
                 </div>
 
             </div>
@@ -53,3 +54,15 @@
 </body>
 </html>
 
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const qr = new URLSearchParams(window.location.search).get("qr");
+        const iframe = document.getElementById("basketIframe");
+
+        if (qr && iframe) {
+            iframe.src = `/Basket?qr=${encodeURIComponent(qr)}`;
+        } else if (iframe) {
+            iframe.src = "/Basket";
+        }
+    });
+</script>

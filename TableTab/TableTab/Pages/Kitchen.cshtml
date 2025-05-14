@@ -19,15 +19,15 @@
         {
             @foreach (var order in Model.Orders)
             {
-                <div class="order-card status-@(order.Status?.ToLower() ?? "pending")"
+                <div class="order-card status-@(order.Status.ToString().ToLower() ?? "pending")"
                      data-order-id="@order.Id"
                      data-received-time="@order.OrderDate.ToString("o")"
-                     data-status="@(order.Status?.ToLower() ?? "pending")">
+                     data-status="@(order.Status.ToString().ToLower() ?? "pending")">
 
                     <div class="order-header">
-                        <h3>#@order.Id T @order.TableNumber</h3>
+                        <h3>#@order.Id T @order.Table.Id </h3>
                         <span class="timer">00:00</span>
-                        <span class="status-indicator">@order.Status?.ToLower()</span>
+                        <span class="status-indicator">@order.Status?</span>
                     </div>
 
                     <ul class="order-items">
@@ -53,7 +53,6 @@
         }
     </div>
 
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
     <script>
         const connection = new signalR.HubConnectionBuilder()
@@ -63,105 +62,68 @@
 
         const ordersContainer = document.getElementById("orders-container");
 
-        // Start SignalR connection and timers
         async function startSignalRConnection() {
             try {
                 await connection.start();
                 console.log("Connected to OrderHub");
                 document.querySelectorAll('.order-card').forEach(startTimerForCard);
-
             } catch (err) {
                 console.error("SignalR connection error:", err);
                 setTimeout(startSignalRConnection, 3000);
             }
         }
 
-        // Receive new order from backend
         connection.on("ReceiveOrder", (orderId, tableId, items, receivedTimeIso, status, totalPrice) => {
-            console.log("Received new order via SignalR:", orderId);
             const cardHtml = createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status);
             ordersContainer.insertAdjacentHTML('afterbegin', cardHtml);
             const newCard = ordersContainer.firstChild;
             startTimerForCard(newCard);
         });
 
-
-
-
-        function changeOrderStatus(orderId) {
-            const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
-            if (!card) return;
-
-            let currentStatus = card.dataset.status || 'pending';
-            const button = card.querySelector('.complete-btn');
-            const statusIndicator = card.querySelector('.status-indicator');
-
-            if (currentStatus === 'pending') {
-                card.dataset.status = 'preparing';
-                card.classList.remove('status-pending');
-                card.classList.add('status-preparing');
-                button.textContent = 'Complete Order';
-                statusIndicator.textContent = 'Preparing';
-            } else if (currentStatus === 'preparing') {
-                card.dataset.status = 'done';
-                card.classList.remove('status-preparing');
-                card.classList.add('status-done');
-                button.textContent = 'Completed';
-                button.disabled = true;
-                button.style.backgroundColor = 'gray';
-                statusIndicator.textContent = 'Done';
-
-                clearInterval(card.timerIntervalId);
-                card.remove();
+        async function changeOrderStatus(orderId) {
+            try {
+                await connection.invoke("AdvanceOrderStatus", parseInt(orderId));
+                console.log(`AdvanceOrderStatus invoked for Order #${orderId}`);
+            } catch (err) {
+                console.error(`Failed to advance order status for Order #${orderId}`, err);
             }
-
-            sortOrderCards();
-
         }
 
 
-        // Receive order status update (e.g. "PREPARING", "DONE")
-        // connection.on("OrderStatusUpdated", (orderId, newStatus) => {
-        //     const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
-        //     if (!card) return;
 
-        //     const statusIndicator = card.querySelector('.status-indicator');
-        //     const button = card.querySelector('.complete-btn');
+        connection.on("OrderStatusUpdated", (orderId, newStatus) => {
+            const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
+            if (!card) return;
 
-        //     newStatus = newStatus.toLowerCase();
-        //     card.dataset.status = newStatus;
+            const statusIndicator = card.querySelector('.status-indicator');
+            const button = card.querySelector('.complete-btn') || card.querySelector('.serve-btn');
 
-        //     card.classList.remove('status-pending', 'status-preparing', 'status-done', 'status-completed');
-        //     card.classList.add(`status-${newStatus}`);
+            newStatus = newStatus.toLowerCase();
+            card.dataset.status = newStatus;
 
-        //     statusIndicator.textContent = newStatus;
+            card.classList.remove('status-pending', 'status-preparing', 'status-done', 'status-served');
+            card.classList.add(`status-${newStatus}`);
 
-        //     if (newStatus === "preparing") {
-        //         button.textContent = "Complete Order";
-        //     } else if (newStatus === "done") {
-        //         button.textContent = "Completed";
-        //         button.disabled = true;
-        //         button.style.backgroundColor = 'gray';
-        //     }
-        // });
+            if (statusIndicator) statusIndicator.textContent = newStatus;
 
+            if (newStatus === "preparing") {
+                if (button) button.textContent = "Complete Order";
+            } else if (newStatus === "done") {
+                if (button) {
+                    button.textContent = "Serve";
+                    button.disabled = false;
+                    button.onclick = () => serveOrder(orderId);
+                    button.classList.remove("complete-btn");
+                    button.classList.add("serve-btn");
+                }
+            } else if (newStatus === "served") {
+                setTimeout(() => {
+                    card.remove();
+                    sortOrderCards();
+                }, 500);
+            }
+        });
 
-        // Handle button click for status change
-        // function changeOrderStatus(orderId) {
-        //     const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
-        //     if (!card) return;
-
-        //     let currentStatus = card.dataset.status || 'pending';
-        //     const button = card.querySelector('.complete-btn');
-
-        //     if (currentStatus === 'pending') {
-        //         connection.invoke("MarkOrderAsPreparing", orderId);
-        //     } else if (currentStatus === 'preparing') {
-        //         connection.invoke("CompleteOrderOnServer", orderId);
-        //     }
-        // }
-
-        // Create new order card HTML
         function createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status) {
             status = status?.toLowerCase() || 'pending';
             let itemsHtml = items.map(item => `
@@ -182,8 +144,9 @@
                     <ul class="order-items">${itemsHtml}</ul>
                     <div class="order-footer">
                         <button class="complete-btn" onclick="changeOrderStatus('${orderId}')">
-                            ${status === 'pending' ? 'Start Preparing' : status === 'preparing' ? 'Complete Order' : 'Completed'}
+                            ${status === 'pending' ? 'Start Preparing' : status === 'preparing' ? 'Complete Order' : status === 'done' ? 'Served' : ''}
                         </button>
+
                     </div>
                 </div>`;
         }
@@ -191,14 +154,9 @@
         function startTimerForCard(cardElement) {
             const timerSpan = cardElement.querySelector('.timer');
             const receivedTimeStr = cardElement.dataset.receivedTime;
-
-            if (!timerSpan || !receivedTimeStr) {
-                console.warn("Timer or received time missing for order:", cardElement.dataset.orderId);
-                return;
-            }
+            if (!timerSpan || !receivedTimeStr) return;
 
             const receivedDate = new Date(receivedTimeStr);
-            console.log("Starting timer for order", cardElement.dataset.orderId, "received at", receivedDate);
 
             function updateDisplay() {
                 if (!document.body.contains(cardElement)) {
@@ -217,68 +175,48 @@
             cardElement.timerIntervalId = setInterval(updateDisplay, 1000);
         }
 
-
         connection.onclose(async () => {
             console.log("SignalR disconnected. Attempting reconnect...");
             await startSignalRConnection();
         });
 
-
-
-
         function sortOrderCards() {
             const container = document.getElementById("orders-container");
             const cards = Array.from(container.querySelectorAll(".order-card"));
-
             const statusPriority = {
                 preparing: 0,
                 pending: 1,
                 done: 2,
-                completed: 2,
-                unknown: 3
+                served: 3,
+                unknown: 4
             };
 
-            // First by status priority
-            // Then by received time ascending
             cards.sort((a, b) => {
                 const statusA = a.dataset.status?.toLowerCase() || "unknown";
                 const statusB = b.dataset.status?.toLowerCase() || "unknown";
                 const timeA = new Date(a.dataset.receivedTime);
                 const timeB = new Date(b.dataset.receivedTime);
-
-                const priorityA = statusPriority[statusA] ?? 3;
-                const priorityB = statusPriority[statusB] ?? 3;
-
-                if (priorityA !== priorityB) {
-                    return priorityA - priorityB;
-                }
-
-                return timeA - timeB; // oldest first if same status
+                return (statusPriority[statusA] ?? 4) - (statusPriority[statusB] ?? 4) || timeA - timeB;
             });
 
-
-            // Clear and re-append in sorted order
             container.innerHTML = "";
             cards.forEach(card => container.appendChild(card));
         }
 
-
-        
-
-
-        // document.addEventListener('DOMContentLoaded', startSignalRConnection);
+        async function serveOrder(orderId) {
+            try {
+                await connection.invoke("ServeOrder", orderId);
+                console.log(`ServeOrder sent for Order #${orderId}`);
+            } catch (err) {
+                console.error("Failed to serve order:", err);
+            }
+        }
 
         document.addEventListener("DOMContentLoaded", () => {
+            startSignalRConnection();
             document.querySelectorAll('.order-card').forEach(startTimerForCard);
             sortOrderCards();
         });
-
-
-
-
-
-
     </script>
-
 </body>
 </html>

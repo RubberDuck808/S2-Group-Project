@@ -1,88 +1,49 @@
-using Microsoft.AspNetCore.Mvc.RazorPages;
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 using TableTab.Models;
-using System;
-using System.Collections.Generic;
 using DTO;
 using Helpers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using MSSQL;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+
+
+
 namespace TableTab.Pages
 {
     public class KitchenModel : PageModel
     {
-        private const string KitchenSessionKey = "KitchenOrder"; 
+        public List<Order> Orders = new List<Order>();
 
-        public List<KitchenOrder> Orders = new List<KitchenOrder>();
-        public void OnGet()
+        private readonly IHubContext<OrderHub> _hubContext;
+        private readonly OrderHelper _orderHelper;
+
+        public KitchenModel(IHubContext<OrderHub> hubContext, OrderHelper orderHelper)
         {
-            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-
-
-            for (int i = 0; i < baskets.Count; i++)
-            {
-                KitchenOrder order = new KitchenOrder();
-                double itemsPrice = 0;
-
-                
-                var grouped = baskets[i]
-                    .GroupBy(item => item.ItemName)
-                    .Select(group => new
-                    {
-                        Name = group.Key,
-                        Quantity = group.Count(),
-                        FirstItem = group.First()
-
-                    });
-
-                List<BasketItemDTO> groupedItems = new List<BasketItemDTO>();
-
-                foreach(var group in grouped)
-{
-                    itemsPrice += (double)group.FirstItem.ItemPrice * group.Quantity;
-
-                    groupedItems.Add(new BasketItemDTO(
-                        group.FirstItem.ItemId,
-                        group.FirstItem.ItemName,
-                        group.FirstItem.ItemPrice,
-                        group.Quantity
-                    ));
-                }
-
-                int offset = (baskets.Count - 1 - i) * 30;
-                order = KitchenOrder.Create(
-                    id: i,
-                    totalPrice: itemsPrice,
-                    tableNumber: 3,
-                    items: groupedItems,
-                    orderDate: DateTime.Now.AddSeconds(-offset)
-                );
-
-                Orders.Add(order);
-            }
+            _hubContext = hubContext;
+            _orderHelper = orderHelper;
         }
 
-
-        public IActionResult OnPostRemoveItem(int orderId)
+        public async Task OnGetAsync()
         {
-            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-            List<List<BasketItemDTO>> newOrders = new List<List<BasketItemDTO>>();
-            for (int i = 0; i < baskets.Count; i++)
-            {
-                if (i != orderId)
-                {
-                    newOrders.Add(baskets[i]);
-                }
-            }
-            HttpContext.Session.Set(KitchenSessionKey, newOrders); // <--- This is the call using the custom extension
+            // ✅ Replace session with real DB call
+            Orders = await _orderHelper.GetActiveOrdersAsync(); // You'll implement this method
+        }
 
-            /*for (int i = 0; i < Orders.Count; i++)
-            {
-                if (Orders[i].Id == orderId)
-                {
-                    Orders.RemoveAt(i);
-                    break;
-                }
-            }*/
+        //public async Task<IActionResult> OnPostServeOrder(int orderId)
+        //{
+        //    // ✅ Optional: update the database (not just broadcast) if you persist status in DB later
+        //    await _hubContext.Clients.All.SendAsync("OrderStatusUpdated", orderId, "SERVED");
+        //    return new JsonResult(new { success = true });
+        //}
+
+        // ❌ Remove this if you're no longer using session-based orders
+        /*public IActionResult OnPostRemoveItem(int orderId)
+        {
+            // This method is obsolete if you're using a real DB
             return RedirectToPage("./Kitchen");
-        }
+        }*/
     }
 }

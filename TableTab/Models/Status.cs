@@ -4,6 +4,7 @@
     {
         PENDING,
         PREPARING,
-        DONE
+        DONE,
+        SERVED
     }
 }

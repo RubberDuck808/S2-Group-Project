@@ -30,8 +30,10 @@
 
     <div class="order-now-button">
         <form method="post">
-            <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
+            <input type="hidden" name="qr" value="@Model.CurrentQrCode" />
+            <button id="orderNowButton" type="button" class="btn btn-primary">Order Now</button>
         </form>
+
 
         @if (TempData["OrderSuccess"] != null)
         {
@@ -47,3 +49,44 @@
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    button.addEventListener("click", () => {
+        const basket = JSON.parse(sessionStorage.getItem("foodOrderBasket") || "[]");
+        const qrInput = document.querySelector('input[name="qr"]');
+        const qr = qrInput ? qrInput.value : null;
+
+        console.log("🛒 [handleOrderNow] Button clicked. Syncing basket:", basket);
+
+        fetch("/Basket?handler=SyncBasket", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(basket)
+        })
+        .then(response => response.ok ? Promise.resolve() : Promise.reject())
+        .then(() => {
+            console.log("✅ Basket synced. Sending POST to place order...");
+
+            return fetch(`/Basket?qr=${encodeURIComponent(qr)}`, {
+                method: "POST"
+            });
+        })
+        .then(response => {
+            if (response.ok) {
+                sessionStorage.removeItem("foodOrderBasket");
+                alert("✅ Your order has been placed and is being prepared!");
+                document.getElementById("basketDropdown")?.classList.remove("active");
+            } else {
+                throw new Error("Order submission failed");
+            }
+        })
+        .catch(err => {
+            console.error("❌ Order error:", err);
+            alert("⚠️ Failed to place order. Try again.");
+        });
+    });
+
+
+</script>
