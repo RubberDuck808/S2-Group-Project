@@ -2,13 +2,12 @@
 @model TableTab.Pages.LoginModel
 @{
     ViewData["Title"] = "Log In";
-    // Optional: Add layout if you have one
-    // Layout = "_Layout";
+    
 }
 
-@* Add custom CSS if needed for .full-container etc. *@
+
 <style>
-    /* Example styles - adjust as needed */
+    
     .full-container {
         max-width: 400px;
         margin: 40px auto;
@@ -20,12 +19,12 @@
     }
 
         .full-container img {
-            max-width: 100px; /* Adjust logo size */
+            max-width: 100px; 
             margin-bottom: 20px;
         }
 
     .form label {
-        display: block; /* Ensure labels are on their own line */
+        display: block; 
         text-align: left;
         margin-bottom: 5px;
         font-weight: bold;
@@ -95,7 +94,10 @@
             <label asp-for="Input.Password">Password:</label>
             <input asp-for="Input.Password" type="password" autocomplete="current-password" aria-required="true" />
             <span asp-validation-for="Input.Password" class="text-danger"></span>
-
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label asp-for="Input.RememberMe" class="form-check-label"></label>
+            </div>
             <input type="submit" id="login" value="Log In" class="btn btn-primary" /> @* Added btn class for consistency *@
 
             <div class="mt-3">

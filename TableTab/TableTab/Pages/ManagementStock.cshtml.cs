@@ -4,8 +4,10 @@ using MSSQL;
 using TableTab.Models;
 using TableTab.Services;
 using DTO;
+using Microsoft.AspNetCore.Authorization;
 namespace TableTab.Pages
 {
+    [Authorize(Roles = "Admin")]
     public class ManagementStockModel : PageModel
     {
         private readonly CategoryItemQueryDb _categoryItemQueryDb;

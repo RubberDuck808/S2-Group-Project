@@ -5,7 +5,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
 using System;
 using MSSQL;
-using TableTab.Services; // Needed for TimeSpan
+using TableTab.Services;
+using Microsoft.AspNetCore.Authentication.Cookies; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,17 @@ builder.Services.AddScoped<TableTab.Services.IngredientService>();
 // AddDistributedMemoryCache is the simplest option for single-server apps.
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login"; 
+        options.LogoutPath = "/Logout"; 
+        options.AccessDeniedPath = "/AccessDenied"; 
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(60); 
+        options.SlidingExpiration = true;
+    });
+
 
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
@@ -47,11 +59,10 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -65,7 +76,7 @@ app.UseRouting(); // Routing must come before session and authorization
 // This makes session data available to the subsequent middleware components.
 app.UseSession();
 // *** End Enable Session Middleware ***
-
+app.UseAuthentication();
 app.UseAuthorization(); // Authorization might depend on session state
 
 app.MapRazorPages(); // Maps endpoints for Razor Pages
