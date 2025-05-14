@@ -28,10 +28,6 @@ namespace TableTab.Pages
                 var service = new SessionService();
                 var session = await service.GetAsync(session_id);
 
-                // Verify payment was successful
-                if (session.PaymentStatus != "paid")
-                    return RedirectToPage("/PaymentCancelled");
-
                 AmountPaid = session.AmountTotal.Value / 100m;
                 OrderReference = session.Id;
 
@@ -42,7 +38,7 @@ namespace TableTab.Pages
             }
             catch
             {
-                return RedirectToPage("/PaymentCancel");
+                return RedirectToPage();
             }
         }
     }

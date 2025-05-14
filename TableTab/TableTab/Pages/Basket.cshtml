@@ -24,7 +24,7 @@
     <div class="total-table-wrapper">
         <p class="total-table">
             Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
-            Table number: "---")
+            Table number: @(Model.CurrentTable?.Id.ToString() ?? "Not assigned") 
         </p>
     </div>
 
@@ -48,6 +48,7 @@
     <form method="post" asp-page-handler="CompletePayment" target="_blank">
         <button type="submit" class="btn btn-primary">Complete Payment</button>
     </form>
+
 
 
     <p class="final-message">This ends your stay at the restaurant</p>
