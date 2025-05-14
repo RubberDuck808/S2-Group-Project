@@ -220,5 +220,115 @@ li {
 }
 
 
+.restaurant-selector {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.select-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.select-label {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-align: center; 
+    width: 100%;
+}
+
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+
+.form-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    appearance: none;
+    background-color: white;
+    cursor: pointer;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #666;
+}
+
+.select-button {
+    margin-top: 1rem;
+    background: #420C14;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+    .select-button:hover {
+        background: #4B0F18;
+    }
+
+.button-icon {
+    font-size: 1.1rem;
+}
+
+/* Focus styles */
+.form-select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+/* Responsive adjustments */
+@@media (min-width: 768px) {
+    .select-container {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .select-label {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .custom-select {
+        flex: 2;
+    }
+
+    .select-button {
+        margin-top: 0;
+        flex: 1;
+    }
+}
+
+.form-select, .select-button {
+    transition: all 0.2s ease;
+}
+
+    .select-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+
 
 

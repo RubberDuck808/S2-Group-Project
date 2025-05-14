@@ -52,6 +52,9 @@ namespace TableTab.Pages
         public string? CurrentEditImageUrl { get; private set; }
         public string ActiveTab { get; private set; } = "add"; // Default active tab
 
+
+        public List<EditMenuItemViewModel> AllMenuItems { get; private set; } = new();
+
         public static string[] AvailableAllergens { get; } = new[]
         {
             "Milk", "Eggs", "Fish", "Peanuts", "Wheat", "Soybeans"
@@ -79,6 +82,8 @@ namespace TableTab.Pages
             // Pass AddModel.CategoryId or EditModel.CategoryId if they exist and you want to pre-select
             await PopulateSelectListsAsync(AddModel?.MenuId, null, AddModel?.CategoryId); // For Add tab
                                                                                           // For Edit tab, you'd pass EditModel.CategoryId if loading an item
+
+            AllMenuItems = await _menuItemService.GetMenuItemsAsync();
 
             if (ActiveTab == "edit" && SelectedItemId.HasValue) // Simplified condition
             {

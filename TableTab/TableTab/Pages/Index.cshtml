@@ -160,15 +160,24 @@
         {
             <!-- Manual Selection Mode - Show restaurant dropdown and menus without order buttons -->
             <div>
-                <form method="post">
-                    <label>Select a restaurant:</label>
-                    <select asp-for="SelectedRestaurantId" asp-items="Model.RestaurantsSelectList" class="form-control">
-                        <option value="">-- Select Restaurant --</option>
-                    </select>
-                    <button type="submit" class="btn btn-primary mt-2">Load Menu</button>
-                </form>
 
-                <hr />
+                <div class="restaurant-selector">
+                    <form method="post" class="restaurant-form">
+                        <div class="select-container">
+                            <label for="SelectedRestaurantId" class="select-label">Choose a restaurant</label>
+                            <div class="custom-select">
+                                <select asp-for="SelectedRestaurantId" asp-items="Model.RestaurantsSelectList" class="form-select">
+                                    <option value="">-- Select Restaurant --</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="select-button">
+                                View Menu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+
 
                 @if (Model.Menus != null && Model.Menus.Any())
                 {

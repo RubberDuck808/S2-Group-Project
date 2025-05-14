@@ -112,5 +112,24 @@ namespace TableTab.Pages
             // 4. Redirect back to the Index page for the *same QR code*
             return RedirectToPage("./Index", new { qr });
         }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (SelectedRestaurantId > 0)
+            {
+                // Load menus for the selected restaurant
+                Menus = await _dbHelper.GetMenuDataByRestaurantId(SelectedRestaurantId);
+
+                // Reload restaurants for the dropdown
+                Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
+                RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
+                {
+                    Value = r.Id.ToString(),
+                    Text = r.Name
+                });
+            }
+
+            return Page();
+        }
     }
 }
