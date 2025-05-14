@@ -1,34 +1,73 @@
+// Pages/Index.cshtml.cs
+
 using DTO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
+using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using Helpers;
+using MSSQL;
+using TableTab.Services;
+using Microsoft.AspNetCore.Mvc.Rendering; // <--- ADD THIS using directive for your custom extensions
 
 namespace TableTab.Pages
 {
     public class IndexModel : PageModel
     {
         private readonly DBHelper _dbHelper;
+        private readonly RestaurantService _serviceRestaurant;
         private readonly ILogger<IndexModel> _logger;
+        private const string BasketSessionKey = "Basket";
 
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger)
+        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB)
         {
             _dbHelper = dbHelper;
+            _serviceRestaurant = restaurantDB;
             _logger = logger;
         }
 
+        [BindProperty]
+        public int SelectedRestaurantId { get; set; }
+
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
+        public string? CurrentQrCode { get; private set; }
+        public int BasketItemCount { get; private set; } // This is the property
 
-        public async Task<IActionResult> OnGetAsync([FromQuery] string? qr)
+        static public string Qr {  get; set; }
+
+        // --- OnGetAsync ---
+        public List<Restaurant> Restaurants { get; private set; }
+        public List<Menu> Menus { get; private set; }
+
+        public IEnumerable<SelectListItem> RestaurantsSelectList { get; private set; }
+
+        public async Task OnGetAsync([FromQuery] string? qr)
         {
+            CurrentQrCode = qr;
+            Qr = qr;
+            Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
+
+            var currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey);
+            // Assign to the property, not a local variable with the same name
+            BasketItemCount = currentBasket != null && currentBasket.Items != null
+                ? currentBasket.Items.Count
+                : 0;
+            // Initialize the select list
+            RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
+            {
+                Value = r.Id.ToString(),
+                Text = r.Name
+            });
+
             if (string.IsNullOrWhiteSpace(qr))
             {
                 ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
-                return RedirectToPage("/ManualCode");
+                ErrorMessage = "You are viewing a sample menu. QR code not detected.";
+                return;
             }
 
             _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
@@ -54,21 +93,24 @@ namespace TableTab.Pages
                 ErrorMessage = "An error occurred while trying to retrieve table data. Please try again later.";
                 TableData = null;
             }
-
-            return Page();
         }
 
 
-        // OnPost is not used in this scenario (data loaded on GET)
-        // You can leave it empty or remove it if you don't need POST handling
-        public IActionResult OnPostAddToOrder(int itemId, string itemName, double itemPrice, string qr)
+        // --- OnPostAddToOrder ---
+        public IActionResult OnPostAddToOrder(int itemId, string itemName, double itemPrice, int itemQuantity, string qr)
         {
-            List<BasketItemDTO> basketItems = new();
-            basketItems.Add(new BasketItemDTO(itemId, itemName, itemPrice));
+            // 1. Get the current basket (Order object) from Session
+            Order currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey) ?? new Order();
 
-            // Redirect back to the same page, preserving the query string
+            // 2. Add the new item to the Order's Items list
+            currentBasket.AddItem(new Item(itemId, itemName, itemPrice));
+            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, currentBasket.Items.Count);
+
+            // 3. Save the updated Order object back to Session
+            HttpContext.Session.Set(BasketSessionKey, currentBasket);
+
+            // 4. Redirect back to the Index page for the *same QR code*
             return RedirectToPage("./Index", new { qr });
         }
     }
-
 }

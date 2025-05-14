@@ -1,8 +1,11 @@
-﻿@page "/"
+@page
 @using Ninject.Activation
+@using TableTab.Models
 @model IndexModel
 @{
-    ViewData["Title"] = "Table Details";
+    ViewData["Title"] = "Menu";
+    var hasQrCode = !string.IsNullOrEmpty(HttpContext.Request.Query["qr"]);
+
 }
 
 <!DOCTYPE html>
@@ -15,63 +18,64 @@
 </head>
 <body data-page="menu">
 
-    
+    <div class="screen">
+
+        <!-- Scrollable category container -->
+        <div class="scroll-container">
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://png.pngtree.com/png-vector/20240129/ourmid/pngtree-traditional-japanese-food-sushi-sashimi-png-image_11512832.png?w=200&h=160&fit=crop" alt="Sushi & Sashimi" class="scroll-image">
+                    <div class="scroll-title">Sushi & Sashimi</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://www.darumasushi.com/wp-content/uploads/2020/06/Daruma-R_Wok-Yakisoba-scaled-1200x900.jpg?w=200&h=160&fit=crop" alt="Noodles" class="scroll-image">
+                    <div class="scroll-title">Noodles</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.18_dcus78COTrDzzfZ4z1wHaD9?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Rice Dishes" class="scroll-image">
+                    <div class="scroll-title">Rice Dishes</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.Qp1HGNnQM1RTncWPI0kDBQHaHa?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Dim Sum" class="scroll-image">
+                    <div class="scroll-title">Dim Sum</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.TvqQC35L_JZzaGmTF97AfwHaEO?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Curry & Soups" class="scroll-image">
+                    <div class="scroll-title">Curry & Soups</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-sakura-manju-japanese-dessert-and-sweets-png-image_10252638.png?w=200&h=160&fit=crop" alt="Desserts" class="scroll-image">
+                    <div class="scroll-title">Desserts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 
     <div class="menu-container">
         @if (Model.TableData != null && Model.TableData.Restaurant?.Menus != null)
         {
-            <div class="screen">
 
-                <!-- Scrollable category container -->
-                <div class="scroll-container">
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://png.pngtree.com/png-vector/20240129/ourmid/pngtree-traditional-japanese-food-sushi-sashimi-png-image_11512832.png?w=200&h=160&fit=crop" alt="Sushi & Sashimi" class="scroll-image">
-                            <div class="scroll-title">Sushi & Sashimi</div>
-                        </div>
-                    </div>
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://www.darumasushi.com/wp-content/uploads/2020/06/Daruma-R_Wok-Yakisoba-scaled-1200x900.jpg?w=200&h=160&fit=crop" alt="Noodles" class="scroll-image">
-                            <div class="scroll-title">Noodles</div>
-                        </div>
-                    </div>
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://th.bing.com/th/id/OIP.18_dcus78COTrDzzfZ4z1wHaD9?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Rice Dishes" class="scroll-image">
-                            <div class="scroll-title">Rice Dishes</div>
-                        </div>
-                    </div>
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://th.bing.com/th/id/OIP.Qp1HGNnQM1RTncWPI0kDBQHaHa?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Dim Sum" class="scroll-image">
-                            <div class="scroll-title">Dim Sum</div>
-                        </div>
-                    </div>
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://th.bing.com/th/id/OIP.TvqQC35L_JZzaGmTF97AfwHaEO?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Curry & Soups" class="scroll-image">
-                            <div class="scroll-title">Curry & Soups</div>
-                        </div>
-                    </div>
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-sakura-manju-japanese-dessert-and-sweets-png-image_10252638.png?w=200&h=160&fit=crop" alt="Desserts" class="scroll-image">
-                            <div class="scroll-title">Desserts</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            
-        
+
+
             @foreach (var menu in Model.TableData.Restaurant.Menus)
             {
                 @if (menu.Items != null)
                 {
                     @foreach (var menuItems in menu.Items)
                     {
-                   
+
                         <div class="menu-item p-3">
                             <div class="big-container">
                                 <img src=@menuItems.ImageUrl class="menu-img" alt="@menuItems.Name">
@@ -84,121 +88,183 @@
 
                                     <p class="description">@menuItems.Description</p>
 
-                        <div class="details">
+                                    <div class="details">
                                         <button class="tab-content" id="btn-ingredients-@menuItems.Id"
                                                 onclick="showTab('ingredients-@menuItems.Id', 'btn-ingredients-@menuItems.Id')">
-                                Ingredients
-                            </button>
+                                            Ingredients
+                                        </button>
                                         <button class="tab-content" id="btn-allergies-@menuItems.Id"
                                                 onclick="showTab('allergies-@menuItems.Id', 'btn-allergies-@menuItems.Id')">
-                                Allergies
-                            </button>
+                                            Allergies
+                                        </button>
                                         <button class="tab-content" id="btn-nutrition-@menuItems.Id"
                                                 onclick="showTab('nutrition-@menuItems.Id', 'btn-nutrition-@menuItems.Id')">
-                                Nutrition
-                            </button>
-                        </div>
+                                            Nutrition
+                                        </button>
+                                    </div>
 
-        @*                     <button class="tab-content" id="btn-ingredients-@item.Id" *@
-        @*                             onclick="showTab('ingredients-@item.Id', 'btn-ingredients-@item.Id')"> *@
-        @*                         Ingredients *@
-        @*                     </button> *@
-        @*                     <button class="tab-content" id="btn-allergies-@item.Id" *@
-        @*                             onclick="showTab('allergies-@item.Id', 'btn-allergies-@item.Id')"> *@
-        @*                         Allergies *@
-        @*                     </button> *@
-        @*                     <button class="tab-content" id="btn-nutrition-@item.Id" *@
-        @*                             onclick="showTab('nutrition-@item.Id', 'btn-nutrition-@item.Id')"> *@
-        @*                     <button class="tab-content" id="" *@
-        @*                             onclick="showTab('')"> *@
-        @*                         Ingredients *@
-        @*                     </button> *@
-        @*                     <button class="tab-content" id="" *@
-        @*                             onclick="showTab('')"> *@
-        @*                         Allergies *@
-        @*                     </button> *@
-        @*                     <button class="tab-content" id="" *@
-        @*                             onclick="showTab('')"> *@
-        @*                         Nutrition *@
-        @*                     </button> *@
-        @*                 </div> *@
-            @* Check if Restaurant and Menus exist before trying to loop *@
-            @if (Model.TableData.Restaurant?.Menus != null && Model.TableData.Restaurant.Menus.Any())
-            {
-                <hr />
-                <h4>Menus</h4>
-                foreach (var menu in Model.TableData.Restaurant.Menus)
-                {
-                    <div class="menu-section mt-3 mb-3 p-3 border rounded">
-                        <h5>@menu.Name</h5>
-                        @if (!string.IsNullOrEmpty(menu.Description))
-                        {
-                            <p class="text-muted"><em>@menu.Description</em></p>
-                        }
-                        @* Add Start/End time if your model/view needs it
-                           <small>Active: @menu.StartTime?.ToString("g") - @menu.EndTime?.ToString("g")</small>
-                        *@
+                                    <hr />
 
-                                        <div id="ingredients-@menuItems.Id" class="detail-lists">
-                                            <h6>Ingredients</h6>
-                                            <ul>
-                                                @foreach (var ingredient in menuItems.Ingredients)
+                                    <div id="ingredients-@menuItems.Id" class="detail-lists">
+                                        <h6>Ingredients</h6>
+                                        <ul>
+                                            @foreach (var ingredient in menuItems.Ingredients)
+                                            {
+                                                <li>@ingredient.Name</li>
+                                            }
+                                        </ul>
+                                    </div>
+
+                                    <div id="allergies-@menuItems.Id" class="detail-lists">
+                                        <h6>Allergies</h6>
+                                        <ul>
+                                            @foreach (var allergy in menuItems.Allergens)
+                                            {
+                                                if (@allergy.Value == true)
                                                 {
-                                                    <li>@ingredient.Name</li>
-                                                }
-                                            </ul>
-                                        </div>
-
-                                        <div id="allergies-@menuItems.Id" class="detail-lists">
-                                            <h6>Allergies</h6>
-                                            <ul>
-                                                @foreach (var allergy in menuItems.Allergens) 
-                                                { 
-                                                    if (@allergy.Value == true)
-                                                    {
                                                     <li>@allergy.Key</li>
-                                                    }
-                                                     
-                                                } 
-                                            </ul>
-                                        </div>
-
-                                        <div id="nutrition-@menuItems.Id" class="detail-lists">
-                                            <h6>Nutrition</h6>
-                                            <ul>
-                                                @foreach (var nutrition in menuItems.Nutrients) 
-                                                { 
-                                                     <li>@nutrition.Key: @nutrition.Value</li>                                                     
                                                 }
-                                            </ul>
-                                        </div>
 
-                        <form method="post" asp-page-handler="AddToOrder">
-                            <input type="hidden" name="ItemId" value="@menuItems.Id" />
-                            <input type="hidden" name="ItemName" value="@menuItems.Name" />
-                            <input type="hidden" name="ItemPrice" value="@menuItems.Price" />
-                            <input type="hidden" name="qr" value="@HttpContext.Request.Query["qr"]" />
-                            <button type="submit" class="order-button">Add to Order</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+                                            }
+                                        </ul>
+                                    </div>
+
+                                    <div id="nutrition-@menuItems.Id" class="detail-lists">
+                                        <h6>Nutrition</h6>
+                                        <ul>
+                                            @foreach (var nutrition in menuItems.Nutrients)
+                                            {
+                                                <li>@nutrition.Key: @nutrition.Value</li>
+                                            }
+                                        </ul>
+                                    </div>
+
+                                    @if (hasQrCode && Model.TableData?.Restaurant != null)
+                                    {
+                                        <form method="post" asp-page-handler="AddToOrder">
+                                            <input type="hidden" name="ItemId" value="@menuItems.Id" />
+                                            <input type="hidden" name="ItemName" value="@menuItems.Name" />
+                                            <input type="hidden" name="ItemPrice" value="@menuItems.Price" />
+                                            <input type="hidden" name="qr" value="@HttpContext.Request.Query["qr"]" />
+                                            <button type="submit" class="order-button">Add to Order</button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        </div>
                     }
                 }
             }
+        }
+        else if (!hasQrCode)
+        {
+            <!-- Manual Selection Mode - Show restaurant dropdown and menus without order buttons -->
+            <div>
+                <form method="post">
+                    <label>Select a restaurant:</label>
+                    <select asp-for="SelectedRestaurantId" asp-items="Model.RestaurantsSelectList" class="form-control">
+                        <option value="">-- Select Restaurant --</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary mt-2">Load Menu</button>
+                </form>
 
+                <hr />
 
+                @if (Model.Menus != null && Model.Menus.Any())
+                {
+                    @foreach (var menu in Model.Menus)
+                    {
+                        @if (menu.Items != null)
+                        {
+                            @foreach (var menuItems in menu.Items)
+                            {
+                                <div class="menu-item p-3">
+                                    <div class="big-container">
+                                        <img src="@menuItems.ImageUrl" class="menu-img" alt="@menuItems.Name">
+
+                                        <div class="information">
+                                            <div class="first-row">
+                                                <p class="item-name">@menuItems.Name</p>
+                                                <p class="item-price">$@menuItems.Price</p>
+                                            </div>
+
+                                            <p class="description">@menuItems.Description</p>
+
+                                            <div class="details">
+                                                <button class="tab-content" id="btn-ingredients-@menuItems.Id"
+                                                        onclick="showTab('ingredients-@menuItems.Id', 'btn-ingredients-@menuItems.Id')">
+                                                    Ingredients
+                                                </button>
+                                                <button class="tab-content" id="btn-allergies-@menuItems.Id"
+                                                        onclick="showTab('allergies-@menuItems.Id', 'btn-allergies-@menuItems.Id')">
+                                                    Allergies
+                                                </button>
+                                                <button class="tab-content" id="btn-nutrition-@menuItems.Id"
+                                                        onclick="showTab('nutrition-@menuItems.Id', 'btn-nutrition-@menuItems.Id')">
+                                                    Nutrition
+                                                </button>
+                                            </div>
+
+                                            <hr />
+
+                                            <div id="ingredients-@menuItems.Id" class="detail-lists">
+                                                <h6>Ingredients</h6>
+                                                <ul>
+                                                    @foreach (var ingredient in menuItems.Ingredients)
+                                                    {
+                                                        <li>@ingredient.Name</li>
+                                                    }
+                                                </ul>
+                                            </div>
+
+                                            <div id="allergies-@menuItems.Id" class="detail-lists">
+                                                <h6>Allergies</h6>
+                                                <ul>
+                                                    @foreach (var allergy in menuItems.Allergens)
+                                                    {
+                                                        if (allergy.Value == true)
+                                                        {
+                                                            <li>@allergy.Key</li>
+                                                        }
+                                                    }
+                                                </ul>
+                                            </div>
+
+                                            <div id="nutrition-@menuItems.Id" class="detail-lists">
+                                                <h6>Nutrition</h6>
+                                                <ul>
+                                                    @foreach (var nutrition in menuItems.Nutrients)
+                                                    {
+                                                        <li>@nutrition.Key: @nutrition.Value</li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+                }
+                else if (Model.SelectedRestaurantId > 0)
+                {
+                    <p>No menu items found for this restaurant.</p>
+                }
+            </div>
         }
         else if (!string.IsNullOrEmpty(Model.ErrorMessage))
         {
-            <p class="error-message">@Model.ErrorMessage</p>
+            <div class="alert alert-danger">
+                @Model.ErrorMessage
+            </div>
         }
         else
         {
             <p>Loading menu items...</p>
         }
-    
+
     </div>
+
 
     <script src="~/js/site.js" asp-append-version="true"></script>
 </body>

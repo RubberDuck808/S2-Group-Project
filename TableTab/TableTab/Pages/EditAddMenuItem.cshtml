@@ -1,0 +1,361 @@
+﻿@page
+@model TableTab.Pages.ManageMenuItemsModel
+@{
+    ViewData["Title"] = "Manage Menu Items";
+    // Layout = "_Layout"; // Set your layout file
+}
+
+@* Basic styling (place in site.css for better organization) *@
+<style>
+    body {
+        background-color: #fdf7f6;
+    }
+    /* Approximate background from image */
+    .form-section {
+        border: 1px solid #eee;
+        border-radius: 0.375rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        background-color: #fff;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: #fdf7f6;
+        border-bottom-color: #fdf7f6;
+    }
+
+    .tab-content {
+        padding-top: 1.5rem;
+    }
+
+    .img-thumbnail-preview {
+        max-height: 80px;
+        max-width: 120px;
+        border: 1px solid #dee2e6;
+        padding: 2px;
+        border-radius: 0.25rem;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+    @* Button/Link to return to Dashboard - SOLID BLUE *@
+    <div class="mb-3 text-start">
+        <a asp-page="/ManagementStock" class="btn btn-sm btn-primary">
+            @* CHANGED HERE *@
+            <i class="bi bi-arrow-left-square me-1"></i>
+            Return to Dashboard
+        </a>
+    </div>
+
+    <h2 class="text-center mb-4">@ViewData["Title"]</h2>
+
+    @* Display TempData messages *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["WarningMessage"] != null)
+    {
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+
+    @* Tab Navigation *@
+    <ul class="nav nav-tabs" id="menuItemTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(Model.ActiveTab == "add" ? "active" : "")" id="add-tab" data-bs-toggle="tab" data-bs-target="#add-item-tab-pane" type="button" role="tab">Add Item</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(Model.ActiveTab == "edit" ? "active" : "")" id="edit-tab" data-bs-toggle="tab" data-bs-target="#edit-item-tab-pane" type="button" role="tab">Edit Item</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(Model.ActiveTab == "remove" ? "active" : "")" id="remove-tab" data-bs-toggle="tab" data-bs-target="#remove-item-tab-pane" type="button" role="tab">Remove Item</button>
+        </li>
+    </ul>
+
+    @* Tab Content *@
+    <div class="tab-content" id="menuItemTabsContent">
+
+        @* ================== ADD ITEM TAB ================== *@
+        <div class="tab-pane fade @(Model.ActiveTab == "add" ? "show active" : "")" id="add-item-tab-pane" role="tabpanel">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <h3 class="text-center h4 mb-3">Add New Menu Item</h3>
+
+                        @* *** NEW: Menu Selection *** *@
+                        <div class="mb-3">
+                            <label asp-for="AddModel.MenuId" class="form-label">Menu</label>
+                            <select asp-for="AddModel.MenuId" asp-items="Model.MenusSelectList" class="form-select">
+                                <option value="">-- Select Menu --</option>
+                            </select>
+                            <span asp-validation-for="AddModel.MenuId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AddModel.Name" class="form-label"></label>
+                            <input asp-for="AddModel.Name" class="form-control" />
+                            <span asp-validation-for="AddModel.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="AddModel.Description" class="form-label"></label>
+                            <textarea asp-for="AddModel.Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="AddModel.Description" class="text-danger"></span>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="AddModel.Price" class="form-label"></label>
+                                <input asp-for="AddModel.Price" class="form-control" type="number" step="0.01" min="0" />
+                                <span asp-validation-for="AddModel.Price" class="text-danger"></span>
+                            </div>
+                            @* *** NEW: Category Input *** *@
+                            <div class="col-md-6">
+                                <label asp-for="AddModel.CategoryId" class="form-label">Category</label> @* Label for CategoryId *@
+                                <select asp-for="AddModel.CategoryId" asp-items="Model.CategoriesSelectList" class="form-select">
+                                    <option value="">-- Select Category (Optional) --</option> @* Default empty option *@
+                                </select>
+                                <span asp-validation-for="AddModel.CategoryId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="AddUploadedImage" class="form-label">Image (Optional)</label>
+                            <input asp-for="AddUploadedImage" class="form-control" type="file" accept="image/*">
+                            <span asp-validation-for="AddUploadedImage" class="text-danger"></span>
+                        </div>
+
+                        @* *** NEW: Availability Checkbox *** *@
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" asp-for="AddModel.Availability" class="form-check-input" />
+                            <label asp-for="AddModel.Availability" class="form-check-label"></label>
+                            <span asp-validation-for="AddModel.Availability" class="text-danger"></span>
+                        </div>
+
+
+                        @* Nutrition Section *@
+                        <div class="form-section mb-4">
+                            <h5>Nutrition (Optional)</h5>
+                            <div class="row g-3">
+                                @* *** NEW: Calories Input *** *@
+                                <div class="col-md-3">
+                                    <label asp-for="AddModel.Calories" class="form-label">Calories</label>
+                                    <input asp-for="AddModel.Calories" type="number" step="1" min="0" class="form-control" />
+                                    <span asp-validation-for="AddModel.Calories" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="AddModel.Carbohydrates" class="form-label">Carbs (g)</label>
+                                    <input asp-for="AddModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="AddModel.Carbohydrates" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="AddModel.Proteins" class="form-label">Protein (g)</label>
+                                    <input asp-for="AddModel.Proteins" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="AddModel.Proteins" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label asp-for="AddModel.Fats" class="form-label">Fat (g)</label>
+                                    <input asp-for="AddModel.Fats" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="AddModel.Fats" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* Allergies Section - Keep binding to List<string> for simplicity *@
+                        <div class="form-section mb-4">
+                            <h5>Allergens Present (Optional)</h5>
+                            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
+                                @foreach (var allergy in ManageMenuItemsModel.AvailableAllergens)
+                                {
+                                    var allergyValue = allergy.ToLowerInvariant();
+                                    var inputId = $"addChk_{allergyValue}";
+                                <div class="col">
+                                    <div class="form-check">
+                                        @* Use NAME attribute, not asp-for *@
+                                        <input name="AddModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" />
+                                        <label class="form-check-label" for="@inputId">@allergy</label>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                            <span asp-validation-for="AddModel.Allergies" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark">Save New Item</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @* --- End Add Item Tab --- *@
+
+        @* ================== EDIT ITEM TAB ================= *@
+        <div class="tab-pane fade @(Model.ActiveTab == "edit" ? "show active" : "")" id="edit-item-tab-pane" role="tabpanel">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <h3 class="text-center h4 mb-3">Edit Existing Menu Item</h3>
+
+                    @* --- Item Selection Form (uses GET to reload page) --- *@
+                    <form method="get" id="selectEditItemForm">
+                        <div class="mb-4 input-group">
+                            <label for="selectItemToEdit" class="input-group-text">Item to Edit:</label>
+                            @* The asp-for binds the SelectedItemId property for the GET request *@
+                            <select asp-for="SelectedItemId" asp-items="Model.MenuItemsSelectList" class="form-select" onchange="document.getElementById('selectEditItemForm').submit();">
+                                <option value="">-- Select an Item --</option>
+                            </select>
+                        </div>
+                        @* Hidden input to tell OnGet which tab should be active after selection *@
+                        <input type="hidden" name="targetTab" value="edit" />
+                    </form>
+
+
+                    @* --- Edit Form (only shown if an item is selected) --- *@
+                    @if (Model.EditModel != null && Model.EditModel.Id > 0)
+                    {
+                    <hr class="my-4">
+                    <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
+                        @* Important: Include hidden field for the ID being edited *@
+                        <input type="hidden" asp-for="EditModel.Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Name" class="form-label"></label>
+                            <input asp-for="EditModel.Name" class="form-control" />
+                            <span asp-validation-for="EditModel.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Description" class="form-label"></label>
+                            <textarea asp-for="EditModel.Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="EditModel.Description" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Price" class="form-label"></label>
+                            <input asp-for="EditModel.Price" class="form-control" type="number" step="0.01" min="0" />
+                            <span asp-validation-for="EditModel.Price" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="EditUploadedImage" class="form-label">Replace Image (Optional)</label>
+                            <input asp-for="EditUploadedImage" class="form-control" type="file" accept="image/*">
+                            <span asp-validation-for="EditUploadedImage" class="text-danger"></span>
+
+                            @* Show current image preview *@
+                            @if (!string.IsNullOrEmpty(Model.CurrentEditImageUrl))
+                                {
+                            <div class="mt-2">
+                                <label class="form-label small d-block">Current:</label>
+                                <img src="@Url.Content(Model.CurrentEditImageUrl)" alt="Current image" class="img-thumbnail-preview" />
+                            </div>
+                                }
+                        </div>
+
+                        @* Nutrition Section *@
+                        <div class="form-section mb-4">
+                            <h5>Nutrition (Optional)</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Carbohydrates" class="form-label">Carbs (g)</label>
+                                    <input asp-for="EditModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Carbohydrates" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Proteins" class="form-label">Protein (g)</label>
+                                    <input asp-for="EditModel.Proteins" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Proteins" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Fats" class="form-label">Fat (g)</label>
+                                    <input asp-for="EditModel.Fats" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Fats" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* Allergies Section *@
+                        <div class="form-section mb-4">
+                            <h5>Allergens Present (Optional)</h5>
+                            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
+                                @foreach (var allergy in ManageMenuItemsModel.AvailableAllergens)
+                                    {
+                                        var allergyValue = allergy.ToLowerInvariant();
+                                        var inputId = $"editChk_{allergyValue}";
+                                        // Check if this allergy is in the EditModel's list
+                                        var isChecked = Model.EditModel.Allergies?.Contains(allergyValue, StringComparer.OrdinalIgnoreCase) ?? false;
+
+                                <div class="col">
+                                    <div class="form-check">
+                                        @* Bind directly to EditModel.Allergies *@
+                                        <input name="EditModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" checked="@isChecked" />
+                                        <label class="form-check-label" for="@inputId">@allergy</label>
+                                    </div>
+                                </div>
+                                    }
+                            </div>
+                            <span asp-validation-for="EditModel.Allergies" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark">Save Changes</button>
+                        </div>
+                    </form>
+                    }
+                    else if (Model.SelectedItemId == null && Model.ActiveTab == "edit") // Only show if on edit tab and *nothing* is selected
+                    {
+                    <div class="alert alert-info text-center mt-4">Please select an item from the dropdown above to edit its details.</div>
+                    }
+
+
+                </div>
+            </div>
+        </div>
+
+        @* ================= REMOVE ITEM TAB ================ *@
+        <div class="tab-pane fade @(Model.ActiveTab == "remove" ? "show active" : "")" id="remove-item-tab-pane" role="tabpanel">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <h3 class="text-center h4 mb-3">Remove Menu Item</h3>
+                    <p class="text-center text-muted">Select an item from the list below and click remove.</p>
+
+                    @* --- Remove Item Form (Uses POST) --- *@
+                    <form method="post" asp-page-handler="Remove" id="removeItemForm">
+                        <div class="mb-3 input-group">
+                            <label for="selectItemToRemove" class="input-group-text">Item to Remove:</label>
+                            @* asp-for binds the ItemToRemoveId property for the POST request *@
+                            <select asp-for="ItemToRemoveId" asp-items="Model.MenuItemsSelectList" class="form-select" required>
+                                <option value="">-- Select an Item --</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="ItemToRemoveId" class="text-danger d-block mb-3"></span> @* Validation message for dropdown *@
+
+
+                        <div class="d-grid mt-4">
+                            @{
+                                // Prepare confirmation script safely
+                                string removeConfirmScript = "return confirm('Are you sure you want to permanently remove the selected item? This cannot be undone.');";
+                            }
+                            <button type="submit" class="btn btn-danger" onclick="@removeConfirmScript">Remove Selected Item</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div> @* End Tab Content *@
+
+</div> @* End Container *@
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Optional: Add any client-side enhancements here if needed later
+        console.log("Manage Menu Items page scripts loaded.");
+    </script>
+}

@@ -1,5 +1,4 @@
-﻿﻿
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -8,19 +7,30 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TableTab.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
 <body class="@ViewData["BodyClass"]">
 
     <header>
         <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
             <div class="container navbar-container">
+                <!-- Arrow Button styled to match site -->
+                <button class="arrow-button me-2">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
                 <a class="Logo" asp-page="/Index">
                     <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
                 </a>
 
                 <!-- Basket Icon (Same as before, just added id="basketToggle") -->
-                <a class="Basket" asp-page="/Basket" id="basketToggle">
-                    <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon">
+                <a class="basket-link" asp-page="/Basket" id="basketToggle">
+                    <span class="basket-wrapper">
+                        <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon icon-default">
+                        <img src="/images/basket_open.svg" alt="Open Basket" class="basket-icon icon-active">
+                        <span class="basket-count">0</span>
+                    </span>
                 </a>
 
                 <!-- Basket Dropdown -->
@@ -30,6 +40,17 @@
 
             </div>
         </nav>
+        <!-- Hamburger Slide-Out Menu -->
+        <div id="sideMenu" class="side-menu">
+            <ul>
+                <li><a href="/Menu">Menu</a></li>
+                <li><a href="/Login">Login</a></li>
+                <li><a href="/Registration">Register</a></li>
+            </ul>
+        </div>
+        <div id="overlay" class="overlay"></div>
+
+
     </header>
     <div class="container">
         <main role="main" class="pb-3">
@@ -37,16 +58,21 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - TableTab - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
+    <!-- Footer will only show on regular pages -->
+    @if (!Context.Request.Path.Value.Contains("basket", StringComparison.OrdinalIgnoreCase))
+    {
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2025 - TableTab - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            </div>
+        </footer>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/basket.js" asp-append-version="true"></script>
+    <script src="~/js/SideMenu.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

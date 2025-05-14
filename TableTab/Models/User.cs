@@ -26,6 +26,10 @@
         {
 
         }
+        public User(int id)
+        {
+            base.Id = id;
+        }
 
 
         // place order method... WIP

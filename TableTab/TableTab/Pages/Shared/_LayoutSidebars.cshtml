@@ -1,0 +1,89 @@
+﻿@*
+  File: Pages/Shared/_LayoutWithSidebar.cshtml
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TableTab</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TableTab.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="@ViewData["BodyClass"]">
+    <header>
+        <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
+            <div class="container navbar-container">
+                <a class="Logo" asp-page="/Index">
+                    <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
+                </a>
+
+                <a class="Basket" asp-page="/Basket" id="basketToggle">
+                    <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon">
+                </a>
+
+                <div id="basketDropdown" class="basket-hidden">
+                    <iframe src="/Basket" class="basket-frame"></iframe>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar py-4">
+                <div class="d-flex">
+                    <div class="sidebar d-flex flex-column flex-shrink-0 p-3 shadow m-3">
+                        <h4 class="mb-4">🍽️ Restaurant</h4>
+                        <ul class="nav nav-pills flex-column mb-auto text-decoration-none">
+                            <li class="nav-item">
+                                <a href="/ManagerMain" class="nav-link">Dashboard</a>
+
+                            </li>
+                            <li>
+                                <a href="/EditAddMenuItems" class="nav-link">Menu Items</a>
+                            </li>
+                            <li>
+                                <a href="/ManagementStock" class="nav-link">
+                                    <i class="fas fa-bread-slice"></i> Stock Management
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/QRCode" class="nav-link">
+                                    <i class="bi bi-qr-code"></i> QR Code
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/UserManagement" class="nav-link">
+                                    <i class="bi bi-qr-code"></i> User Management
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TableTab - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/basket.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

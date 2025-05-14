@@ -14,6 +14,17 @@
             Id = id; Name = name; Location = location; Contact = contact; Owner = owner; Menus = new List<Menu>();
         }
 
+        public Restaurant(int id, string name, string location)
+        {
+            Id = id; Name = name; Location = location;
+        }
+
+        public Restaurant(int id)
+        {
+            Id = id;
+        }
+
+
         public void ChangeInfo(User owner, string location, string contact)
         {
             this.Owner = owner;
