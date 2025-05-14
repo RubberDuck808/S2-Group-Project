@@ -324,5 +324,52 @@ namespace MSSQL // Or your preferred namespace for DAL
             }
             return menus;
         }
+
+        public async Task<List<EditMenuItemViewModel>> GetItemsAsync()
+        {
+            const string query = @"
+        SELECT id, menu_id, name, description, price, category, image_url, availability,
+               calories, proteins, carbohydrates, fats, milk, eggs, fish,
+               peanuts, wheat, soybeans
+        FROM Items;";
+
+            var items = new List<EditMenuItemViewModel>();
+
+            using (var connection = new SqlConnection(_connectionString))
+            using (var command = new SqlCommand(query, connection))
+            {
+                await connection.OpenAsync();
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        items.Add(new EditMenuItemViewModel
+                        {
+                            Id = reader.GetInt32(reader.GetOrdinal("id")),
+                            MenuId = reader.GetInt32(reader.GetOrdinal("menu_id")),
+                            Name = reader.GetString(reader.GetOrdinal("name")),
+                            Description = reader.IsDBNull(reader.GetOrdinal("description")) ? null : reader.GetString(reader.GetOrdinal("description")),
+                            Price = reader.GetDecimal(reader.GetOrdinal("price")),
+                            CategoryId = reader.IsDBNull(reader.GetOrdinal("category")) ? null : reader.GetInt32(reader.GetOrdinal("category")),
+                            Availability = reader.GetBoolean(reader.GetOrdinal("availability")),
+
+                            Calories = reader.IsDBNull(reader.GetOrdinal("calories")) ? (double?)null : (double)reader.GetDecimal(reader.GetOrdinal("calories")),
+                            Proteins = reader.IsDBNull(reader.GetOrdinal("proteins")) ? (double?)null : (double)reader.GetDecimal(reader.GetOrdinal("proteins")),
+                            Carbohydrates = reader.IsDBNull(reader.GetOrdinal("carbohydrates")) ? (double?)null : (double)reader.GetDecimal(reader.GetOrdinal("carbohydrates")),
+                            Fats = reader.IsDBNull(reader.GetOrdinal("fats")) ? (double?)null : (double)reader.GetDecimal(reader.GetOrdinal("fats")),
+
+                            Milk = reader.GetBoolean(reader.GetOrdinal("milk")),
+                            Eggs = reader.GetBoolean(reader.GetOrdinal("eggs")),
+                            Fish = reader.GetBoolean(reader.GetOrdinal("fish")),
+                            Peanuts = reader.GetBoolean(reader.GetOrdinal("peanuts")),
+                            Wheat = reader.GetBoolean(reader.GetOrdinal("wheat")),
+                            Soybeans = reader.GetBoolean(reader.GetOrdinal("soybeans"))
+                        });
+                    }
+                }
+            }
+
+            return items;
+        }
     }
 }

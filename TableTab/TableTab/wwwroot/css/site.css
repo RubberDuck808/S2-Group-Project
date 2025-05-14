@@ -726,6 +726,7 @@ select {
     position: sticky;
     top: 0;
     border-right: 1px solid #e5e5e5;
+    background-color: #F7F1F7;
 }
 /*=====================
     Buttons
