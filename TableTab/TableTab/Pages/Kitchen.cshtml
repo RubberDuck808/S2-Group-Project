@@ -56,6 +56,33 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.js"></script>
     <script>
         // ===== MERGED SCRIPT =====
+        let clientSideDisplayCounter = 0;
+
+        //
+
+        function addOrderToDisplay(originalServerOrderId, tableId, items, receivedTimeIso, status) {
+            // ... (check if ordersContainer exists, check for duplicate card using originalServerOrderId) ...
+
+            clientSideDisplayCounter++; // Increment for the new card
+
+            const cardHtml = createOrderCardHtml(
+                originalServerOrderId,      // The actual ID from the server
+                clientSideDisplayCounter,   // The simple number to display (1, 2, 3...)
+                tableId,
+                items,
+                receivedTimeIso,
+                status
+            );
+            ordersContainer.insertAdjacentHTML('afterbegin', cardHtml);
+            const newCard = ordersContainer.querySelector(`.order-card[data-order-id="${originalServerOrderId}"]`);
+            if (newCard) {
+                startTimerForCard(newCard);
+            }
+            sortOrderCards();
+            // ...
+        }
+
+        //
         "use strict";
 
         // 1. SignalR Connection Setup
@@ -102,10 +129,12 @@
             }
             // Add other statuses if needed (e.g., 'done' for a "Serve" button)
 
+            clientSideDisplayCounter++;
+
             return `
                 <div class="order-card status-${currentStatus}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}" data-status="${currentStatus}">
                     <div class="order-header">
-                        <h3>#${orderId} T ${tableId}</h3>
+                        <h3>#${clientSideDisplayCounter} Table: 1</h3>
                         <span class="timer">00:00</span>
                         <span class="status-indicator">${currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1)}</span>
                     </div>
