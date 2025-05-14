@@ -14,11 +14,6 @@
 
         }
 
-        public User(int id)
-        {
-            SetId(id);
-        }
-
 
         // 
         public User(string name, string email)
@@ -30,6 +25,10 @@
         public User() // parameterless, check dbhelper
         {
 
+        }
+        public User(int id)
+        {
+            base.Id = id;
         }
 
 

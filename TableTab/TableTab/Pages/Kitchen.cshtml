@@ -11,59 +11,274 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
-    <style>
-        body {
-            background-color: #2C2C2C;
-        }
-    </style>
+    <link rel="stylesheet" href="~/css/kitchen.css" asp-append-version="true" />
 </head>
-
-<body data-page="kitchen">
-
+<body>
     <div id="orders-container">
-        @foreach (var order in Model.Orders)
+        @if (Model.Orders != null && Model.Orders.Any())
         {
-            <div class="order-card"
-                 data-order-id="@order.Id"
-                 data-received-time="@order.OrderDate.ToString("o")"
-                 data-status="@order.Status.ToLower()">
+            @foreach (var order in Model.Orders)
+            {
+                <div class="order-card status-@(order.Status?.ToLower() ?? "pending")"
+                     data-order-id="@order.Id"
+                     data-received-time="@order.OrderDate.ToString("o")"
+                     data-status="@(order.Status?.ToLower() ?? "pending")">
 
-                <div class="order-header">
-                    <h3>#@order.Id Table @order.TableNumber 00:00</h3>
+                    <div class="order-header">
+                        <h3>#@order.Id T @order.TableNumber</h3>
+                        <span class="timer">00:00</span>
+                        <span class="status-indicator">@order.Status?.ToLower()</span>
+                    </div>
+
+                    <ul class="order-items">
+                        @if (order.Items != null)
+                        {
+                            @foreach (var item in order.Items)
+                            {
+                                <li class="order-item">
+                                    <div class="item-line">
+                                        <span class="item-name">@item.ItemName</span>
+                                        <span class="item-quantity">x @item.ItemQuantity</span>
+                                    </div>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <div class="order-footer">
+                        <button class="complete-btn" onclick="changeOrderStatus('@order.Id')">Start Preparing</button>
+                    </div>
                 </div>
-
-                <ul class="order-items">
-                    @foreach (var item in order.Items)
-                    {
-                        <li class="order-item">
-                            <span class="item-name">@item.ItemName</span>
-                            <span class="item-quantity">x @item.ItemQuantity</span>
-                        </li>
-                    }
-                </ul>
-
-
-                <div class="order-footer">
-                    @* <span class="order-total">@order.TotalPrice</span> *@
-                    @* <form method="post" asp-page-handler="AddToOrder">
-                        <input type="hidden" name="ItemId" value="@menuItems.Id" />
-                        <input type="hidden" name="ItemName" value="@menuItems.Name" />
-                        <input type="hidden" name="ItemPrice" value="@menuItems.Price" />
-                        <input type="hidden" name="qr" value="@HttpContext.Request.Query["qr"]" />
-                        <button type="submit" class="order-button">Add to Order</button>
-                    </form> *@
-                    <form method="post" asp-page-handler="RemoveItem">
-                        <input type="hidden" name="orderId" value="@order.Id" />
-                        <button type="submit" class="complete-btn" data-order-id="@order.Id">
-                            Complete
-                        </button>
-                    </form>
-                </div>
-            </div>
+            }
         }
     </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/orderHub")
+            .configureLogging(signalR.LogLevel.Information)
+            .build();
+
+        const ordersContainer = document.getElementById("orders-container");
+
+        // Start SignalR connection and timers
+        async function startSignalRConnection() {
+            try {
+                await connection.start();
+                console.log("Connected to OrderHub");
+                document.querySelectorAll('.order-card').forEach(startTimerForCard);
+
+            } catch (err) {
+                console.error("SignalR connection error:", err);
+                setTimeout(startSignalRConnection, 3000);
+            }
+        }
+
+        // Receive new order from backend
+        connection.on("ReceiveOrder", (orderId, tableId, items, receivedTimeIso, status, totalPrice) => {
+            console.log("Received new order via SignalR:", orderId);
+            const cardHtml = createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status);
+            ordersContainer.insertAdjacentHTML('afterbegin', cardHtml);
+            const newCard = ordersContainer.firstChild;
+            startTimerForCard(newCard);
+        });
+
+
+
+
+        function changeOrderStatus(orderId) {
+            const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
+            if (!card) return;
+
+            let currentStatus = card.dataset.status || 'pending';
+            const button = card.querySelector('.complete-btn');
+            const statusIndicator = card.querySelector('.status-indicator');
+
+            if (currentStatus === 'pending') {
+                card.dataset.status = 'preparing';
+                card.classList.remove('status-pending');
+                card.classList.add('status-preparing');
+                button.textContent = 'Complete Order';
+                statusIndicator.textContent = 'Preparing';
+            } else if (currentStatus === 'preparing') {
+                card.dataset.status = 'done';
+                card.classList.remove('status-preparing');
+                card.classList.add('status-done');
+                button.textContent = 'Completed';
+                button.disabled = true;
+                button.style.backgroundColor = 'gray';
+                statusIndicator.textContent = 'Done';
+
+                clearInterval(card.timerIntervalId);
+                card.remove();
+            }
+
+            sortOrderCards();
+
+        }
+
+
+        // Receive order status update (e.g. "PREPARING", "DONE")
+        // connection.on("OrderStatusUpdated", (orderId, newStatus) => {
+        //     const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
+        //     if (!card) return;
+
+        //     const statusIndicator = card.querySelector('.status-indicator');
+        //     const button = card.querySelector('.complete-btn');
+
+        //     newStatus = newStatus.toLowerCase();
+        //     card.dataset.status = newStatus;
+
+        //     card.classList.remove('status-pending', 'status-preparing', 'status-done', 'status-completed');
+        //     card.classList.add(`status-${newStatus}`);
+
+        //     statusIndicator.textContent = newStatus;
+
+        //     if (newStatus === "preparing") {
+        //         button.textContent = "Complete Order";
+        //     } else if (newStatus === "done") {
+        //         button.textContent = "Completed";
+        //         button.disabled = true;
+        //         button.style.backgroundColor = 'gray';
+        //     }
+        // });
+
+
+        // Handle button click for status change
+        // function changeOrderStatus(orderId) {
+        //     const card = document.querySelector(`.order-card[data-order-id='${orderId}']`);
+        //     if (!card) return;
+
+        //     let currentStatus = card.dataset.status || 'pending';
+        //     const button = card.querySelector('.complete-btn');
+
+        //     if (currentStatus === 'pending') {
+        //         connection.invoke("MarkOrderAsPreparing", orderId);
+        //     } else if (currentStatus === 'preparing') {
+        //         connection.invoke("CompleteOrderOnServer", orderId);
+        //     }
+        // }
+
+        // Create new order card HTML
+        function createOrderCardHtml(orderId, tableId, items, receivedTimeIso, status) {
+            status = status?.toLowerCase() || 'pending';
+            let itemsHtml = items.map(item => `
+                <li class="order-item">
+                    <div class="item-line">
+                        <span class="item-name">${item.itemName}</span>
+                        <span class="item-quantity">x ${item.itemQuantity}</span>
+                    </div>
+                </li>`).join("");
+
+            return `
+                <div class="order-card status-${status}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}" data-status="${status}">
+                    <div class="order-header">
+                        <h3>#${orderId} T ${tableId}</h3>
+                        <span class="timer">00:00</span>
+                        <span class="status-indicator">${status}</span>
+                    </div>
+                    <ul class="order-items">${itemsHtml}</ul>
+                    <div class="order-footer">
+                        <button class="complete-btn" onclick="changeOrderStatus('${orderId}')">
+                            ${status === 'pending' ? 'Start Preparing' : status === 'preparing' ? 'Complete Order' : 'Completed'}
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        function startTimerForCard(cardElement) {
+            const timerSpan = cardElement.querySelector('.timer');
+            const receivedTimeStr = cardElement.dataset.receivedTime;
+
+            if (!timerSpan || !receivedTimeStr) {
+                console.warn("Timer or received time missing for order:", cardElement.dataset.orderId);
+                return;
+            }
+
+            const receivedDate = new Date(receivedTimeStr);
+            console.log("Starting timer for order", cardElement.dataset.orderId, "received at", receivedDate);
+
+            function updateDisplay() {
+                if (!document.body.contains(cardElement)) {
+                    clearInterval(cardElement.timerIntervalId);
+                    return;
+                }
+
+                const now = new Date();
+                const diffSeconds = Math.floor((now - receivedDate) / 1000);
+                const minutes = Math.floor(diffSeconds / 60);
+                const seconds = diffSeconds % 60;
+                timerSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+
+            updateDisplay();
+            cardElement.timerIntervalId = setInterval(updateDisplay, 1000);
+        }
+
+
+        connection.onclose(async () => {
+            console.log("SignalR disconnected. Attempting reconnect...");
+            await startSignalRConnection();
+        });
+
+
+
+
+        function sortOrderCards() {
+            const container = document.getElementById("orders-container");
+            const cards = Array.from(container.querySelectorAll(".order-card"));
+
+            const statusPriority = {
+                preparing: 0,
+                pending: 1,
+                done: 2,
+                completed: 2,
+                unknown: 3
+            };
+
+            // First by status priority
+            // Then by received time ascending
+            cards.sort((a, b) => {
+                const statusA = a.dataset.status?.toLowerCase() || "unknown";
+                const statusB = b.dataset.status?.toLowerCase() || "unknown";
+                const timeA = new Date(a.dataset.receivedTime);
+                const timeB = new Date(b.dataset.receivedTime);
+
+                const priorityA = statusPriority[statusA] ?? 3;
+                const priorityB = statusPriority[statusB] ?? 3;
+
+                if (priorityA !== priorityB) {
+                    return priorityA - priorityB;
+                }
+
+                return timeA - timeB; // oldest first if same status
+            });
+
+
+            // Clear and re-append in sorted order
+            container.innerHTML = "";
+            cards.forEach(card => container.appendChild(card));
+        }
+
+
+        
+
+
+        // document.addEventListener('DOMContentLoaded', startSignalRConnection);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('.order-card').forEach(startTimerForCard);
+            sortOrderCards();
+        });
+
+
+
+
+
+
+    </script>
 
 </body>
 </html>

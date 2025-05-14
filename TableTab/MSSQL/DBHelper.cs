@@ -41,7 +41,7 @@ namespace TableTab.Data
                 await conn.OpenAsync();
 
                 // SQL Query 
-                const string query = @"
+                string query = @"
                       SELECT
     r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
     r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,

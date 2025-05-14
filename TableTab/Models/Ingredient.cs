@@ -11,5 +11,8 @@
         {
             Id = id; Restaurant = restaurant; Name = name; Quantity = quantity;
         }
+        public Ingredient()
+        {
+        }
     }
 }

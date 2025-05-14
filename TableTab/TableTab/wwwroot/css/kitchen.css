@@ -1,0 +1,205 @@
+﻿/* wwwroot/css/kitchen.css */
+
+/* Apply a base background for the kitchen page if site.css isn't used or overridden */
+/* If you link site.css (which has body background-color: #F7EBE8;), this might not be needed */
+/* For a standalone kitchen page, you might want: */
+/**/
+body {
+    background-color: #2C2C2C;
+}
+
+
+#currentOrdersHeader {
+    color: #333; /* Changed from white to be visible on a light background like #F7EBE8 */
+    padding-left: 20px;
+    /* display: none; /* Controlled by JS or remove if always visible */
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.5rem; /* Example size */
+    text-align: center; /* Example alignment */
+}
+
+#orders-container {
+    display: flex;
+    flex-direction: row; /* Cards will be in a row */
+    gap: 20px;
+    padding: 20px;
+    max-width: 100%; /* Allow full width for scrolling */
+    margin: 0 auto;
+    overflow-x: auto; /* Enable horizontal scrolling */
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start; /* Align cards to the top of the container */
+    min-height: calc(100vh - 100px); /* Example: take up most of viewport height, adjust as needed */
+}
+
+    #orders-container::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for cleaner look on WebKit browsers */
+    }
+
+#orders-container {
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+    -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
+}
+
+
+.order-card {
+    background-color: #fff;
+    color: #000;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 280px; /* Slightly increased from your 250px for better content fit with larger fonts */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Prevent cards from shrinking when container space is limited */
+    height: fit-content; /* Card height adjusts to content */
+    margin-bottom: 20px; /* If flex-wrap is ever used, this helps */
+}
+
+    /* Optional: Status indicators for order cards */
+    .order-card.status-pending {
+        border-left: 7px solid orange;
+    }
+
+    .order-card.status-preparing {
+        border-left: 7px solid dodgerblue;
+    }
+
+    .order-card.status-completed {
+        border-left: 7px solid mediumseagreen;
+        opacity: 0.8;
+    }
+
+
+.order-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex; /* To align title and timer */
+    justify-content: space-between; /* Title on left, timer on right */
+    align-items: center;
+    border-bottom: 1px solid #eee; /* Light separator */
+    padding-bottom: 10px;
+}
+
+    .order-header h3 {
+        font-weight: 700;
+        font-size: 1.5rem; /* Adjusted from 1.8rem for better fit in 280px card */
+        margin: 0;
+        color: #333;
+    }
+
+    .order-header .timer {
+        font-size: 1.5rem; /* Timer font size */
+        color: #555;
+        font-weight: bold;
+    }
+
+
+.order-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    width: 100%;
+    border-top: 2px solid #000;
+    padding-top: 15px;
+    flex-grow: 1; /* Allows this section to grow and push footer down */
+}
+
+    .order-items li.order-item { /* Added .order-item class for specificity */
+        font-size: 1.1rem; /* Adjusted from 1.5rem for better fit */
+        padding: 8px 0;
+        display: flex;
+        flex-direction: column; /* Stack name/qty and notes vertically */
+        /* justify-content: space-between; Removed, using column now */
+        align-items: flex-start; /* Align items to the start */
+        border-bottom: 1px dashed #ddd; /* Separator for items */
+    }
+
+        .order-items li.order-item:last-child {
+            border-bottom: none;
+        }
+
+.order-item > div.item-line { /* Wrapper for name and quantity */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 3px;
+}
+
+.item-name {
+    flex-grow: 1; /* Takes available space */
+    margin-right: 10px; /* Space before quantity */
+}
+
+.item-quantity {
+    font-weight: bold;
+    white-space: nowrap; /* Prevent quantity from wrapping */
+}
+
+.item-notes {
+    font-size: 0.9em;
+    color: #444;
+    font-style: italic;
+    width: 100%; /* Take full width */
+    margin-top: 4px;
+    padding-left: 5px; /* Slight indent for notes */
+    border-left: 2px solid #eee;
+}
+
+
+.order-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: auto; /* Pushes footer to the bottom of the card */
+    padding-top: 15px; /* Space above button */
+}
+
+.complete-btn {
+    background-color: #24C33F;
+    font-weight: 700;
+    color: white;
+    border: none;
+    padding: 10px 20px; /* Slightly smaller padding */
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem; /* Adjusted from 1.2rem */
+    width: 100%; /* Make button full width of footer area */
+}
+
+    .complete-btn:hover {
+        background-color: #1da833;
+    }
+
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 480px) {
+    #orders-container {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .order-card {
+        width: calc(100vw - 40px); /* Make card almost full width on very small screens */
+        min-width: 260px; /* Ensuring it doesn't get too small */
+        padding: 15px;
+    }
+
+    .order-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .order-header .timer {
+        font-size: 0.9rem;
+    }
+
+    .order-items li.order-item {
+        font-size: 1rem;
+    }
+
+    .complete-btn {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+}

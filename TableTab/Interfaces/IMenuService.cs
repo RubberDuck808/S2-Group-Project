@@ -9,7 +9,7 @@ namespace Interfaces
 {
     public interface IMenuService
     {
-        List<MenuItem> GetMenuItems();
+       
         
     }
 }
