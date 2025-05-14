@@ -44,7 +44,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 
-
+builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
