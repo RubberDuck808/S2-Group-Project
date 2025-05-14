@@ -8,8 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 namespace TableTab.Pages
 {
-    [Authorize(Roles = "Admin")]
-    [Authorize(Roles = "Chef")]
+    [Authorize(Roles = "Admin,Chef")]
+   
     public class KitchenModel : PageModel
     {
         private const string KitchenSessionKey = "KitchenOrder"; 
