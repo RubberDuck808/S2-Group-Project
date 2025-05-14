@@ -13,8 +13,7 @@ namespace DTO
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        // Optional: "Remember Me" checkbox??
-        // [Display(Name = "Remember me?")]
-        // public bool RememberMe { get; set; }
+        [Display(Name = "Remember me?")]
+        public bool RememberMe { get; set; } // Add this
     }
 }

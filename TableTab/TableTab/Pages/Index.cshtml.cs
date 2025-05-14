@@ -1,4 +1,4 @@
-// Pages/Index.cshtml.cs
+
 
 using DTO;
 using Microsoft.AspNetCore.Mvc;

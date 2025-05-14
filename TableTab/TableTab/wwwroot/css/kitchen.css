@@ -3,14 +3,11 @@
 /* Apply a base background for the kitchen page if site.css isn't used or overridden */
 /* If you link site.css (which has body background-color: #F7EBE8;), this might not be needed */
 /* For a standalone kitchen page, you might want: */
-/*
+/**/
 body {
-    background-color: #F7EBE8; 
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+    background-color: #2C2C2C;
 }
-*/
+
 
 #currentOrdersHeader {
     color: #333; /* Changed from white to be visible on a light background like #F7EBE8 */
@@ -93,7 +90,7 @@ body {
     }
 
     .order-header .timer {
-        font-size: 1rem; /* Timer font size */
+        font-size: 1.5rem; /* Timer font size */
         color: #555;
         font-weight: bold;
     }
@@ -205,4 +202,46 @@ body {
         font-size: 0.9rem;
         padding: 10px 15px;
     }
+
+
 }
+
+
+@keyframes blinkRed {
+    0%, 100% {
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+
+    50% {
+        background-color: rgba(255, 0, 0, 0.5);
+    }
+}
+
+@keyframes pulseButton {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px white;
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px white;
+    }
+}
+
+.blink-red {
+    animation: blinkRed 1s infinite;
+    color: white !important;
+}
+
+    .blink-red * {
+        color: white !important;
+    }
+
+.blink-red .complete-btn {
+    background-color: #ff4d4d !important; /* Bright red */
+    color: white !important;              /* Highly visible text */
+    font-weight: 700;
+    animation: pulseButton 1s infinite;
+}
+

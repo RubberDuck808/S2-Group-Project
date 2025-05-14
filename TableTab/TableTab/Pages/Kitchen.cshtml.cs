@@ -5,8 +5,11 @@ using System.Collections.Generic;
 using DTO;
 using Helpers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 namespace TableTab.Pages
 {
+    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Chef")]
     public class KitchenModel : PageModel
     {
         private const string KitchenSessionKey = "KitchenOrder"; 
@@ -15,6 +18,7 @@ namespace TableTab.Pages
         public void OnGet()
         {
             List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
+
 
             for (int i = 0; i < baskets.Count; i++)
             {
@@ -29,6 +33,7 @@ namespace TableTab.Pages
                         Name = group.Key,
                         Quantity = group.Count(),
                         FirstItem = group.First()
+
                     });
 
                 List<BasketItemDTO> groupedItems = new List<BasketItemDTO>();
@@ -45,12 +50,13 @@ namespace TableTab.Pages
                     ));
                 }
 
+                int offset = (baskets.Count - 1 - i) * 30;
                 order = KitchenOrder.Create(
                     id: i,
                     totalPrice: itemsPrice,
                     tableNumber: 3,
                     items: groupedItems,
-                    orderDate: DateTime.Now.AddMinutes(-10)
+                    orderDate: DateTime.Now.AddSeconds(-offset)
                 );
 
                 Orders.Add(order);
