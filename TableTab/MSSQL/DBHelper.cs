@@ -429,8 +429,8 @@ ORDER BY
                                     currentItem.Ingredients.Add(ingredient);
                                 }
                             }
-                        } 
-                    } 
+                        }
+                    }
                 }
 
             }
