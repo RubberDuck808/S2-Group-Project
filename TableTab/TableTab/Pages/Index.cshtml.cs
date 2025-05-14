@@ -1,4 +1,4 @@
-
+// Pages/Index.cshtml.cs
 
 using DTO;
 using Microsoft.AspNetCore.Mvc;
@@ -6,22 +6,30 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
 using Helpers;
+using MSSQL;
+using TableTab.Services;
+using Microsoft.AspNetCore.Mvc.Rendering; // <--- ADD THIS using directive for your custom extensions
 
 namespace TableTab.Pages
 {
     public class IndexModel : PageModel
     {
         private readonly DBHelper _dbHelper;
+        private readonly RestaurantService _serviceRestaurant;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
 
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger)
+        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB)
         {
             _dbHelper = dbHelper;
+            _serviceRestaurant = restaurantDB;
             _logger = logger;
         }
+
+        [BindProperty]
+        public int SelectedRestaurantId { get; set; }
 
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
@@ -31,23 +39,38 @@ namespace TableTab.Pages
         static public string Qr {  get; set; }
 
         // --- OnGetAsync ---
+        public List<Restaurant> Restaurants { get; private set; }
+        public List<Menu> Menus { get; private set; }
+
+        public IEnumerable<SelectListItem> RestaurantsSelectList { get; private set; }
+
         public async Task OnGetAsync([FromQuery] string? qr)
         {
             CurrentQrCode = qr;
             Qr = qr;
+            Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
 
             var currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey);
             // Assign to the property, not a local variable with the same name
             BasketItemCount = currentBasket != null && currentBasket.Items != null
                 ? currentBasket.Items.Count
                 : 0;
+            // Initialize the select list
+            RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
+            {
+                Value = r.Id.ToString(),
+                Text = r.Name
+            });
 
             if (string.IsNullOrWhiteSpace(qr))
             {
+                ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
                 ErrorMessage = "You are viewing a sample menu. QR code not detected.";
                 return;
             }
+
+            _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
 
             try
             {
@@ -72,6 +95,7 @@ namespace TableTab.Pages
             }
         }
 
+
         // --- OnPostAddToOrder ---
         public IActionResult OnPostAddToOrder(int itemId, string itemName, double itemPrice, int itemQuantity, string qr)
         {
@@ -87,6 +111,25 @@ namespace TableTab.Pages
 
             // 4. Redirect back to the Index page for the *same QR code*
             return RedirectToPage("./Index", new { qr });
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (SelectedRestaurantId > 0)
+            {
+                // Load menus for the selected restaurant
+                Menus = await _dbHelper.GetMenuDataByRestaurantId(SelectedRestaurantId);
+
+                // Reload restaurants for the dropdown
+                Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
+                RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
+                {
+                    Value = r.Id.ToString(),
+                    Text = r.Name
+                });
+            }
+
+            return Page();
         }
     }
 }

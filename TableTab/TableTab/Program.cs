@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
 using System;
+using Stripe;
+using Models;
 using MSSQL;
 using TableTab.Services;
 using Microsoft.AspNetCore.Authentication.Cookies; // Needed for TimeSpan
@@ -14,10 +16,19 @@ builder.Services.AddSignalR();
 
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
-builder.Services.AddScoped<MSSQL.IngredientQueryDB>();
-builder.Services.AddScoped<TableTab.Services.RegisterService>();
-builder.Services.AddScoped<TableTab.Services.LoginService>();
+builder.Services.AddScoped<IngredientQueryDB>();
+builder.Services.AddScoped<RegisterService>();
+builder.Services.AddScoped<LoginService>();
 builder.Services.AddScoped<TableTab.Services.AccountService>();
+builder.Services.AddScoped<RestaurantService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<TableTab.Interfaces.IPaymentService, StripePaymentService>();
+builder.Services.AddScoped<RestaurantDB>();
+builder.Services.AddScoped<IngredientService>();
+// *** 1. Configure Session State Services ***
+// Add a distributed cache service to store session data.
+// AddDistributedMemoryCache is the simplest option for single-server apps.
+// For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddScoped<TableTab.Services.IngredientService>();
 builder.Services.AddScoped<TableTab.Services.OrderHubService>();
 
@@ -33,10 +44,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
     });
 
-
+builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
+
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 // Add the session service and configure its options.
 builder.Services.AddSession(options =>

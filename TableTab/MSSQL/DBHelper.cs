@@ -24,7 +24,7 @@ namespace TableTab.Data
             _logger = logger; // Assign logger
         }
 
-        
+
         public async Task<Table?> GetTableDataByQRCodeAsync(string qrcode)
         {
             Table? resultTable = null;
@@ -32,7 +32,7 @@ namespace TableTab.Data
             var menus = new Dictionary<int, Menu>();
             var items = new Dictionary<int, Item>();
 
-            // Start timer for duration logging
+            // Start timer for duration loggingt
             var startTime = Stopwatch.GetTimestamp();
             _logger.LogInformation("Attempting to fetch data for QR Code: {QrCode}", qrcode); // Log start
 
@@ -41,8 +41,8 @@ namespace TableTab.Data
                 await conn.OpenAsync();
 
                 // SQL Query 
-                string query = $@"
-                    SELECT
+                string query = @"
+                      SELECT
     r.id AS RestaurantId, r.name AS RestaurantName, r.location AS RestaurantLocation,
     r.contact AS RestaurantContact, r.owner_id AS RestaurantOwnerId,
     t.id AS TableId, t.qr_code AS TableQrCode,
@@ -67,7 +67,7 @@ LEFT JOIN
 LEFT JOIN
     dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
 WHERE
-    t.unique_id_UUID = '{qrcode}'
+    t.unique_id_UUID = @QrCode
 ORDER BY
     r.id, m.id, i.id, ing.id;";
 
@@ -225,7 +225,7 @@ ORDER BY
             }
 
             return resultTable;
-        } // End GetTableDataByQRCodeAsync
+        }
 
 
         public async Task<Table?> GetTableByQrCodeAsync(string qrCode)
@@ -291,90 +291,157 @@ ORDER BY
 
         // --- Helper Logging Methods ---
 
-        /* private void LogSummaryData(string qrCode, Table tableData, long startTime)
-         {
-             var duration = Stopwatch.GetElapsedTime(startTime);
-             _logger.LogInformation(
-                 "Successfully retrieved and processed data for QR Code: {QrCode}. Duration: {DurationMs:F2}ms. Table: {TableId}, Restaurant: {RestaurantId} ('{RestaurantName}')",
-                 qrCode,
-                 duration.TotalMilliseconds,
-                 tableData.Id,
-                 tableData.Restaurant?.Id ?? 0,
-                 tableData.Restaurant?.Name ?? "N/A"
-             );
+        public async Task<List<Menu>> GetMenuDataByRestaurantId(int restaurantId)
+        {
+            Restaurant? currentRestaurant = null;
+            var menus = new Dictionary<int, Menu>();
+            var items = new Dictionary<int, Item>();
 
-             if (tableData.Restaurant?.Menus != null)
-             {
-                 _logger.LogInformation("  Found {MenuCount} menu(s).", tableData.Restaurant.Menus.Count);
-                 foreach (var menu in tableData.Restaurant.Menus)
-                 {
-                     int itemCount = menu.Items?.Count ?? 0;
-                     _logger.LogInformation("    Menu ID: {MenuId} ('{MenuName}') - Contains {ItemCount} item(s).", menu.Id, menu.Name, itemCount);
-                 }
-             }
-             else
-             {
-                 _logger.LogInformation("  No menus found for Restaurant ID: {RestaurantId}.", tableData.Restaurant?.Id ?? 0);
-             }
-         }
+            using (SqlConnection conn = new SqlConnection(_connection))
+            {
+                await conn.OpenAsync();
 
-         // Optional detailed logger (use with Debug/Trace level)
-         private void LogDetailedData(string qrCode, Table tableData)
-         {
-             var logBuilder = new StringBuilder();
-             logBuilder.AppendLine($"--- Detailed Data for QR Code: {qrCode} ---");
-             logBuilder.AppendLine($"Table ID: {tableData.Id}, QR: {tableData.QrCode}");
+                // SQL Query 
+                const string query = @"
+                                        SELECT
+    r.id AS RestaurantId, 
+    m.id AS MenuId, m.name AS MenuName, m.description AS MenuDescription,
+    i.id AS ItemId, i.menu_id AS ItemMenuId, i.name AS ItemName,
+    i.description AS ItemDescription, i.price AS ItemPrice, i.category AS ItemCategory,
+    i.image_url AS ItemImageUrl, i.availability AS ItemAvailability, i.calories AS ItemCalories,
+    i.proteins AS ItemProteins, i.carbohydrates AS ItemCarbohydrates, i.fats as ItemFats,
+	i.milk as ItemMilk, i.eggs as ItemEggs, i.fish as ItemFish, i.peanuts as ItemPeanuts, i.wheat as ItemWheat,i.soybeans as ItemSoybeans,
+    ing.id AS IngredientId, ing.name AS IngredientName, ing.quantity AS IngredientQuantity
+FROM
+    dbo.Tables AS t
+INNER JOIN
+    dbo.Restaurants AS r ON t.restaurant_id = r.id
+INNER JOIN
+    dbo.Menus AS m ON r.id = m.restaurant_id
+INNER JOIN
+    dbo.Items AS i ON m.id = i.menu_id
+LEFT JOIN
+    dbo.Item_Ingredients AS ii ON i.id = ii.item_id
+LEFT JOIN
+    dbo.Ingredients AS ing ON ii.ingredient_id = ing.id
+WHERE
+    r.id = @RestaurantId
+ORDER BY
+    r.id, m.id, i.id, ing.id;";
 
-             if (tableData.Restaurant != null)
-             {
-                 var r = tableData.Restaurant;
-                 logBuilder.AppendLine($"  Restaurant ID: {r.Id}, Name: {r.Name}, Location: {r.Location}, Contact: {r.Contact}, OwnerID: {r.Owner?.Id ?? 0}");
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@RestaurantId", restaurantId);
 
-                 if (r.Menus != null && r.Menus.Any())
-                 {
-                     logBuilder.AppendLine($"  Menus ({r.Menus.Count}):");
-                     foreach (var m in r.Menus)
-                     {
-                         logBuilder.AppendLine($"    Menu ID: {m.Id}, Name: {m.Name}, Desc: {m.Description ?? "N/A"}");
-                         if (m.Items != null && m.Items.Any())
-                         {
-                             logBuilder.AppendLine($"    Items ({m.Items.Count}):");
-                             foreach (var i in m.Items)
-                             {
-                                 // Log CategoryId as int?
-                                 logBuilder.AppendLine($"      Item ID: {i.Id}, Name: {i.Name}, Price: {i.Price:F2}, CategoryID: {i.CategoryId?.ToString() ?? "NULL"}, Available: {i.Availability}");
-                                 if (i.Ingredients != null && i.Ingredients.Any())
-                                 {
-                                     logBuilder.Append($"      Ingredients ({i.Ingredients.Count}): ");
-                                     logBuilder.AppendLine(string.Join(", ", i.Ingredients.Select(ing => $"{ing.Name} ({ing.Id})")));
-                                 }
-                                 else
-                                 {
-                                     logBuilder.AppendLine("      Ingredients: (None)");
-                                 }
-                             }
-                         }
-                         else
-                         {
-                             logBuilder.AppendLine("    Items: (None)");
-                         }
-                     }
-                 }
-                 else
-                 {
-                     logBuilder.AppendLine("  Menus: (None)");
-                 }
-             }
-             else
-             {
-                 logBuilder.AppendLine("  Restaurant: (None - Unexpected!)");
-             }
-             logBuilder.AppendLine($"--- End Detailed Data ---");
 
-             // Log the entire built string - use Debug or Trace level
-             _logger.LogDebug(logBuilder.ToString());
-         }
- */
 
+                    using (var reader = await cmd.ExecuteReaderAsync(CommandBehavior.SingleResult))
+                    {
+                        if (!reader.HasRows)
+                        {
+                            _logger.LogWarning("No rows returned from database for Restaurant ID: {RestaurantId}", restaurantId);
+                            return null; // QR code not found or no data in DB
+                        }
+                        int restIdOrd = reader.GetOrdinal("RestaurantId");
+                        int menuIdOrd = reader.GetOrdinal("MenuId");
+                        int menuNameOrd = reader.GetOrdinal("MenuName"); int menuDescOrd = reader.GetOrdinal("MenuDescription");
+                        int itemIdOrd = reader.GetOrdinal("ItemId"); int itemMenuIdOrd = reader.GetOrdinal("ItemMenuId");
+                        int itemNameOrd = reader.GetOrdinal("ItemName"); int itemDescOrd = reader.GetOrdinal("ItemDescription");
+                        int itemPriceOrd = reader.GetOrdinal("ItemPrice"); int itemCatOrd = reader.GetOrdinal("ItemCategory"); // <-- Ordinal for Category
+                        int itemImgOrd = reader.GetOrdinal("ItemImageUrl"); int itemAvailOrd = reader.GetOrdinal("ItemAvailability"); // <-- Ordinal for Availability
+                        int itemCalOrd = reader.GetOrdinal("ItemCalories"); int itemProtOrd = reader.GetOrdinal("ItemProteins");
+                        int itemCarbOrd = reader.GetOrdinal("ItemCarbohydrates"); int ingIdOrd = reader.GetOrdinal("IngredientId");
+                        int ingNameOrd = reader.GetOrdinal("IngredientName"); int itemFatOrd = reader.GetOrdinal("ItemFats");
+                        int ingQtyOrd = reader.GetOrdinal("IngredientQuantity");
+                        int itemMilk = reader.GetOrdinal("ItemMilk"); int itemPeanuts = reader.GetOrdinal("ItemPeanuts");
+                        int itemEggs = reader.GetOrdinal("ItemEggs"); int itemWheat = reader.GetOrdinal("ItemWheat");
+                        int itemFish = reader.GetOrdinal("ItemFish"); int itemSoybeans = reader.GetOrdinal("ItemSoybeans");
+
+                        while (await reader.ReadAsync())
+                        {
+                            if (currentRestaurant == null)
+                            {
+                                int restaurantIdFromDb = restaurantId;
+                                currentRestaurant = new Restaurant(
+                                    restaurantIdFromDb
+                                );
+                            }
+                            // --- Menu ---
+                            int menuId = reader.GetInt32(menuIdOrd);
+                            if (!menus.TryGetValue(menuId, out Menu? currentMenu))
+                            {
+                                currentMenu = new Menu(
+                                   menuId, currentRestaurant, reader.GetString(menuNameOrd),
+                                   await reader.IsDBNullAsync(menuDescOrd) ? null : reader.GetString(menuDescOrd)
+                               // Add start/end time handling if needed (check IsDBNullAsync)
+                               // , await reader.IsDBNullAsync(menuStartOrd) ? (DateTime?)null : reader.GetDateTime(menuStartOrd)
+                               // , await reader.IsDBNullAsync(menuEndOrd) ? (DateTime?)null : reader.GetDateTime(menuEndOrd)
+                               );
+                                menus.Add(menuId, currentMenu);
+                                currentRestaurant.Menus ??= new List<Menu>();
+                                currentRestaurant.Menus.Add(currentMenu);
+                            }
+                            ArgumentNullException.ThrowIfNull(currentMenu, nameof(currentMenu));
+
+                            // --- 3. Item ---
+                            int itemId = reader.GetInt32(itemIdOrd);
+                            if (!items.TryGetValue(itemId, out Item? currentItem))
+                            {
+
+                                int? categoryId = await reader.IsDBNullAsync(itemCatOrd) ? (int?)null : reader.GetInt32(itemCatOrd);
+
+
+                                bool availability = reader.GetBoolean(itemAvailOrd);
+
+                                currentItem = new Item(
+                                    itemId,
+                                    currentMenu,
+                                    reader.GetString(itemNameOrd),
+                                    await reader.IsDBNullAsync(itemDescOrd) ? null : reader.GetString(itemDescOrd),
+                                    (double)reader.GetDecimal(itemPriceOrd),
+                                    categoryId,
+                                    await reader.IsDBNullAsync(itemImgOrd) ? null : reader.GetString(itemImgOrd),
+                                    availability,
+                                    await reader.IsDBNullAsync(itemCalOrd) ? null : (double?)reader.GetDecimal(itemCalOrd),
+                                    await reader.IsDBNullAsync(itemProtOrd) ? null : (double?)reader.GetDecimal(itemProtOrd),
+                                    await reader.IsDBNullAsync(itemCarbOrd) ? null : (double?)reader.GetDecimal(itemCarbOrd),
+                                    await reader.IsDBNullAsync(itemFatOrd) ? null : (double?)reader.GetDecimal(itemFatOrd),
+                                    await reader.IsDBNullAsync(itemMilk) ? null : (bool?)reader.GetBoolean(itemMilk),
+                                    await reader.IsDBNullAsync(itemEggs) ? null : (bool?)reader.GetBoolean(itemEggs),
+                                    await reader.IsDBNullAsync(itemFish) ? null : (bool?)reader.GetBoolean(itemFish),
+                                    await reader.IsDBNullAsync(itemPeanuts) ? null : (bool?)reader.GetBoolean(itemPeanuts),
+                                    await reader.IsDBNullAsync(itemWheat) ? null : (bool?)reader.GetBoolean(itemWheat),
+                                    await reader.IsDBNullAsync(itemSoybeans) ? null : (bool?)reader.GetBoolean(itemSoybeans),
+                                    new List<Ingredient>()
+                                );
+                                items.Add(itemId, currentItem);
+                                currentMenu.Items ??= new List<Item>();
+                                currentMenu.Items.Add(currentItem);
+                            }
+                            ArgumentNullException.ThrowIfNull(currentItem, nameof(currentItem));
+
+                            // --- 4. Ingredient ---
+                            if (!await reader.IsDBNullAsync(ingIdOrd))
+                            {
+                                int ingredientId = reader.GetInt32(ingIdOrd);
+                                if (currentItem.Ingredients?.Any(ing => ing.Id == ingredientId) != true)
+                                {
+                                    Ingredient ingredient = new Ingredient(
+                                        ingredientId,
+                                        currentRestaurant,
+                                        reader.GetString(ingNameOrd),
+                                        (double)reader.GetDecimal(ingQtyOrd)
+                                    );
+                                    currentItem.Ingredients ??= new List<Ingredient>();
+                                    currentItem.Ingredients.Add(ingredient);
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+            return menus.Values.ToList();
+        }
     }
 }

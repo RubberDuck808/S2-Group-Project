@@ -28,7 +28,7 @@
         }
         public User(int id)
         {
-            Id = id;
+            base.Id = id;
         }
 
 

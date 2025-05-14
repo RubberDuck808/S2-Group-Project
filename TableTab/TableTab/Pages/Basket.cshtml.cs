@@ -9,6 +9,11 @@ using TableTab.Models; // For Item, Order, Table
 using TableTab.Services;
 using TableTab.Data;
 using Microsoft.AspNetCore.SignalR; // For OrderHubService
+using TableTab.Services;
+using Interfaces;
+using TableTab.Interfaces;
+using Stripe;
+using Stripe.Checkout;
 
 namespace TableTab.Pages
 {
@@ -17,23 +22,26 @@ namespace TableTab.Pages
         private readonly ILogger<BasketModel> _logger;
         private const string BasketSessionKey = "Basket";
         private const string KitchenSessionKey = "KitchenOrder";
+        private const string TableOrdersKey = "TableOrders"; // store the orders of the table
         private readonly OrderHubService _orderHub;
         private readonly DBHelper _dbHelper;
         private readonly IHubContext<OrderHubService> _hubContext;
-        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext)
+        private readonly IPaymentService _paymentService;
+
+        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, IPaymentService paymentService)
         {
             _logger = logger;
             _orderHub = orderService;
             _dbHelper = dbHelper;
             _hubContext = hubContext;
+            _paymentService = paymentService;
         }
 
         // This property will hold the items for display in the view
         public List<Item> BasketItems { get; set; } = new List<Item>();
         public double Total { get; set; }
         public Table CurrentTable { get; set; }
-
-
+        public List<Order> TableOrders { get; set; } = new List<Order>();
 
         // --- OnGet ---
         public async Task OnGetAsync()
@@ -60,7 +68,12 @@ namespace TableTab.Pages
             else
             {
 
+                _logger.LogInformation($"Total: {Total} eur");
+
+                // Handle TableNumber if needed (fetch via qr or pass as parameter)
             }
+
+            TableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
         }
 
         // --- OnPost (Order Now) ---
@@ -94,29 +107,70 @@ namespace TableTab.Pages
             // Send the order to the kitchen via SignalR
             await _orderHub.SendOrderToKitchen(_hubContext, order); // Added await
 
+            // Save to table's order history
+            var tableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
+            tableOrders.Add(order);
+            HttpContext.Session.Set(TableOrdersKey, tableOrders);
+
+            // Clear current basket
+            HttpContext.Session.Remove(BasketSessionKey);
+
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
             return RedirectToPage(new { qr });
         }
 
+        public async Task<IActionResult> OnPostCompletePayment([FromQuery] string? qr)
+        {
+            // Get all orders for this table to calculate total
+            var tableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
+
+            if (!tableOrders.Any())
+            {
+                TempData["Error"] = "No orders to pay for";
+                return RedirectToPage(new { qr });
+            }
+
+            try
+            {
+                // Calculate total from all orders
+                var total = tableOrders.Sum(o => o.Items.Sum(i => i.Price));
+                var totalCents = (long)(total * 100);
+
+                var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
+
+                // Clear all session data after successful payment initiation
+                HttpContext.Session.Remove(BasketSessionKey);
+                HttpContext.Session.Remove(TableOrdersKey);
+                HttpContext.Session.Remove(KitchenSessionKey);
+
+                return new RedirectResult(sessionUrl);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "Payment failed");
+                TempData["Error"] = "Payment processing failed";
+                return RedirectToPage(new { qr });
+            }
+        }
+
+
         // --- OnPostClearBasket ---
         public IActionResult OnPostClearBasket([FromQuery] string? qr)
         {
-            // Retrieve the ENTIRE Order object from session
             var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
-            List<Item> itemsToClear = currentOrderInSession?.Items ?? new List<Item>(); // Get the items list from the order
+            List<Item> itemsToClear = currentOrderInSession?.Items ?? new List<Item>();
 
-            // Clear the basket using the built-in ISession.Remove
             HttpContext.Session.Remove(BasketSessionKey);
-            _logger.LogInformation("Basket cleared via ClearBasket button for QR '{QrCode}'. Found {Count} items before clearing.", qr, itemsToClear.Count);
-            TempData["OrderMessage"] = "Your basket has been cleared.";
 
-            // Optionally, you can add the cleared items to the kitchen session
-            // This stores a List<List<Item>> where each inner list is a cleared basket
+            // Optionally store cleared items
             List<List<Item>> baskets = HttpContext.Session.Get<List<List<Item>>>(KitchenSessionKey) ?? new List<List<Item>>();
-            baskets.Add(itemsToClear); // Save the list of items from the cleared order
-            HttpContext.Session.Set(KitchenSessionKey, baskets); // Store cleared items in the kitchen session
+            baskets.Add(itemsToClear);
+            HttpContext.Session.Set(KitchenSessionKey, baskets);
 
+            TempData["OrderMessage"] = "Your basket has been cleared.";
             return RedirectToPage(new { qr });
         }
+
+
     }
 }
