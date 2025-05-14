@@ -3,9 +3,11 @@
     "",
     "\\TableTab",
     "\\TableTab\\Helpers",
+    "\\TableTab\\Models",
+    "\\TableTab\\Services",
     "\\TableTab\\TableTab",
     "\\TableTab\\TableTab\\Pages"
   ],
-  "SelectedNode": "\\TableTab\\TableTab\\Program.cs",
+  "SelectedNode": "\\TableTab\\Services\\OrderHubService.cs",
   "PreviewInSolutionExplorer": false
 }

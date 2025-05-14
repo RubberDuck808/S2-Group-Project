@@ -11,7 +11,7 @@ namespace DTO
 
         public BasketItemDTO() { }
 
-        public BasketItemDTO(int itemId, string itemName, decimal itemPrice, int itemQuantity)
+        public BasketItemDTO(int itemId, string itemName, double itemPrice, int itemQuantity)
         {
             ItemId = itemId;
             ItemName = itemName;
@@ -21,7 +21,7 @@ namespace DTO
 
         public int ItemId { get; set; }
         public string ItemName { get; set; }
-        public decimal ItemPrice { get; set; }
+        public double ItemPrice { get; set; }
         public int ItemQuantity { get; set; }
     }
 }

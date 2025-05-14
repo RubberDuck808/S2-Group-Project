@@ -2,70 +2,97 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
 using System.Linq;
-using DTO;
-using System.Text.Json;
-using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using DTO; // Assuming DTO.Status is here, or TableTab.Models.Status
+using Microsoft.AspNetCore.Http;
 using Helpers;
-
+using TableTab.Models; // For Item, Order, Table
+using TableTab.Services;
+using TableTab.Data;
+using Microsoft.AspNetCore.SignalR; // For OrderHubService
 
 namespace TableTab.Pages
 {
     public class BasketModel : PageModel
     {
         private readonly ILogger<BasketModel> _logger;
-        private const string BasketSessionKey = "Basket"; // Use the same key
-        private const string KitchenSessionKey = "KitchenOrder"; // Define a constant key
-
-        public BasketModel(ILogger<BasketModel> logger)
+        private const string BasketSessionKey = "Basket";
+        private const string KitchenSessionKey = "KitchenOrder";
+        private readonly OrderHubService _orderHub;
+        private readonly DBHelper _dbHelper;
+        private readonly IHubContext<OrderHubService> _hubContext;
+        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext)
         {
             _logger = logger;
+            _orderHub = orderService;
+            _dbHelper = dbHelper;
+            _hubContext = hubContext;
         }
 
-        public List<BasketItemDTO> BasketItems { get; set; } = new List<BasketItemDTO>();
-        public decimal Total { get; set; }
-        public string? CurrentQrCode { get; private set; }
+        // This property will hold the items for display in the view
+        public List<Item> BasketItems { get; set; } = new List<Item>();
+        public double Total { get; set; }
+        public Table CurrentTable { get; set; }
+
+
 
         // --- OnGet ---
-        public void OnGet([FromQuery] string? qr)
+        public async Task OnGetAsync()
         {
-            CurrentQrCode = qr;
 
-            // Load basket from session using your custom Get<T> extension
-            BasketItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
-            _logger.LogInformation("Basket page loaded for QR '{QrCode}'. Found {Count} items in session.", qr, BasketItems.Count);
+            if (string.IsNullOrWhiteSpace(IndexModel.Qr))
+            {
+                return;
+            }
 
-            // Calculate total
-            Total = BasketItems.Sum(item => item.ItemPrice);
+            if (IndexModel.Qr != null || CurrentTable == null)
+            {
+                CurrentTable = await _dbHelper.GetTableByQrCodeAsync(IndexModel.Qr);
+            }
 
-            // Handle TableNumber if needed (fetch via qr or pass as parameter)
+
+            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
+
+            if (currentOrderInSession != null && currentOrderInSession.Items != null && currentOrderInSession.Items.Any())
+            {
+                BasketItems = currentOrderInSession.Items;
+                Total = BasketItems.Sum(item => item.Price);
+            }
+            else
+            {
+
+            }
         }
 
         // --- OnPost (Order Now) ---
-        public IActionResult OnPost([FromQuery] string? qr)
+        public async Task<IActionResult> OnPost([FromQuery] string? qr) // Made async Task for _orderHub call
         {
-            // Retrieve the final basket from session using your custom Get<T> extension
-            var orderItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
+            // Retrieve the ENTIRE Order object from session
+            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
 
-            if (!orderItems.Any())
+            if (currentOrderInSession == null || !currentOrderInSession.Items.Any())
             {
                 TempData["OrderMessage"] = "Cannot place an empty order.";
                 return RedirectToPage(new { qr });
             }
 
-            _logger.LogInformation("Placing order for QR '{QrCode}' with {Count} items.", qr, orderItems.Count);
+            _logger.LogInformation("Placing order for QR '{QrCode}' with {Count} items.", qr, currentOrderInSession.Items.Count);
 
-            // TODO: Process the order (save to DB, etc.)
-            // Example: await _orderService.PlaceOrderAsync(qr, orderItems);
-
-            // Clear the basket using the built-in ISession.Remove
+            // Clear the session basket after placing the order
             HttpContext.Session.Remove(BasketSessionKey);
             _logger.LogInformation("Basket cleared for session after placing order.");
+            CurrentTable = await _dbHelper.GetTableByQrCodeAsync(IndexModel.Qr);
+            // Create the Order object based on the items from the session order
+            var order = new Order
+            {
+                Id = Guid.NewGuid(),
+                Table = CurrentTable,
+                Items = currentOrderInSession.Items, // Directly use the list of items from the session order
+                Status = Status.PENDING,
+                OrderDate = DateTime.Now
+            };
 
-            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-            baskets.Add(orderItems);
-
-            HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
-
+            // Send the order to the kitchen via SignalR
+            await _orderHub.SendOrderToKitchen(_hubContext, order); // Added await
 
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
             return RedirectToPage(new { qr });
@@ -74,21 +101,22 @@ namespace TableTab.Pages
         // --- OnPostClearBasket ---
         public IActionResult OnPostClearBasket([FromQuery] string? qr)
         {
-            var orderItems = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
+            // Retrieve the ENTIRE Order object from session
+            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
+            List<Item> itemsToClear = currentOrderInSession?.Items ?? new List<Item>(); // Get the items list from the order
 
             // Clear the basket using the built-in ISession.Remove
             HttpContext.Session.Remove(BasketSessionKey);
-            _logger.LogInformation("Basket cleared via ClearBasket button for QR '{QrCode}'.", qr);
+            _logger.LogInformation("Basket cleared via ClearBasket button for QR '{QrCode}'. Found {Count} items before clearing.", qr, itemsToClear.Count);
             TempData["OrderMessage"] = "Your basket has been cleared.";
-            // <--- This is the call using the custom extension
-            //BasketItems = HttpContext.Session.Get<List<BasketItemDTO>>(KitchenSessionKey) ?? new List<BasketItemDTO>();
 
-            List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
-            baskets.Add(orderItems);
-            HttpContext.Session.Set(KitchenSessionKey, baskets); // <--- This is the call using the custom extension
+            // Optionally, you can add the cleared items to the kitchen session
+            // This stores a List<List<Item>> where each inner list is a cleared basket
+            List<List<Item>> baskets = HttpContext.Session.Get<List<List<Item>>>(KitchenSessionKey) ?? new List<List<Item>>();
+            baskets.Add(itemsToClear); // Save the list of items from the cleared order
+            HttpContext.Session.Set(KitchenSessionKey, baskets); // Store cleared items in the kitchen session
 
             return RedirectToPage(new { qr });
         }
-
     }
 }
