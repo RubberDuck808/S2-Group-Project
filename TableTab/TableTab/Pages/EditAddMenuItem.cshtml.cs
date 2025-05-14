@@ -3,13 +3,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TableTab.Services;    
 using TableTab.ViewModels;
 using Models.MenuItem_Models;
+using Microsoft.AspNetCore.Authorization;
 namespace TableTab.Pages
 {
+    [Authorize(Roles = "Admin")]
     public class ManageMenuItemsModel : PageModel
     {
         private readonly MenuItemService _menuItemService;

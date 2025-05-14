@@ -34,8 +34,11 @@ namespace TableTab.Pages
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
         public string? CurrentQrCode { get; private set; }
-        public int BasketItemCount { get; private set; }
+        public int BasketItemCount { get; private set; } // This is the property
 
+        static public string Qr {  get; set; }
+
+        // --- OnGetAsync ---
         public List<Restaurant> Restaurants { get; private set; }
         public List<Menu> Menus { get; private set; }
 
@@ -44,8 +47,14 @@ namespace TableTab.Pages
         public async Task OnGetAsync([FromQuery] string? qr)
         {
             CurrentQrCode = qr;
+            Qr = qr;
             Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
 
+            var currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey);
+            // Assign to the property, not a local variable with the same name
+            BasketItemCount = currentBasket != null && currentBasket.Items != null
+                ? currentBasket.Items.Count
+                : 0;
             // Initialize the select list
             RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
             {
@@ -57,10 +66,9 @@ namespace TableTab.Pages
             {
                 ErrorMessage = "Please provide a QR code value in the URL (e.g., /?qr=yourcode).";
                 _logger.LogWarning("Index page loaded without a QR code query parameter.");
+                ErrorMessage = "You are viewing a sample menu. QR code not detected.";
+                return;
             }
-
-            var currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey);
-            BasketItemCount = currentBasket?.Count ?? 0;
 
             _logger.LogInformation("Attempting to load data for QR Code: {QrCode}", qr);
 
@@ -89,46 +97,20 @@ namespace TableTab.Pages
 
 
         // --- OnPostAddToOrder ---
-        public async Task<IActionResult> OnPostAddToOrder(int itemId, string itemName, decimal itemPrice, int itemQuantity, string qr)
+        public IActionResult OnPostAddToOrder(int itemId, string itemName, double itemPrice, int itemQuantity, string qr)
         {
-            if (string.IsNullOrEmpty(qr))
-            {
-                _logger.LogWarning("Attempt to add item without QR code. Access denied.");
-                return RedirectToPage("./Index", new { error = "Missing QR code" });
-            }
+            // 1. Get the current basket (Order object) from Session
+            Order currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey) ?? new Order();
 
-            // 1. Get current basket from session
-            List<BasketItemDTO> currentBasket = HttpContext.Session.Get<List<BasketItemDTO>>(BasketSessionKey) ?? new List<BasketItemDTO>();
+            // 2. Add the new item to the Order's Items list
+            currentBasket.AddItem(new Item(itemId, itemName, itemPrice));
+            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, currentBasket.Items.Count);
 
-            // 2. Add item
-            currentBasket.Add(new BasketItemDTO(itemId, itemName, itemPrice, itemQuantity));
-            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, itemQuantity, currentBasket.Count);
-
-            // 3. Save basket
+            // 3. Save the updated Order object back to Session
             HttpContext.Session.Set(BasketSessionKey, currentBasket);
 
-            // 4. Redirect back with QR
+            // 4. Redirect back to the Index page for the *same QR code*
             return RedirectToPage("./Index", new { qr });
-
-        }
-
-
-        public async Task<IActionResult> OnPostAsync()
-        {
-            // Get the list of restaurants again for the select list
-            Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
-            RestaurantsSelectList = Restaurants.Select(r => new SelectListItem
-            {
-                Value = r.Id.ToString(),
-                Text = r.Name
-            });
-
-            if (SelectedRestaurantId > 0)
-            {
-                Menus = await _dbHelper.GetMenuDataByRestaurantId(SelectedRestaurantId);
-            }
-
-            return Page();
         }
     }
 }

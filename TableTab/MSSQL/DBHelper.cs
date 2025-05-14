@@ -228,6 +228,61 @@ ORDER BY
         }
 
 
+        public async Task<Table?> GetTableByQrCodeAsync(string qrCode)
+        {
+            if (string.IsNullOrWhiteSpace(qrCode))
+            {
+                _logger.LogWarning("GetTableByQrCodeAsync called with null or empty qrCode.");
+                return null;
+            }
+
+            Table? table = null;
+            // IMPORTANT: Ensure this WHERE clause targets the correct column for your QR code string.
+            // If 'IndexModel.Qr' (or the 'qr' parameter) holds a value that matches 'unique_id_UUID', use that.
+            string sql = "SELECT Id, restaurant_id, qr_code, unique_id_UUID FROM dbo.Tables WHERE unique_id_UUID = @QrCodeToSearch";
+            _logger.LogInformation("DBHelper.GetTableByQrCodeAsync: Attempting to fetch table with unique_id_UUID = {QrCodeToSearch}", qrCode);
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(_connection))
+                {
+                    await connection.OpenAsync();
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        command.Parameters.AddWithValue("@QrCodeToSearch", qrCode);
+
+                        using (SqlDataReader reader = await command.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                int tableId = reader.GetInt32(reader.GetOrdinal("Id"));
+                                string dbQrCodeValue = reader.GetString(reader.GetOrdinal("unique_id_UUID")); // Or "QrCode" column
+
+                                table = new Table
+                                {
+                                    Id = tableId,
+                                    QrCode = dbQrCodeValue
+                                };
+                                _logger.LogInformation("DBHelper.GetTableByQrCodeAsync: Found Table - ID: {TableId}, DB QrCode Value: {DbQrCode}", table.Id, table.QrCode);
+                            }
+                            else
+                            {
+                                _logger.LogWarning("DBHelper.GetTableByQrCodeAsync: No table found for QR Code (unique_id_UUID): {QrCodeToSearch}", qrCode);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "DBHelper.GetTableByQrCodeAsync: Error fetching table by QR code: {QrCodeToSearch}", qrCode);
+                return null;
+            }
+            return table;
+        }
+
+
+        // --- Helper Logging Methods ---
 
         public async Task<List<Menu>> GetMenuDataByRestaurantId(int restaurantId)
         {

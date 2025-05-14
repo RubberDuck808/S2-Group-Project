@@ -53,15 +53,15 @@
     @* Display TempData messages *@
     @if (TempData["SuccessMessage"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
     @if (TempData["ErrorMessage"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
     @if (TempData["WarningMessage"] != null)
     {
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
 
     @* Tab Navigation *@
@@ -174,13 +174,13 @@
                                 {
                                     var allergyValue = allergy.ToLowerInvariant();
                                     var inputId = $"addChk_{allergyValue}";
-                                    <div class="col">
-                                        <div class="form-check">
-                                            @* Use NAME attribute, not asp-for *@
-                                            <input name="AddModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" />
-                                            <label class="form-check-label" for="@inputId">@allergy</label>
-                                        </div>
+                                <div class="col">
+                                    <div class="form-check">
+                                        @* Use NAME attribute, not asp-for *@
+                                        <input name="AddModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" />
+                                        <label class="form-check-label" for="@inputId">@allergy</label>
                                     </div>
+                                </div>
                                 }
                             </div>
                             <span asp-validation-for="AddModel.Allergies" class="text-danger"></span>
@@ -218,95 +218,95 @@
                     @* --- Edit Form (only shown if an item is selected) --- *@
                     @if (Model.EditModel != null && Model.EditModel.Id > 0)
                     {
-                        <hr class="my-4">
-                        <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
-                            @* Important: Include hidden field for the ID being edited *@
-                            <input type="hidden" asp-for="EditModel.Id" />
-                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <hr class="my-4">
+                    <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
+                        @* Important: Include hidden field for the ID being edited *@
+                        <input type="hidden" asp-for="EditModel.Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-                            <div class="mb-3">
-                                <label asp-for="EditModel.Name" class="form-label"></label>
-                                <input asp-for="EditModel.Name" class="form-control" />
-                                <span asp-validation-for="EditModel.Name" class="text-danger"></span>
-                            </div>
-                            <div class="mb-3">
-                                <label asp-for="EditModel.Description" class="form-label"></label>
-                                <textarea asp-for="EditModel.Description" class="form-control" rows="3"></textarea>
-                                <span asp-validation-for="EditModel.Description" class="text-danger"></span>
-                            </div>
-                            <div class="mb-3">
-                                <label asp-for="EditModel.Price" class="form-label"></label>
-                                <input asp-for="EditModel.Price" class="form-control" type="number" step="0.01" min="0" />
-                                <span asp-validation-for="EditModel.Price" class="text-danger"></span>
-                            </div>
-                            <div class="mb-4">
-                                <label asp-for="EditUploadedImage" class="form-label">Replace Image (Optional)</label>
-                                <input asp-for="EditUploadedImage" class="form-control" type="file" accept="image/*">
-                                <span asp-validation-for="EditUploadedImage" class="text-danger"></span>
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Name" class="form-label"></label>
+                            <input asp-for="EditModel.Name" class="form-control" />
+                            <span asp-validation-for="EditModel.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Description" class="form-label"></label>
+                            <textarea asp-for="EditModel.Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="EditModel.Description" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Price" class="form-label"></label>
+                            <input asp-for="EditModel.Price" class="form-control" type="number" step="0.01" min="0" />
+                            <span asp-validation-for="EditModel.Price" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="EditUploadedImage" class="form-label">Replace Image (Optional)</label>
+                            <input asp-for="EditUploadedImage" class="form-control" type="file" accept="image/*">
+                            <span asp-validation-for="EditUploadedImage" class="text-danger"></span>
 
-                                @* Show current image preview *@
-                                @if (!string.IsNullOrEmpty(Model.CurrentEditImageUrl))
+                            @* Show current image preview *@
+                            @if (!string.IsNullOrEmpty(Model.CurrentEditImageUrl))
                                 {
-                                    <div class="mt-2">
-                                        <label class="form-label small d-block">Current:</label>
-                                        <img src="@Url.Content(Model.CurrentEditImageUrl)" alt="Current image" class="img-thumbnail-preview" />
-                                    </div>
-                                }
+                            <div class="mt-2">
+                                <label class="form-label small d-block">Current:</label>
+                                <img src="@Url.Content(Model.CurrentEditImageUrl)" alt="Current image" class="img-thumbnail-preview" />
                             </div>
+                                }
+                        </div>
 
-                            @* Nutrition Section *@
-                            <div class="form-section mb-4">
-                                <h5>Nutrition (Optional)</h5>
-                                <div class="row g-3">
-                                    <div class="col-md-4">
-                                        <label asp-for="EditModel.Carbohydrates" class="form-label">Carbs (g)</label>
-                                        <input asp-for="EditModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" />
-                                        <span asp-validation-for="EditModel.Carbohydrates" class="text-danger"></span>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label asp-for="EditModel.Proteins" class="form-label">Protein (g)</label>
-                                        <input asp-for="EditModel.Proteins" type="number" step="0.1" min="0" class="form-control" />
-                                        <span asp-validation-for="EditModel.Proteins" class="text-danger"></span>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label asp-for="EditModel.Fats" class="form-label">Fat (g)</label>
-                                        <input asp-for="EditModel.Fats" type="number" step="0.1" min="0" class="form-control" />
-                                        <span asp-validation-for="EditModel.Fats" class="text-danger"></span>
-                                    </div>
+                        @* Nutrition Section *@
+                        <div class="form-section mb-4">
+                            <h5>Nutrition (Optional)</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Carbohydrates" class="form-label">Carbs (g)</label>
+                                    <input asp-for="EditModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Carbohydrates" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Proteins" class="form-label">Protein (g)</label>
+                                    <input asp-for="EditModel.Proteins" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Proteins" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-4">
+                                    <label asp-for="EditModel.Fats" class="form-label">Fat (g)</label>
+                                    <input asp-for="EditModel.Fats" type="number" step="0.1" min="0" class="form-control" />
+                                    <span asp-validation-for="EditModel.Fats" class="text-danger"></span>
                                 </div>
                             </div>
+                        </div>
 
-                            @* Allergies Section *@
-                            <div class="form-section mb-4">
-                                <h5>Allergens Present (Optional)</h5>
-                                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
-                                    @foreach (var allergy in ManageMenuItemsModel.AvailableAllergens)
+                        @* Allergies Section *@
+                        <div class="form-section mb-4">
+                            <h5>Allergens Present (Optional)</h5>
+                            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
+                                @foreach (var allergy in ManageMenuItemsModel.AvailableAllergens)
                                     {
                                         var allergyValue = allergy.ToLowerInvariant();
                                         var inputId = $"editChk_{allergyValue}";
                                         // Check if this allergy is in the EditModel's list
                                         var isChecked = Model.EditModel.Allergies?.Contains(allergyValue, StringComparer.OrdinalIgnoreCase) ?? false;
 
-                                        <div class="col">
-                                            <div class="form-check">
-                                                @* Bind directly to EditModel.Allergies *@
-                                                <input name="EditModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" checked="@isChecked" />
-                                                <label class="form-check-label" for="@inputId">@allergy</label>
-                                            </div>
-                                        </div>
-                                    }
+                                <div class="col">
+                                    <div class="form-check">
+                                        @* Bind directly to EditModel.Allergies *@
+                                        <input name="EditModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" checked="@isChecked" />
+                                        <label class="form-check-label" for="@inputId">@allergy</label>
+                                    </div>
                                 </div>
-                                <span asp-validation-for="EditModel.Allergies" class="text-danger"></span>
+                                    }
                             </div>
+                            <span asp-validation-for="EditModel.Allergies" class="text-danger"></span>
+                        </div>
 
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-dark">Save Changes</button>
-                            </div>
-                        </form>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark">Save Changes</button>
+                        </div>
+                    </form>
                     }
                     else if (Model.SelectedItemId == null && Model.ActiveTab == "edit") // Only show if on edit tab and *nothing* is selected
                     {
-                        <div class="alert alert-info text-center mt-4">Please select an item from the dropdown above to edit its details.</div>
+                    <div class="alert alert-info text-center mt-4">Please select an item from the dropdown above to edit its details.</div>
                     }
 
 
@@ -356,6 +356,6 @@
     }
     <script>
         // Optional: Add any client-side enhancements here if needed later
-         console.log("Manage Menu Items page scripts loaded.");
+        console.log("Manage Menu Items page scripts loaded.");
     </script>
 }
