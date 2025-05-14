@@ -1,49 +1,49 @@
-﻿
+﻿using Microsoft.AspNetCore.Http;
+using System.Text;
+using System.Text.Json;
+using System.Diagnostics; // For Debug.WriteLine or use a logger
 
-using Microsoft.AspNetCore.Http; 
-using System.Text;            
-using System.Text.Json;        
-
-namespace Helpers 
+namespace Helpers
 {
-    public static class SessionHelper 
+    public static class SessionHelper
     {
-      
         public static void Set<T>(this ISession session, string key, T value)
         {
-            //  Serialize the object to a JSON string.
             string jsonString = JsonSerializer.Serialize(value);
-
-            // Convert the JSON string to a byte array using UTF-8 encoding.
+            // --- DEBUGGING ---
+            // Console.WriteLine($"SessionHelper.Set: Key='{key}', Type='{typeof(T).FullName}', JSON='{jsonString}'");
+            // Or use a proper logger if available
+            // --- END DEBUGGING ---
             byte[] bytes = Encoding.UTF8.GetBytes(jsonString);
-
-            //  Use the core ISession.Set method.
             session.Set(key, bytes);
         }
 
         public static T? Get<T>(this ISession session, string key)
         {
-            //  Use the core ISession.TryGetValue method.
             if (session.TryGetValue(key, out byte[]? bytes) && bytes != null && bytes.Length > 0)
             {
+                string jsonString = Encoding.UTF8.GetString(bytes);
+
+                // --- CRITICAL DEBUGGING ---
+                // Log this jsonString or inspect it with a breakpoint
+                // For example, using Console.WriteLine (visible in Output window if running in VS, or console if kestrel)
+                // Or use a proper ILogger if you can inject one or pass it.
+                Console.WriteLine($"SessionHelper.Get: Attempting to deserialize Key='{key}' into Type='{typeof(T).FullName}'. JSON='{jsonString}'");
+                // --- END CRITICAL DEBUGGING ---
+
                 try
                 {
-                    //  Convert the byte array back to a JSON string using UTF-8 encoding.
-                    string jsonString = Encoding.UTF8.GetString(bytes);
-
-                    //  Deserialize the JSON string back to the specified type.
                     return JsonSerializer.Deserialize<T>(jsonString);
                 }
                 catch (JsonException ex)
                 {
-                   
-                    return default; 
+                    // Log the exception details too!
+                    Console.WriteLine($"SessionHelper.Get: JSON Deserialization FAILED for Key='{key}', Type='{typeof(T).FullName}'. Error: {ex.Message}. JSON was: {jsonString}");
+                    // If you have a logger: _logger.LogError(ex, "JSON Deserialization FAILED for Key={Key}, Type={Type}. JSON was: {Json}", key, typeof(T).FullName, jsonString);
+                    return default;
                 }
             }
-
-            // Key not found or the stored value was null/empty
             return default;
         }
-        
     }
 }
