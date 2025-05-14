@@ -68,14 +68,9 @@ namespace TableTab.Pages
 
         public async Task<IActionResult> OnPostAddUserAsync()
         {
-            // _logger.LogInformation("Attempting to add new user: {Email}", AddUserModel.Email);
-            if (!ModelState.IsValid)
-            {
-                // _logger.LogWarning("AddUser: ModelState is invalid.");
-                // foreach (var error in ModelState.Values.SelectMany(v => v.Errors)) { _logger.LogWarning("- {ErrorMessage}", error.ErrorMessage); }
+            
                 Users = await _userService.GetAllUsersAsync(); // Repopulate list if returning page with errors
-                return Page(); // Errors will be shown in the modal due to asp-validation-summary in CSHTML
-            }
+
 
             var result = await _userService.AddUserAsync(AddUserModel);
 
