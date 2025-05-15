@@ -67,6 +67,10 @@ body {
 
     .order-card.status-completed {
         border-left: 7px solid mediumseagreen;
+    }
+
+
+    .order-card.status-served {
         opacity: 0.8;
     }
 
