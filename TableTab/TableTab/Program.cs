@@ -41,7 +41,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Login"; 
         options.LogoutPath = "/Logout"; 
         options.AccessDeniedPath = "/AccessDenied"; 
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(60); 
+        options.ExpireTimeSpan = TimeSpan.FromDays(1); 
         options.SlidingExpiration = true;
     });
 
