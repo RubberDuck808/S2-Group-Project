@@ -11,9 +11,15 @@
         {
             @foreach (var item in Model.BasketItems)
             {
-                <span style="display: block;">
-                    @item.Name - Price: @item.Price.ToString("C")
-                </span>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <span>
+                        @item.Name - Price: @item.Price.ToString("C")
+                    </span>
+                    <form method="post" asp-page-handler="RemoveItem">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm" title="Remove item" style="margin-left: 10px;">X</button>
+                    </form>
+                </div>
             }
         }
         else
