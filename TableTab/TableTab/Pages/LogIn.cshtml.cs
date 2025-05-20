@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using DTO; // Reference your DTO project/namespace
-using TableTab.Services; // Reference your BLL Service namespace
-using TableTab.Models; // To use the Account model type
+using DTO; // Assuming LoginDTO is here
+using TableTab.Services; // For LoginService
+using TableTab.Models; // For Account, Admin, Chef, User classes
 
-// *** IMPORTANT: Add Authentication using statements when setting up persistent login ***
-// using Microsoft.AspNetCore.Authentication;
-// using Microsoft.AspNetCore.Authentication.Cookies;
-// using System.Security.Claims;
-// using System.Threading.Tasks;
-// using System.Collections.Generic;
-
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using System; // For ArgumentNullException
+using System.ComponentModel.DataAnnotations; // For DisplayAttribute if used in LoginDTO
 
 namespace TableTab.Pages
 {
@@ -19,63 +19,108 @@ namespace TableTab.Pages
         private readonly LoginService _loginService;
 
         [BindProperty]
-        public LoginDTO Input { get; set; } // Use the DTO for binding
-
-        public string ReturnUrl { get; set; }
+        public LoginDTO Input { get; set; }
 
         [TempData]
-        public string ErrorMessage { get; set; } // To show general errors passed via TempData
+        public string ErrorMessage { get; set; } // To display general errors passed via TempData
+
+        // This property is used to redirect the user back to the page they were trying to access
+        // if they were redirected to the login page.
+        public string ReturnUrl { get; set; }
 
         public LoginModel(LoginService loginService)
         {
             _loginService = loginService ?? throw new ArgumentNullException(nameof(loginService));
+            Input = new LoginDTO(); // Initialize to prevent null reference issues
         }
 
-        // Use OnGet, not OnGetAsync unless you have async operations here
         public void OnGet(string returnUrl = null)
         {
             if (!string.IsNullOrEmpty(ErrorMessage))
             {
                 ModelState.AddModelError(string.Empty, ErrorMessage);
             }
-            ReturnUrl = returnUrl ?? Url.Content("~/"); // Set default return URL
+            ReturnUrl = returnUrl ?? Url.Content("~/index"); // Default to home page if no returnUrl specified
+            // Optional: If a user navigates to /Login while already authenticated, redirect them.
+            // if (User.Identity.IsAuthenticated)
+            // {
+            //     // Redirect based on role or to a default authenticated page
+            //     // This logic would be similar to the post-login redirection
+            // }
         }
 
-        // Changed to OnPostAsync if/when HttpContext.SignInAsync is added
-        public IActionResult OnPost(string returnUrl = null)
+        public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
-            ReturnUrl = returnUrl ?? Url.Content("~/ManagerMain"); // Default redirect after successful login
+            ReturnUrl = returnUrl ?? Url.Content("~/"); // Set default return URL for this post
 
-            if (ModelState.IsValid) // Checks validation attributes on LoginDTO (Required, EmailAddress)
+            if (!ModelState.IsValid) // Checks validation attributes on LoginDTO (e.g., [Required], [EmailAddress])
             {
-                // Use the injected LoginService to authenticate
-                Account authenticatedAccount = _loginService.AuthenticateUser(Input.Email, Input.Password);
-
-                if (authenticatedAccount != null)
-                {
-                    // --- LOGIN SUCCESS ---
-                    // !!! CRITICAL NEXT STEP: Implement persistent login !!!
-                    // You MUST add code here to actually sign the user in using
-                    // ASP.NET Core Identity or Cookie Authentication. Otherwise,
-                    // the user will not stay logged in on subsequent requests.
-                    // See previous response for commented-out cookie example.
-                    Console.WriteLine($"Login successful for {authenticatedAccount.Email}. Redirecting to {ReturnUrl}");
-
-                    // Redirect to the target page (e.g., ManagerMain or the original requested URL)
-                    return LocalRedirect(ReturnUrl);
-                }
-                else
-                {
-                    // --- LOGIN FAILED ---
-                    ModelState.AddModelError(string.Empty, "Invalid email or password.");
-                    Console.WriteLine($"Login failed for email: {Input.Email}");
-                    return Page(); // Show the login page again with the error message
-                }
+                Console.WriteLine("LoginModel: Login attempt failed due to invalid model state.");
+                return Page(); // Show the login page again with validation errors
             }
-    
-            // If Input validation fails (e.g., Email format wrong)
-            Console.WriteLine("Login attempt failed due to invalid model state.");
-            return Page(); // Show the login page again with validation errors
+
+            // Use the injected LoginService to authenticate
+            Account authenticatedAccount = _loginService.AuthenticateUser(Input.Email, Input.Password);
+
+            if (authenticatedAccount != null)
+            {
+                // --- LOGIN SUCCESS ---
+
+                // 1. Create Claims for the authenticated user
+                var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, authenticatedAccount.Name ?? authenticatedAccount.Email),
+                    new Claim(ClaimTypes.Email, authenticatedAccount.Email),
+                    new Claim(ClaimTypes.Role, authenticatedAccount.Role)
+                };
+
+                var claimsIdentity = new ClaimsIdentity(
+                    claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                var authProperties = new AuthenticationProperties
+                {
+                    IsPersistent = Input.RememberMe, 
+                    ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30), 
+                    AllowRefresh = true
+                };
+
+                // 4. Sign in the user using ASP.NET Core's authentication system
+                await HttpContext.SignInAsync(
+                    CookieAuthenticationDefaults.AuthenticationScheme,
+                    new ClaimsPrincipal(claimsIdentity),
+                    authProperties);
+
+                Console.WriteLine($"LoginModel: Login successful for {authenticatedAccount.Email} with role {authenticatedAccount.Role}.");
+
+                // 5. Role-based Redirection
+                string redirectUrl;
+                switch (authenticatedAccount.Role.ToLowerInvariant()) // Use ToLowerInvariant for case-insensitive role matching
+                {
+                    case "admin":
+                        redirectUrl = "/ManagementStock";
+                        break;
+                    case "chef":
+                        redirectUrl = "/Kitchen";
+                        break;
+                    case "user":
+                        redirectUrl = "/Index"; // Or just "/" if Index is your application's root page
+                        break;
+                    default:
+                        // Fallback for unknown roles or if Role is somehow null/empty
+                        Console.WriteLine($"LoginModel: Unknown or missing role: '{authenticatedAccount.Role}'. Redirecting to default page.");
+                        redirectUrl = "/Index"; // Sensible default page
+                        break;
+                }
+                Console.WriteLine($"LoginModel: Redirecting to {redirectUrl}.");
+                return LocalRedirect(redirectUrl);
+            }
+            else
+            {
+                // --- LOGIN FAILED ---
+                ModelState.AddModelError(string.Empty, "Invalid email or password.");
+                Console.WriteLine($"LoginModel: Login failed for email: {Input.Email}.");
+                return Page(); // Show the login page again with the error message
+            }
         }
     }
 }

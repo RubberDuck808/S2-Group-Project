@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Stripe.Checkout;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -41,20 +42,7 @@ namespace TableTab.Pages
             GrandTotal = AllOrders.Sum(o => o.Total);
         }
 
-        public IActionResult OnPost(string Email, string Name, string PaymentMethod)
-        {
-            // Process payment with Mollie here
-            // In a real app, you would:
-            // 1. Validate the form
-            // 2. Create a Mollie payment request
-            // 3. Redirect to Mollie's payment page
-
-            // For now, we'll just simulate a successful payment
-            TempData["PaymentSuccess"] = true;
-
-            // In a real app, you would clear all orders for this table
-            return RedirectToPage("/PaymentConfirmation");
-        }
+        
 
         public class Order
         {

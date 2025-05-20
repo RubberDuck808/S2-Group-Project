@@ -45,7 +45,7 @@ namespace TableTab.Models
 
         }
         // Method used internally to set the password hash after hashing it // probably better implementation elsewhere
-        internal void SetPasswordHash(string hashedPassword)
+        public void SetPasswordHash(string hashedPassword)
         {
             // Only set if the provided hash is not empty
             if (!string.IsNullOrWhiteSpace(hashedPassword))

@@ -206,5 +206,11 @@ namespace TableTab.Services // Or your preferred Services namespace
         {
             return await _menuDb.GetMenusForSelectListAsync();
         }
+
+        public async Task<List<EditMenuItemViewModel>> GetMenuItemsAsync()
+        {
+            return await _menuDb.GetItemsAsync();
+
+        }
     }
 }

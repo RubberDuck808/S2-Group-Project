@@ -3,6 +3,7 @@
     public class Table
     {
         public int Id { get; set; }
+        public string TableNumber { get; set; }
         public Restaurant Restaurant { get; set; }
         public string QrCode { get; set; }
 
@@ -11,6 +12,10 @@
             Id = id; Restaurant = restaurant; QrCode = qrCode;
         }
 
+        public Table(int id, string tableNumber, Restaurant restaurant, string qrCode)
+        {
+            Id = id; TableNumber = tableNumber; Restaurant = restaurant; QrCode = qrCode;
+        }
         public Table() { }
 
     }

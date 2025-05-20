@@ -5,8 +5,11 @@ using System.Collections.Generic;
 using DTO;
 using Helpers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 namespace TableTab.Pages
 {
+    [Authorize(Roles = "Admin,Chef")]
+
     public class KitchenModel : PageModel
     {
         private const string KitchenSessionKey = "KitchenOrder"; 

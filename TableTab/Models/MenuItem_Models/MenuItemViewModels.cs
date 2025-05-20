@@ -16,7 +16,7 @@ namespace TableTab.ViewModels // Or your preferred ViewModels namespace
 
         public decimal Price { get; set; }
 
-        [Display(Name = "Category")] // Optional: For a nicer label if not using asp-for's default
+        [Display(Name = "Category")] 
         public int? CategoryId { get; set; } // Or 'int CategoryId' if required
 
         [Required]

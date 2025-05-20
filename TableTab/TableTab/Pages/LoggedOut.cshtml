@@ -1,0 +1,67 @@
+﻿@page
+@model TableTab.Pages.LoggedOutModel
+@{
+    ViewData["Title"] = "Logged Out";
+}
+
+<div class="logout-wrapper">
+    <div class="logout-message">
+        <h1>You've been logged out</h1>
+        <p>Your session has ended successfully.</p>
+        <a href="/Login" class="logout-link">Return to login</a>
+    </div>
+</div>
+
+<style>
+    .logout-wrapper {
+        min-height: 60vh;
+        background-color: #F7EBE8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 30px;
+        text-align: center;
+    }
+
+    .logout-message {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        padding: 40px 30px;
+        max-width: 500px;
+        width: 100%;
+    }
+
+        .logout-message h1 {
+            color: #9C2D2F;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .logout-message p {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+    .logout-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #ab844b; /* Gold */
+        color: white !important;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        pointer-events: auto;
+    }
+
+        .logout-link:hover,
+        .logout-link:visited,
+        .logout-link:focus,
+        .logout-link:active {
+            color: white !important;
+            background-color: #ab844b; /* Lock gold, no hover effect */
+            text-decoration: none;
+        }
+
+</style>

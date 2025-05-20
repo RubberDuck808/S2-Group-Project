@@ -67,6 +67,10 @@ body {
 
     .order-card.status-completed {
         border-left: 7px solid mediumseagreen;
+    }
+
+
+    .order-card.status-served {
         opacity: 0.8;
     }
 
@@ -202,4 +206,46 @@ body {
         font-size: 0.9rem;
         padding: 10px 15px;
     }
+
+
 }
+
+
+@keyframes blinkRed {
+    0%, 100% {
+        background-color: rgba(255, 0, 0, 0.1);
+    }
+
+    50% {
+        background-color: rgba(255, 0, 0, 0.5);
+    }
+}
+
+@keyframes pulseButton {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px white;
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px white;
+    }
+}
+
+.blink-red {
+    animation: blinkRed 1s infinite;
+    color: white !important;
+}
+
+    .blink-red * {
+        color: white !important;
+    }
+
+.blink-red .complete-btn {
+    background-color: #ff4d4d !important; /* Bright red */
+    color: white !important;              /* Highly visible text */
+    font-weight: 700;
+    animation: pulseButton 1s infinite;
+}
+

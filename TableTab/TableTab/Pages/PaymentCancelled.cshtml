@@ -1,0 +1,105 @@
+﻿@page
+@model TableTab.Pages.PaymentCancelledModel
+@{
+    ViewData["Title"] = "Payment Failed";
+    ViewData["BodyClass"] = "hide-navbar";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-body text-center p-5">
+            <!-- Animated X icon -->
+            <div class="failed-icon mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="#dc3545" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+                </svg>
+            </div>
+
+            <h1 class="text-danger mb-4">Payment Unsuccessful</h1>
+
+            <div class="alert alert-danger mb-4">
+                @switch (Model.Reason)
+                {
+                    case "user_cancelled":
+                        <strong>You cancelled the payment.</strong>
+                        <p class="mb-0">The transaction was not completed.</p>
+                        break;
+                    case "card_declined":
+                        <strong>Your card was declined.</strong>
+                        <p class="mb-0">Please try a different payment method.</p>
+                        break;
+                    default:
+                        <strong>We couldn't process your payment.</strong>
+                        <p class="mb-0">Please try again or contact support.</p>
+                        break;
+                }
+            </div>
+
+            <!-- Payment Details Card -->
+            <div class="card mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Payment Details</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Amount:</dt>
+                        <dd class="col-sm-8">@Model.AttemptedAmount.ToString("C")</dd>
+
+                        <dt class="col-sm-4">Table:</dt>
+                        <dd class="col-sm-8">@Model.TableNumber</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.PaymentIntentId))
+                        {
+                            <dt class="col-sm-4">Reference:</dt>
+                            <dd class="col-sm-8">@Model.PaymentIntentId</dd>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Model.StripeError))
+                        {
+                            <dt class="col-sm-4">Error:</dt>
+                            <dd class="col-sm-8 text-danger">@Model.StripeError</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-3 d-md-block">
+                <a href="/Basket" class="btn btn-danger btn-lg px-4 me-md-2">
+                    <i class="bi bi-arrow-clockwise"></i> Try Again
+                </a>
+                <a href="/" class="btn btn-outline-secondary btn-lg px-4">
+                    <i class="bi bi-house-door"></i> Return Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .failed-icon {
+            animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+            transform: translate3d(0, 0, 0);
+        }
+
+        @@keyframes shake {
+            10%, 90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+
+            20%, 80% {
+                transform: translate3d(2px, 0, 0);
+            }
+
+            30%, 50%, 70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+
+            40%, 60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+    </style>
+}

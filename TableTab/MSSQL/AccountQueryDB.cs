@@ -14,7 +14,178 @@ namespace TableTab.AccountQuery
             _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
 
+        public async Task<Account?> GetAccountByIdAsync(int id)
+        {
+            const string query = "SELECT id, name, email, password, type FROM dbo.Users WHERE id = @Id;";
+            Account account = null; // Initialize to null
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    await connection.OpenAsync();
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            string name = reader.GetString(reader.GetOrdinal("name"));
+                            string email = reader.GetString(reader.GetOrdinal("email"));
+                            string passwordHash = reader.GetString(reader.GetOrdinal("password"));
+                            string role = reader.GetString(reader.GetOrdinal("type"));
 
+                            switch (role.ToLowerInvariant())
+                            {
+                                case "admin": account = new Admin(id, name, email, passwordHash); break;
+                                case "chef": account = new Chef(id, name, email, passwordHash); break;
+                                case "user":
+                                default: account = new User(id, name, email, passwordHash); break;
+                            }
+                        }
+                    }
+                }
+            }
+            return account;
+        }
+
+        public async Task<bool> UpdateAccountAsync(int id, string name, string email, string role, string? newPasswordHash)
+        {
+            // Build the SET part of the query dynamically if password is not being changed
+            string setClause = "name = @Name, email = @Email, type = @Type";
+            if (!string.IsNullOrWhiteSpace(newPasswordHash))
+            {
+                setClause += ", password = @PasswordHash";
+            }
+
+            string query = $"UPDATE dbo.Users SET {setClause} WHERE id = @Id;";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    command.Parameters.AddWithValue("@Name", name);
+                    command.Parameters.AddWithValue("@Email", email);
+                    command.Parameters.AddWithValue("@Type", role);
+                    if (!string.IsNullOrWhiteSpace(newPasswordHash))
+                    {
+                        command.Parameters.AddWithValue("@PasswordHash", newPasswordHash);
+                    }
+
+                    await connection.OpenAsync();
+                    int rowsAffected = await command.ExecuteNonQueryAsync();
+                    return rowsAffected > 0;
+                }
+            }
+        }
+
+        public async Task<bool> DeleteAccountAsync(int id)
+        {
+            const string query = "DELETE FROM dbo.Users WHERE id = @Id;";
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    await connection.OpenAsync();
+                    int rowsAffected = await command.ExecuteNonQueryAsync();
+                    return rowsAffected > 0;
+                }
+            }
+        }
+
+        public async Task<Account?> GetAccountByEmailAsync(string email)
+        {
+            // ... (Similar to your existing GetAccountByEmail, but async and returns Account or null)
+            // Ensure you instantiate the correct derived type (Admin, Chef, User) based on the 'type' column.
+            const string query = "SELECT id, name, email, password, type FROM dbo.Users WHERE email = @Email;";
+            Account account = null;
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Email", email);
+                    await connection.OpenAsync();
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            int id = reader.GetInt32(reader.GetOrdinal("id"));
+                            string name = reader.GetString(reader.GetOrdinal("name"));
+                            string dbEmail = reader.GetString(reader.GetOrdinal("email"));
+                            string passwordHash = reader.GetString(reader.GetOrdinal("password"));
+                            string role = reader.GetString(reader.GetOrdinal("type"));
+                            switch (role.ToLowerInvariant()) { /* ... instantiate Admin/Chef/User ... */ }
+                        }
+                    }
+                }
+            }
+            return account;
+        }
+
+        public async Task<int> CreateAccountAsync(Account account)
+        {
+            const string query = @"
+        INSERT INTO dbo.Users (name, email, password, type) 
+        OUTPUT INSERTED.id 
+        VALUES (@Name, @Email, @PasswordHash, @Type);";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Name", account.Name);
+                    command.Parameters.AddWithValue("@Email", account.Email);
+                    command.Parameters.AddWithValue("@PasswordHash", account.PasswordHash);
+                    command.Parameters.AddWithValue("@Type", account.Role);
+
+                    await connection.OpenAsync();
+                    var newId = await command.ExecuteScalarAsync();
+                    return newId != null ? Convert.ToInt32(newId) : 0;
+                }
+            }
+        }
+        public async Task<List<Account>> GetAllAccountsAsync()
+        {
+            var accounts = new List<Account>();
+            const string query = "SELECT id, name, email, password, type FROM dbo.Users ORDER BY name;"; // 'password' is PasswordHash
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(query, connection))
+                {
+                    await connection.OpenAsync();
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            int id = reader.GetInt32(reader.GetOrdinal("id"));
+                            string name = reader.GetString(reader.GetOrdinal("name"));
+                            string email = reader.GetString(reader.GetOrdinal("email"));
+                            string passwordHash = reader.GetString(reader.GetOrdinal("password")); // This is the HASH
+                            string role = reader.GetString(reader.GetOrdinal("type"));
+
+                            // Instantiate the correct derived type based on role
+                            Account acc;
+                            switch (role.ToLowerInvariant())
+                            {
+                                case "admin":
+                                    acc = new Admin(id, name, email, passwordHash);
+                                    break;
+                                case "chef":
+                                    acc = new Chef(id, name, email, passwordHash);
+                                    break;
+                                case "user":
+                                default: // Default to User if role is unknown or different
+                                    acc = new User(id, name, email, passwordHash);
+                                    break;
+                            }
+                            accounts.Add(acc);
+                        }
+                    }
+                }
+            }
+            return accounts;
+        }
 
         public bool AddAccount(Account newAccount, string hashedPassword)
         {
