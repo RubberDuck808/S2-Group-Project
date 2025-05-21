@@ -108,7 +108,157 @@
         // VERY IMPORTANT PREVENT FUNCTION SO IT DOENST RELOAD THE PAGE
         function test(e) {
             e.preventDefault();
-            console.log("test");
+            const button = e.target;
+            const card = button.closest('.order-card');
+            const currentStatus = card.dataset.status;
+
+            // Toggle status
+            const newStatus = currentStatus === 'pending' ? 'preparing' :
+                             currentStatus === 'preparing' ? 'completed' :
+                             currentStatus === 'completed' ? 'served' :
+                             'pending';
+
+            // Update UI
+            card.dataset.status = newStatus;
+            card.className = `order-card status-${newStatus}`;
+
+            // Update button text
+            button.textContent = newStatus === 'pending' ? 'Start Preparing' :
+                                newStatus === 'preparing' ? 'Complete Order' :
+                                newStatus === 'completed' ? 'Serve' :
+                                'Completed';
+
+            // Update status indicator
+            const statusIndicator = card.querySelector('.status-indicator');
+            if (statusIndicator) {
+                statusIndicator.textContent = newStatus;
+            }
+
+            if (newStatus === 'served') {
+                const timerSpan = card.querySelector('.timer');
+                if (timerSpan) {
+                    timerSpan.textContent = "00:00";
+                    timerSpan.style.color = '';
+                }
+                card.classList.remove('blink-red');
+
+                // After 3 seconds, hide the card
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 500);
+                }, 2000);
+            }
+
+
+            // Reset the timer for the new status
+            if (card.timerIntervalId) {
+                clearInterval(card.timerIntervalId);
+                card.timerIntervalId = null;
+            }
+
+            if (newStatus !== 'served') {
+                // For pending/preparing statuses, reset the timer with current time as new start time
+                card.dataset.receivedTime = new Date().toISOString();
+                startTimerForCard(card);
+            } else {
+                // For completed status, just show "Done"
+                const timerSpan = card.querySelector('.timer');
+                if (timerSpan) {
+                    timerSpan.textContent = "00:00";
+                    timerSpan.style.color = '';
+                }
+                card.classList.remove('blink-red');
+            }
+            sortOrderCards();
+
+            console.log(`Status changed to ${newStatus} for order ${card.dataset.orderId}`);
+        }
+
+        // Modified startTimerForCard to use the current time for new statuses
+        function startTimerForCard(cardElement) {
+            const timerSpan = cardElement.querySelector('.timer');
+            const receivedTimeStr = cardElement.dataset.receivedTime;
+            const status = cardElement.dataset.status;
+
+            if (!timerSpan || !receivedTimeStr) {
+                console.warn("Timer elements missing for order:", cardElement.dataset.orderId);
+                return;
+            }
+
+            const receivedDate = new Date(receivedTimeStr);
+            const now = new Date();
+
+            // Set different thresholds based on status
+            let warningThreshold, baseDuration;
+
+            if (status === 'pending') {
+                baseDuration = 0.5 * 60 * 1000; // 0.5 minutes for pending
+                warningThreshold = 0.25 * 60 * 1000; // 0.25 minutes warning
+            } else if (status === 'preparing') {
+                baseDuration = 0.5 * 60 * 1000; // 1 minute for preparing
+                warningThreshold = 0.25 * 60 * 1000; // 0.5 minutes warning
+            } else if (status === 'completed') {
+                baseDuration = 0.5 * 60 * 1000; // 1 minute for preparing
+                warningThreshold = 0.25 * 60 * 1000; // 0.5 minutes warning
+
+            } else {
+                // completed or unknown status
+                timerSpan.textContent = "00:00";
+                return;
+            }
+
+            const deadline = new Date(receivedDate.getTime() + baseDuration + warningThreshold);
+
+            function updateDisplay() {
+                if (!document.body.contains(cardElement)) {
+                    clearInterval(cardElement.timerIntervalId);
+                    return;
+                }
+
+                const now = new Date();
+                let diff = deadline - now;
+                let isWarningPhase = diff < warningThreshold && diff > 0;
+                let isOverdue = diff <= 0;
+
+                // Calculate absolute time difference
+                diff = Math.abs(diff);
+                const minutes = Math.floor(diff / 60000);
+                const seconds = Math.floor((diff % 60000) / 1000);
+
+                // Format display
+                let displayText;
+                if (isOverdue) {
+                    displayText = `-${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                } else if (isWarningPhase) {
+                    displayText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                } else {
+                    displayText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+                timerSpan.textContent = displayText;
+
+                // Visual feedback
+                if (isOverdue) {
+                    timerSpan.style.color = 'red';
+                    cardElement.classList.add('blink-red');
+                }
+                else if (isWarningPhase) {
+                    timerSpan.style.color = 'orange';
+                    cardElement.classList.remove('blink-red');
+                }
+                else {
+                    timerSpan.style.color = '';
+                    cardElement.classList.remove('blink-red');
+                }
+            }
+
+            // Clear any existing timer
+            if (cardElement.timerIntervalId) clearInterval(cardElement.timerIntervalId);
+
+            // Start new timer
+            updateDisplay();
+            cardElement.timerIntervalId = setInterval(updateDisplay, 1000);
         }
 
         function createOrderCardHtml(orderId, tableNumber, items, receivedTimeIso, status) {
@@ -142,11 +292,7 @@
             return `
                 <div class="order-card status-${currentStatus}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}" data-status="${currentStatus}">
                     <div class="order-header">
-<<<<<<< HEAD
                         <h3>#${clientSideDisplayCounter} Table: ${tableNumber}</h3>
-=======
-                        <h3>#${clientSideDisplayCounter} Table: ${tableId}</h3>
->>>>>>> 4f3cf969cddec0d35b092d9d8c538c1c5283d60d
                         <span class="timer">00:00</span>
                         <span class="status-indicator">${currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1)}</span>
                     </div>
@@ -183,88 +329,43 @@
 
         // 4. Start Timer for Card
         // (Simplified count-up timer, can be expanded with "DESIGN"s countdown/blinking if needed)
-        function startTimerForCard(cardElement) {
-            const timerSpan = cardElement.querySelector('.timer');
-            const receivedTimeStr = cardElement.dataset.receivedTime;
-
-            if (!timerSpan || !receivedTimeStr) {
-                if (timerSpan) timerSpan.textContent = "--:--";
-                return;
-            }
-            if (cardElement.dataset.status === 'completed') {
-                if (timerSpan) timerSpan.textContent = "Done";
-                cardElement.classList.remove('blink-red'); // Ensure blink is removed
-                return;
-            }
-
-            const receivedDate = new Date(receivedTimeStr);
-
-            function updateDisplay() {
-                // Stop if card is removed from DOM or completed
-                if (!document.body.contains(cardElement) || cardElement.dataset.status === 'completed') {
-                    clearInterval(cardElement.timerIntervalId);
-                    if (cardElement.dataset.status === 'completed' && timerSpan) {
-                        timerSpan.textContent = "Done";
-                    }
-                    cardElement.classList.remove('blink-red');
-                    return;
-                }
-
-                const now = new Date();
-                const diffSeconds = Math.floor((now - receivedDate) / 1000);
-                const minutes = Math.floor(diffSeconds / 60);
-                const seconds = diffSeconds % 60;
-                timerSpan.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-                // Example Blinking logic (e.g., after 5 minutes and not completed)
-                const overdueMinutesThreshold = 5; // minutes
-                if (diffSeconds > overdueMinutesThreshold * 60 && cardElement.dataset.status !== 'completed') {
-                    cardElement.classList.add('blink-red');
-                } else {
-                    cardElement.classList.remove('blink-red');
-                }
-            }
-
-            if (cardElement.timerIntervalId) clearInterval(cardElement.timerIntervalId);
-            updateDisplay(); // Initial call
-            cardElement.timerIntervalId = setInterval(updateDisplay, 1000);
-        }
+        
 
         // 5. Button Click Handler (Invokes server methods)
-        function handleOrderStatusChange(orderId) {
-            const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
-            if (!card) {
-                console.error(`Card not found for orderId: ${orderId} in handleOrderStatusChange`);
-                return;
-            }
-            const currentStatus = card.dataset.status?.toLowerCase();
-            const button = card.querySelector('.complete-btn');
+        // function handleOrderStatusChange(orderId) {
+        //     const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
+        //     if (!card) {
+        //         console.error(`Card not found for orderId: ${orderId} in handleOrderStatusChange`);
+        //         return;
+        //     }
+        //     const currentStatus = card.dataset.status?.toLowerCase();
+        //     const button = card.querySelector('.complete-btn');
 
-            if (button) button.disabled = true; // Disable button immediately to prevent double clicks
+        //     if (button) button.disabled = true; Disable button immediately to prevent double clicks
 
-            let actionPromise;
-            if (currentStatus === 'pending') {
-                console.log(`Client: Requesting server to mark order ${orderId} as 'Preparing'.`);
-                actionPromise = connection.invoke("MarkOrderAsPreparing", orderId);
-            } else if (currentStatus === 'preparing') {
-                console.log(`Client: Requesting server to complete order ${orderId}.`);
-                actionPromise = connection.invoke("CompleteOrderOnServer", orderId);
-            } else if (currentStatus === 'completed') {
-                console.log(`Client: Order ${orderId} is already completed. No action taken by button.`);
-                // Button remains disabled (already set if status is completed)
-                return;
-            } else {
-                console.warn(`Client: Unknown status '${currentStatus}' for order ${orderId} or no action defined. Button re-enabled.`);
-                if (button) button.disabled = false;
-                return;
-            }
+        //     let actionPromise;
+        //     if (currentStatus === 'pending') {
+        //         console.log(`Client: Requesting server to mark order ${orderId} as 'Preparing'.`);
+        //         actionPromise = connection.invoke("MarkOrderAsPreparing", orderId);
+        //     } else if (currentStatus === 'preparing') {
+        //         console.log(`Client: Requesting server to complete order ${orderId}.`);
+        //         actionPromise = connection.invoke("CompleteOrderOnServer", orderId);
+        //     } else if (currentStatus === 'completed') {
+        //         console.log(`Client: Order ${orderId} is already completed. No action taken by button.`);
+        //         Button remains disabled (already set if status is completed)
+        //         return;
+        //     } else {
+        //         console.warn(`Client: Unknown status '${currentStatus}' for order ${orderId} or no action defined. Button re-enabled.`);
+        //         if (button) button.disabled = false;
+        //         return;
+        //     }
 
-            actionPromise
-                .catch(err => {
-                    console.error(`Client: Error invoking server action for order ${orderId} (status: ${currentStatus}):`, err.toString());
-                    if (button && currentStatus !== 'completed') button.disabled = false; // Re-enable button on error, unless it was already completed
-                });
-        }
+        //     actionPromise
+        //         .catch(err => {
+        //             console.error(`Client: Error invoking server action for order ${orderId} (status: ${currentStatus}):`, err.toString());
+        //             if (button && currentStatus !== 'completed') button.disabled = false; Re-enable button on error, unless it was already completed
+        //         });
+        // }
 
         // 6. SignalR Event Handlers
         connection.on("ReceiveOrder", (orderId, tableId, items, receivedTimeIso, status) => {
@@ -301,86 +402,97 @@
             }
         });
 
-        connection.on("OrderUpdateStatus", (orderId, newStatus) => {
-            console.log(`SignalR: Order ${orderId} status updated to ${newStatus}.`);
-            const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
-            if (card) {
-                const newStatusLower = newStatus.toLowerCase();
-                card.dataset.status = newStatusLower;
+        // connection.on("OrderUpdateStatus", (orderId, newStatus) => {
+        //     console.log(`SignalR: Order ${orderId} status updated to ${newStatus}.`);
+        //     const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
+        //     if (card) {
+        //         const newStatusLower = newStatus.toLowerCase();
+        //         card.dataset.status = newStatusLower;
 
-                card.className = `order-card status-${newStatusLower}`; // Resets other status classes
+        //         card.className = `order-card status-${newStatusLower}`; Resets other status classes
 
-                const statusIndicator = card.querySelector('.status-indicator');
-                if (statusIndicator) statusIndicator.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+        //         const statusIndicator = card.querySelector('.status-indicator');
+        //         if (statusIndicator) statusIndicator.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
 
-                const completeButton = card.querySelector('.complete-btn');
-                if (completeButton) {
-                    completeButton.disabled = false; // Re-enable button by default
-                    completeButton.style.backgroundColor = ""; // Reset style
+        //         const completeButton = card.querySelector('.complete-btn');
+        //         if (completeButton) {
+        //             completeButton.disabled = false; Re-enable button by default
+        //             completeButton.style.backgroundColor = ""; Reset style
 
-                    if (newStatusLower === 'pending') {
-                        completeButton.textContent = 'Start Preparing';
-                    } else if (newStatusLower === 'preparing') {
-                        completeButton.textContent = 'Complete Order';
-                    } else if (newStatusLower === 'completed') { // This case should ideally be covered by OrderWasCompleted
-                        completeButton.textContent = 'Completed';
-                        completeButton.disabled = true;
-                        completeButton.style.backgroundColor = "grey";
-                    }
-                }
+        //             if (newStatusLower === 'pending') {
+        //                 completeButton.textContent = 'Start Preparing';
+        //             } else if (newStatusLower === 'preparing') {
+        //                 completeButton.textContent = 'Complete Order';
+        //             } else if (newStatusLower === 'completed') { This case should ideally be covered by OrderWasCompleted
+        //                 completeButton.textContent = 'Completed';
+        //                 completeButton.disabled = true;
+        //                 completeButton.style.backgroundColor = "grey";
+        //             }
+        //         }
 
-                // Timer handling based on new status
-                if (newStatusLower === 'completed') {
-                    if (card.timerIntervalId) clearInterval(card.timerIntervalId);
-                    const timerSpan = card.querySelector('.timer');
-                    if (timerSpan) timerSpan.textContent = "Done";
-                    card.classList.remove('blink-red');
-                } else {
-                    // If timer needs to be reset for 'preparing' (e.g., for a new countdown phase)
-                    // or restarted if it wasn't running.
-                    // For simple count-up, ensure it's running if not completed.
-                    if (!card.timerIntervalId) {
-                        startTimerForCard(card); // Will only start if not already completed
-                    }
-                }
-                sortOrderCards();
-            } else {
-                console.warn(`SignalR: Card for order ${orderId} (status update to ${newStatus}) not found.`);
-            }
-        });
+        //         Timer handling based on new status
+        //         if (newStatusLower === 'completed') {
+        //             if (card.timerIntervalId) clearInterval(card.timerIntervalId);
+        //             const timerSpan = card.querySelector('.timer');
+        //             if (timerSpan) timerSpan.textContent = "Done";
+        //             card.classList.remove('blink-red');
+        //         } else {
+        //             If timer needs to be reset for 'preparing' (e.g., for a new countdown phase)
+        //             or restarted if it wasn't running.
+        //             For simple count-up, ensure it's running if not completed.
+        //             if (!card.timerIntervalId) {
+        //                 startTimerForCard(card); Will only start if not already completed
+        //             }
+        //         }
+        //         sortOrderCards();
+        //     } else {
+        //         console.warn(`SignalR: Card for order ${orderId} (status update to ${newStatus}) not found.`);
+        //     }
+        // });
 
         // 7. Sort Order Cards
-        function sortOrderCards() {
+                function sortOrderCards() {
             if (!ordersContainer) return;
-            const cards = Array.from(ordersContainer.querySelectorAll(".order-card"));
 
-            const statusPriority = {
-                preparing: 0, // Highest priority
-                pending: 1,   // Next
-                completed: 2, // Lowest among active (or could be filtered out if you hide completed cards)
-                unknown: 3
-            };
+            const now = new Date();
+            const cards = Array.from(ordersContainer.querySelectorAll(".order-card"))
+                .filter(card => card.style.display !== 'none');
 
             cards.sort((a, b) => {
-                const statusA = a.dataset.status?.toLowerCase() || "unknown";
-                const statusB = b.dataset.status?.toLowerCase() || "unknown";
+                const getSortScore = (card) => {
+                    const status = card.dataset.status?.toLowerCase() || "unknown";
+                    const receivedTime = new Date(card.dataset.receivedTime);
+                    const elapsed = now - receivedTime;
+
+                    const baseThreshold = 0.5 * 60 * 1000 + 0.25 * 60 * 1000; // 0.75 minutes
+
+                    switch (status) {
+                        case 'served': return 0;
+                        case 'completed': return 1;
+                        case 'preparing': return 2;
+                        case 'pending':
+                            return elapsed > baseThreshold ? 1.5 : 3;
+                        default: return 4;
+                    }
+                };
+
+                const scoreA = getSortScore(a);
+                const scoreB = getSortScore(b);
+
+                if (scoreA !== scoreB) {
+                    return scoreA - scoreB;
+                }
+
+                // Tie-breaker: older first
                 const timeA = new Date(a.dataset.receivedTime);
                 const timeB = new Date(b.dataset.receivedTime);
-
-                const priorityA = statusPriority[statusA] ?? statusPriority.unknown;
-                const priorityB = statusPriority[statusB] ?? statusPriority.unknown;
-
-                if (priorityA !== priorityB) {
-                    return priorityA - priorityB;
-                }
-                return timeA - timeB; // Oldest first within the same status priority
+                return timeA - timeB;
             });
 
-            // Clear and re-append in sorted order
-            ordersContainer.innerHTML = ""; // Simplest way if only cards are direct children
+            ordersContainer.innerHTML = "";
             cards.forEach(card => ordersContainer.appendChild(card));
-            // ensureNoOrdersMessageVisibility();
         }
+
 
         // 8. Start SignalR Connection and Connection Management
         async function startSignalRConnection() {

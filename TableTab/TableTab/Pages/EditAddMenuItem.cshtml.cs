@@ -6,7 +6,7 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using TableTab.Services;    
+using TableTab.Services;
 using TableTab.ViewModels;
 using Models.MenuItem_Models;
 using Microsoft.AspNetCore.Authorization;
@@ -52,9 +52,6 @@ namespace TableTab.Pages
         public string? CurrentEditImageUrl { get; private set; }
         public string ActiveTab { get; private set; } = "add"; // Default active tab
 
-
-        public List<EditMenuItemViewModel> AllMenuItems { get; private set; } = new();
-
         public static string[] AvailableAllergens { get; } = new[]
         {
             "Milk", "Eggs", "Fish", "Peanuts", "Wheat", "Soybeans"
@@ -74,16 +71,14 @@ namespace TableTab.Pages
             CategoriesSelectList = new SelectList(categoriesData, "Id", "Name", currentSelectedCategoryId);
         }
         // --- OnGet: Load initial data ---
-   
-           public async Task OnGetAsync(string? targetTab)
+
+        public async Task OnGetAsync(string? targetTab)
         {
             ActiveTab = targetTab ?? (SelectedItemId.HasValue ? "edit" : "add");
 
             // Pass AddModel.CategoryId or EditModel.CategoryId if they exist and you want to pre-select
             await PopulateSelectListsAsync(AddModel?.MenuId, null, AddModel?.CategoryId); // For Add tab
                                                                                           // For Edit tab, you'd pass EditModel.CategoryId if loading an item
-
-            AllMenuItems = await _menuItemService.GetMenuItemsAsync();
 
             if (ActiveTab == "edit" && SelectedItemId.HasValue) // Simplified condition
             {
@@ -163,11 +158,11 @@ namespace TableTab.Pages
         public async Task<IActionResult> OnPostEditAsync()
         {
             ActiveTab = "edit";
-            
-                await PopulateSelectListsAsync(EditModel.MenuId, EditModel.Id);
-                if (string.IsNullOrEmpty(CurrentEditImageUrl) && EditModel.Id > 0)
-                    CurrentEditImageUrl = await _menuItemService.GetMenuItemImageUrlAsync(EditModel.Id);
-            
+
+            await PopulateSelectListsAsync(EditModel.MenuId, EditModel.Id);
+            if (string.IsNullOrEmpty(CurrentEditImageUrl) && EditModel.Id > 0)
+                CurrentEditImageUrl = await _menuItemService.GetMenuItemImageUrlAsync(EditModel.Id);
+
 
             string? newRelativeImagePath = null;
             if (EditUploadedImage != null && EditUploadedImage.Length > 0)

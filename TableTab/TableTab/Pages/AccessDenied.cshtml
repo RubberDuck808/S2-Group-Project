@@ -1,0 +1,67 @@
+﻿@page
+@model TableTab.Pages.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="accessdenied-wrapper">
+    <div class="accessdenied-message">
+        <h1>Access Denied</h1>
+        <p>You are not authorized to view this page.</p>
+        <a href="/" class="accessdenied-link">Go back to Home</a>
+    </div>
+</div>
+
+<style>
+    .accessdenied-wrapper {
+        min-height: 60vh;
+        background-color: #F7EBE8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 30px;
+        text-align: center;
+    }
+
+    .accessdenied-message {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        padding: 40px 30px;
+        max-width: 500px;
+        width: 100%;
+    }
+
+        .accessdenied-message h1 {
+            color: #9C2D2F;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .accessdenied-message p {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+    .accessdenied-link {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #ab844b;
+        color: white !important;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        pointer-events: auto;
+    }
+
+        .accessdenied-link:hover,
+        .accessdenied-link:visited,
+        .accessdenied-link:focus,
+        .accessdenied-link:active {
+            color: white !important;
+            background-color: #ab844b; 
+            text-decoration: none;
+        }
+
+</style>
