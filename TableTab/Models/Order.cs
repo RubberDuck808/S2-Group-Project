@@ -40,5 +40,14 @@ namespace TableTab.Models
         {
             Items.Add(item);
         }
+
+        public void RemoveItem(int itemId)
+        {
+            var itemToRemove = Items.Find(item => item.Id == itemId);
+            if (itemToRemove != null)
+            {
+                Items.Remove(itemToRemove);
+            }
+        }
     }
 }

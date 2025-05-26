@@ -14,6 +14,7 @@ using Interfaces;
 using TableTab.Interfaces;
 using Stripe;
 using Stripe.Checkout;
+using MSSQL;
 
 namespace TableTab.Pages
 {
@@ -27,14 +28,17 @@ namespace TableTab.Pages
         private readonly DBHelper _dbHelper;
         private readonly IHubContext<OrderHubService> _hubContext;
         private readonly IPaymentService _paymentService;
+        private readonly IngredientManipulationQueries _ingredientManipulator;
 
-        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, IPaymentService paymentService)
+        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, 
+            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator)
         {
             _logger = logger;
             _orderHub = orderService;
             _dbHelper = dbHelper;
             _hubContext = hubContext;
             _paymentService = paymentService;
+            _ingredientManipulator = ingredientManipulator;
         }
 
         // This property will hold the items for display in the view
@@ -69,8 +73,6 @@ namespace TableTab.Pages
             {
 
                 _logger.LogInformation($"Total: {Total} eur");
-
-                // Handle TableNumber if needed (fetch via qr or pass as parameter)
             }
 
             TableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
@@ -94,7 +96,6 @@ namespace TableTab.Pages
             HttpContext.Session.Remove(BasketSessionKey);
             _logger.LogInformation("Basket cleared for session after placing order.");
             CurrentTable = await _dbHelper.GetTableByQrCodeAsync(IndexModel.Qr);
-            // Create the Order object based on the items from the session order
             var order = new Order
             {
                 Id = Guid.NewGuid(),
@@ -103,6 +104,11 @@ namespace TableTab.Pages
                 Status = Status.PENDING,
                 OrderDate = DateTime.Now
             };
+
+            foreach (var item in order.Items)
+            {
+                _ingredientManipulator.DeductIngredientsForItem(item.Id);
+            }
 
             // Send the order to the kitchen via SignalR
             await _orderHub.SendOrderToKitchen(_hubContext, order); // Added await
@@ -118,6 +124,19 @@ namespace TableTab.Pages
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
             return RedirectToPage(new { qr });
         }
+
+        public IActionResult OnPostRemoveItem(int id)
+        {
+            var basket = HttpContext.Session.Get<Order>(BasketSessionKey);
+            if (basket != null)
+            {
+                basket.RemoveItem(id);
+                HttpContext.Session.Set(BasketSessionKey, basket);
+            }
+
+            return RedirectToPage(); // Reload page after removal
+        }
+
 
         public async Task<IActionResult> OnPostCompletePayment([FromQuery] string? qr)
         {

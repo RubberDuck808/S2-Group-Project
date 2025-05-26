@@ -26,6 +26,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<TableTab.Interfaces.IPaymentService, StripePaymentService>();
 builder.Services.AddScoped<RestaurantDB>();
 builder.Services.AddScoped<IngredientService>();
+builder.Services.AddScoped<MSSQL.IngredientManipulationQueries>();
 // *** 1. Configure Session State Services ***
 // Add a distributed cache service to store session data.
 // AddDistributedMemoryCache is the simplest option for single-server apps.
@@ -41,7 +42,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.LoginPath = "/Login"; 
         options.LogoutPath = "/Logout"; 
         options.AccessDeniedPath = "/AccessDenied"; 
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(60); 
+        options.ExpireTimeSpan = TimeSpan.FromDays(1); 
         options.SlidingExpiration = true;
     });
 
