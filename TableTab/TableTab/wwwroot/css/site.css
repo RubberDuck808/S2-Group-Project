@@ -897,5 +897,60 @@ select {
     }
 
 
+/* Side Menu Styles */
+.side-menu {
+    width: 280px;
+    background: white;
+    position: fixed;
+    top: 0;
+    left: -280px;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
 
+    .side-menu.active {
+        left: 0;
+    }
+
+.side-menu-content {
+    padding: 20px;
+}
+
+.user-profile {
+    padding: 15px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+    .user-profile h5 {
+        margin-bottom: 5px;
+    }
+
+.user-roles {
+    display: flex;
+    gap: 5px;
+}
+
+.section-header {
+    color: #6c757d;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin: 15px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+}
 
