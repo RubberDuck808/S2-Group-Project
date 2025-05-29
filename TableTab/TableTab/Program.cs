@@ -31,6 +31,12 @@ builder.Services.AddScoped<IngredientService>();
 // For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddScoped<TableTab.Services.IngredientService>();
 builder.Services.AddScoped<TableTab.Services.OrderHubService>();
+builder.Services.AddScoped<CategoryItemQueryDb>(provider =>
+{
+    var configuration = provider.GetRequiredService<IConfiguration>();
+    string connectionString = configuration.GetConnectionString("DefaultConnection");
+    return new CategoryItemQueryDb(connectionString);
+});
 
 builder.Services.AddDistributedMemoryCache();
 

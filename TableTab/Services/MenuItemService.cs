@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TableTab.Models;
 using TableTab.ViewModels; // Your ViewModels namespace
 
 namespace TableTab.Services // Or your preferred Services namespace
@@ -21,7 +22,8 @@ namespace TableTab.Services // Or your preferred Services namespace
     {
         public bool Success { get; set; }
         public string? ErrorMessage { get; set; }
-        public string? OldImagePathToPotentiallyDelete { get; set; } // Path of the image that was replaced
+        public string? OldImagePathToPotentiallyDelete { get; set; }
+        public int? UpdatedItemId { get; set; }
     }
 
     // Result object for Delete operation
@@ -41,7 +43,7 @@ namespace TableTab.Services // Or your preferred Services namespace
         {
             _menuDb = menuDb ?? throw new ArgumentNullException(nameof(menuDb));
         }
-        public async Task<IEnumerable<dynamic>> GetCategoriesForSelectListAsync()
+        public async Task<List<Menu>> GetCategoriesForSelectListAsync()
         {
             // Assuming _menuDb has a method to fetch categories
             // This is similar to GetItemsForSelectListAsync or GetMenusForSelectListAsync
@@ -89,58 +91,85 @@ namespace TableTab.Services // Or your preferred Services namespace
 
         public async Task<UpdateItemResult> UpdateMenuItemAsync(EditMenuItemViewModel model, string? newRelativeImagePath)
         {
-            if (model == null) throw new ArgumentNullException(nameof(model));
-
-            // --- Map List<string> Allergies back to boolean flags for DAL ---
-            var allergiesLower = model.Allergies?.Select(a => a.ToLowerInvariant()).ToHashSet() ?? new HashSet<string>();
-            bool milk = allergiesLower.Contains("milk");
-            bool eggs = allergiesLower.Contains("eggs");
-            bool fish = allergiesLower.Contains("fish");
-            bool peanuts = allergiesLower.Contains("peanuts");
-            bool wheat = allergiesLower.Contains("wheat");
-            bool soybeans = allergiesLower.Contains("soybeans");
-            // --- End allergy mapping ---
-
-            string? oldImagePathFromDb = null;
-            bool isNewImageProvided = !string.IsNullOrWhiteSpace(newRelativeImagePath);
-            // Fetch current image path only if ID is valid
-            string? imagePathToSaveInDb = model.Id > 0 ? await _menuDb.GetItemImageUrlAsync(model.Id) : null;
-
-            if (isNewImageProvided)
-            {
-                oldImagePathFromDb = imagePathToSaveInDb;
-                imagePathToSaveInDb = newRelativeImagePath;
-            }
+            if (model == null)
+                throw new ArgumentNullException(nameof(model));
 
             try
             {
-                // Pass the mapped boolean flags to the DAL
-                bool success = await _menuDb.UpdateItemAsync(
-                    id: model.Id, name: model.Name,
-                    description: model.Description, price: model.Price, /*category: model.CategoryId,*/
-                    imageUrl: imagePathToSaveInDb,
-                    availability: model.Availability, calories: model.Calories, proteins: model.Proteins,
-                    carbohydrates: model.Carbohydrates, fats: model.Fats,
-                    milk: milk, eggs: eggs, fish: fish, // Use mapped booleans
-                    peanuts: peanuts, wheat: wheat, soybeans: soybeans // Use mapped booleans
-                );
+                // 1. Ensure allergy dictionary is populated with lowercase keys
+                model.AddAll();
 
-                if (success)
+                // 2. Extract individual allergen values using lowercase keys
+                bool milk = model.Allergies.GetValueOrDefault("milk", false);
+                bool eggs = model.Allergies.GetValueOrDefault("eggs", false);
+                bool fish = model.Allergies.GetValueOrDefault("fish", false);
+                bool peanuts = model.Allergies.GetValueOrDefault("peanuts", false);
+                bool wheat = model.Allergies.GetValueOrDefault("wheat", false);
+                bool soybeans = model.Allergies.GetValueOrDefault("soybeans", false);
+
+                // 3. Handle image path logic
+                string? oldImagePath = null;
+                string? imagePathToUse = null;
+
+                if (model.Id > 0)
                 {
-                    return new UpdateItemResult
+                    imagePathToUse = await _menuDb.GetItemImageUrlAsync(model.Id);
+                    if (!string.IsNullOrWhiteSpace(newRelativeImagePath))
                     {
-                        Success = true,
-                        OldImagePathToPotentiallyDelete = isNewImageProvided ? oldImagePathFromDb : null
-                    };
+                        oldImagePath = imagePathToUse;
+                        imagePathToUse = newRelativeImagePath;
+                    }
                 }
                 else
                 {
-                    return new UpdateItemResult { Success = false, ErrorMessage = "Failed to update the item in the database." };
+                    imagePathToUse = newRelativeImagePath;
                 }
+
+                // 4. Perform the update including MenuId and CategoryId
+                bool success = await _menuDb.UpdateItemAsync(
+                    id: model.Id,
+                    name: model.Name,
+                    description: model.Description,
+                    price: model.Price,
+                    imageUrl: imagePathToUse,
+                    availability: model.Availability,
+                    calories: model.Calories,
+                    proteins: model.Proteins,
+                    carbohydrates: model.Carbohydrates,
+                    fats: model.Fats,
+                    menu: model.MenuId,          // Add this
+                    category: model.CategoryId,  // Add this
+                    milk: milk,
+                    eggs: eggs,
+                    fish: fish,
+                    peanuts: peanuts,
+                    wheat: wheat,
+                    soybeans: soybeans
+                );
+
+                if (!success)
+                {
+                    return new UpdateItemResult
+                    {
+                        Success = false,
+                        ErrorMessage = "Failed to update the item in database."
+                    };
+                }
+
+                return new UpdateItemResult
+                {
+                    Success = true,
+                    OldImagePathToPotentiallyDelete = oldImagePath,
+                    UpdatedItemId = model.Id
+                };
             }
             catch (Exception ex)
             {
-                return new UpdateItemResult { Success = false, ErrorMessage = $"An unexpected error occurred while updating the item: {ex.Message}" };
+                return new UpdateItemResult
+                {
+                    Success = false,
+                    ErrorMessage = $"An error occurred while updating the item: {ex.Message}"
+                };
             }
         }
 
@@ -184,7 +213,7 @@ namespace TableTab.Services // Or your preferred Services namespace
                 if (itemFromDb.Peanuts) selectedAllergens.Add("Peanuts");
                 if (itemFromDb.Wheat) selectedAllergens.Add("Wheat");
                 if (itemFromDb.Soybeans) selectedAllergens.Add("Soybeans");
-                itemFromDb.Allergies = selectedAllergens; // Assign to the new property
+                //itemFromDb.Allergies = selectedAllergens; // Assign to the new property
                 // --- End allergy list population ---
             }
             return itemFromDb;
@@ -202,7 +231,7 @@ namespace TableTab.Services // Or your preferred Services namespace
             return await _menuDb.GetItemsForSelectListAsync();
         }
 
-        public async Task<IEnumerable<dynamic>> GetMenusForSelectListAsync()
+        public async Task<List<Menu>> GetMenusForSelectListAsync()
         {
             return await _menuDb.GetMenusForSelectListAsync();
         }
