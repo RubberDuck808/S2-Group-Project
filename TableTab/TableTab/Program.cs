@@ -39,6 +39,8 @@ builder.Services.AddScoped<CategoryItemQueryDb>(provider =>
     string connectionString = configuration.GetConnectionString("DefaultConnection");
     return new CategoryItemQueryDb(connectionString);
 });
+builder.Services.AddScoped<CategoriesServices>();
+
 
 builder.Services.AddDistributedMemoryCache();
 
