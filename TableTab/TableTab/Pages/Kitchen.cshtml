@@ -60,7 +60,7 @@
 
         //
 
-        function addOrderToDisplay(originalServerOrderId, tableId, items, receivedTimeIso, status) {
+        function addOrderToDisplay(originalServerOrderId, tableNumber, tableId, items, receivedTimeIso, status) {
             // ... (check if ordersContainer exists, check for duplicate card using originalServerOrderId) ...
 
             clientSideDisplayCounter++; // Increment for the new card
@@ -287,7 +287,7 @@
             }
             // Add other statuses if needed (e.g., 'done' for a "Serve" button)
 
-            clientSideDisplayCounter++; // Assuming clientSideDisplayCounter is defined globally or in a higher scope
+            clientSideDisplayCounter++; 
 
             return `
                 <div class="order-card status-${currentStatus}" data-order-id="${orderId}" data-received-time="${receivedTimeIso}" data-status="${currentStatus}">

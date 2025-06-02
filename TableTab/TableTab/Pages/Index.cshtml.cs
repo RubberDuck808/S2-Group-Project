@@ -17,15 +17,17 @@ namespace TableTab.Pages
     public class IndexModel : PageModel
     {
         private readonly DBHelper _dbHelper;
+        private readonly IngredientManipulationQueries _IngredientManipulator;
         private readonly RestaurantService _serviceRestaurant;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
 
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB)
+        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB, IngredientManipulationQueries ingridientManipulator)
         {
             _dbHelper = dbHelper;
             _serviceRestaurant = restaurantDB;
             _logger = logger;
+            _IngredientManipulator = ingridientManipulator;
         }
 
         [BindProperty]
@@ -34,7 +36,7 @@ namespace TableTab.Pages
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
         public string? CurrentQrCode { get; private set; }
-        public int BasketItemCount { get; private set; } // This is the property
+        public int BasketItemCount { get; private set; } 
 
         static public string Qr {  get; set; }
 
@@ -95,22 +97,28 @@ namespace TableTab.Pages
             }
         }
 
-
-        // --- OnPostAddToOrder ---
         public IActionResult OnPostAddToOrder(int itemId, string itemName, double itemPrice, int itemQuantity, string qr)
         {
-            // 1. Get the current basket (Order object) from Session
+            itemQuantity = 1;
             Order currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey) ?? new Order();
 
-            // 2. Add the new item to the Order's Items list
-            currentBasket.AddItem(new Item(itemId, itemName, itemPrice));
-            _logger.LogInformation("Added item '{ItemName}' to session basket. New count: {Count}", itemName, currentBasket.Items.Count);
+            if (_IngredientManipulator.AreIngredientsInStockForItem(itemId))
+            {
+                for (int i = 0; i < itemQuantity; i++)
+                {
+                    currentBasket.AddItem(new Item(itemId, itemName, itemPrice));
+                }
 
-            // 3. Save the updated Order object back to Session
-            HttpContext.Session.Set(BasketSessionKey, currentBasket);
+                _logger.LogInformation("Added {Quantity}x item '{ItemName}' to basket. Total items now: {Count}", itemQuantity, itemName, currentBasket.Items.Count);
+                HttpContext.Session.Set(BasketSessionKey, currentBasket);
 
-            // 4. Redirect back to the Index page for the *same QR code*
-            return RedirectToPage("./Index", new { qr });
+                return RedirectToPage("./Index", new { qr });
+            }
+            else
+            {
+                TempData["ErrorMessage"] = $"Sorry, not enough ingredients in stock for '{itemName}'!";
+                return RedirectToPage("./Index", new { qr });
+            }
         }
 
         public async Task<IActionResult> OnPostAsync()

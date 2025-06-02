@@ -69,23 +69,19 @@ namespace TableTab.Pages
                 // 1. Create Claims for the authenticated user
                 var claims = new List<Claim>
                 {
-                    new Claim(ClaimTypes.Name, authenticatedAccount.Name ?? authenticatedAccount.Email), // User's display name or email
+                    new Claim(ClaimTypes.Name, authenticatedAccount.Name ?? authenticatedAccount.Email),
                     new Claim(ClaimTypes.Email, authenticatedAccount.Email),
-                    new Claim(ClaimTypes.Role, authenticatedAccount.Role) // The Role from your Account base class
-                    // Optional: Add User ID as NameIdentifier
-                    // new Claim(ClaimTypes.NameIdentifier, authenticatedAccount.Id.ToString()),
+                    new Claim(ClaimTypes.Role, authenticatedAccount.Role)
                 };
 
-                // 2. Create ClaimsIdentity (specifies authentication type)
                 var claimsIdentity = new ClaimsIdentity(
                     claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
-                // 3. Define AuthenticationProperties (e.g., for "Remember Me")
                 var authProperties = new AuthenticationProperties
                 {
-                    IsPersistent = Input.RememberMe, // Value from the "Remember me" checkbox on the form
-                    // You can set other properties like IssuedUtc or ExpiresUtc if needed
-                    // ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(60), // Example: Cookie expires in 60 minutes
+                    IsPersistent = Input.RememberMe, 
+                    ExpiresUtc = DateTimeOffset.UtcNow.AddDays(30), 
+                    AllowRefresh = true
                 };
 
                 // 4. Sign in the user using ASP.NET Core's authentication system
