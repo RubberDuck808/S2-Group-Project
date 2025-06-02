@@ -7,7 +7,8 @@ using Stripe;
 using Models;
 using MSSQL;
 using TableTab.Services;
-using Microsoft.AspNetCore.Authentication.Cookies; // Needed for TimeSpan
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Services; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +50,8 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
+builder.Services.AddScoped<OrderDB>();
+builder.Services.AddScoped<SaveOrderService>();
 
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 

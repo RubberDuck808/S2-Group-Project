@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TableTab.Models;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using DTO;
 using Helpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using System.Text.Json;
 namespace TableTab.Pages
 {
     [Authorize(Roles = "Admin,Chef")]
@@ -63,7 +65,26 @@ namespace TableTab.Pages
             }
         }
 
+        public async Task<IActionResult> OnPostUpdateOrderStatusToServed([FromBody] OrderStatusUpdateRequest request)
+        {
+            if (request == null)
+            {
+                Console.WriteLine("OnPostUpdateOrderStatusToServed: Request object is null. Model binding failed at a high level.");
+                return BadRequest(new { message = "Request body is empty or not in the expected JSON format." });
+            }
 
+            if (string.IsNullOrEmpty(request.OrderId) || string.IsNullOrEmpty(request.NewStatus))
+            {
+                Console.WriteLine($"OnPostUpdateOrderStatusToServed: Model binding partially failed or data missing. OrderId: '{request.OrderId}', NewStatus: '{request.NewStatus}'");
+                return BadRequest(new { message = "Invalid request data. OrderId and NewStatus are required and cannot be empty." });
+            }
+
+            Console.WriteLine($"Update order status request received for OrderId: {request.OrderId}, NewStatus: {request.NewStatus}");
+
+
+            Console.WriteLine($"Order {request.OrderId} status successfully updated to {request.NewStatus} (simulated save).");
+            return new JsonResult(new { success = true, message = $"Order {request.OrderId} status updated to {request.NewStatus}." });
+        }
         public IActionResult OnPostRemoveItem(int orderId)
         {
             List<List<BasketItemDTO>> baskets = HttpContext.Session.Get<List<List<BasketItemDTO>>>(KitchenSessionKey) ?? new List<List<BasketItemDTO>>();
@@ -86,6 +107,11 @@ namespace TableTab.Pages
                 }
             }*/
             return RedirectToPage("./Kitchen");
+        }
+        public class OrderStatusUpdateRequest
+        {
+            public string OrderId { get; set; }     // string, because you're sending a GUID as a string
+            public string NewStatus { get; set; }
         }
     }
 }
