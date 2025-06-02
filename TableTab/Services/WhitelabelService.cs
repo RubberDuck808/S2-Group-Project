@@ -1,51 +1,66 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using MSSQL;
 using System.Text.Json;
-
+using System.Threading.Tasks;
 
 namespace TableTab.Services
 {
     public class WhitelabelService
     {
-        private const string SessionKey = "WhitelabelSettings";
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly WhitelabelRepository _repository;
+        private readonly ILogger<WhitelabelService> _logger;
 
-        public WhitelabelService(IHttpContextAccessor httpContextAccessor)
+        public WhitelabelService(
+            IHttpContextAccessor httpContextAccessor,
+            WhitelabelRepository repository,
+            ILogger<WhitelabelService> logger)
         {
             _httpContextAccessor = httpContextAccessor;
+            _repository = repository;
+            _logger = logger;
         }
 
-        public WhitelabelSettings GetTheme()
+        public async Task<WhitelabelSettings> GetThemeByRestaurantIdAsync(int restaurantId)
         {
-            var session = _httpContextAccessor.HttpContext?.Session;
-            if (session == null || !session.TryGetValue(SessionKey, out var data))
+            try
             {
-                return new WhitelabelSettings
-                {
-                    PrimaryColor = "#9C2D2F",
-                    //PrimaryHover = "#7e2527",
-                    SecondaryColor = "#ab844b",
-                    //SecondaryHover = "#8f6a36",
-                    //LogoUrl = "/images/logo.svg",
-                    //FaviconUrl = "/favicon.ico"
-                };
+                var dbTheme = await _repository.GetByRestaurantAsync(restaurantId);
+                return dbTheme ?? GetDefaultTheme();
             }
-
-            var json = System.Text.Encoding.UTF8.GetString(data);
-            return JsonSerializer.Deserialize<WhitelabelSettings>(json)!;
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to retrieve theme for restaurant ID {RestaurantId}", restaurantId);
+                return GetDefaultTheme();
+            }
         }
 
-        public void SaveTheme(WhitelabelSettings settings)
+        public async Task SaveThemeAsync(WhitelabelSettings settings)
         {
-            var json = JsonSerializer.Serialize(settings);
-            var bytes = System.Text.Encoding.UTF8.GetBytes(json);
-            _httpContextAccessor.HttpContext?.Session.Set(SessionKey, bytes);
+            try
+            {
+                settings.CreatedAt = DateTime.UtcNow;
+                settings.UpdatedAt = DateTime.UtcNow;
+                settings.IsActive = true;
+
+                await _repository.SaveAsync(settings);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to save theme for restaurant ID {RestaurantId}", settings.RestaurantId);
+            }
+        }
+
+        private WhitelabelSettings GetDefaultTheme()
+        {
+            return new WhitelabelSettings
+            {
+                PrimaryColor = "#9C2D2F",
+                SecondaryColor = "#ab844b",
+                CompanyName = "Default"
+            };
         }
     }
 }

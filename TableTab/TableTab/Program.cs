@@ -56,6 +56,8 @@ builder.Services.AddScoped<ImageFileService>();
 builder.Services.AddScoped<OrderDB>();
 builder.Services.AddScoped<SaveOrderService>();
 builder.Services.AddScoped<WhitelabelService>();
+builder.Services.AddScoped<WhitelabelRepository>();
+
 
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
