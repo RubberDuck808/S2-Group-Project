@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TableTab.Models;
 
 namespace Models.MenuItem_Models
 {
@@ -15,6 +16,7 @@ namespace Models.MenuItem_Models
 
         [Required(ErrorMessage = "Please select a menu.")]
         public int MenuId { get; set; }
+        public List<Menu> Menus{ get; set; } = new List<Menu>();
 
         [Required]
         [StringLength(150)]
@@ -23,6 +25,8 @@ namespace Models.MenuItem_Models
         [StringLength(500)]
         public string? Description { get; set; }
 
+        public string? Image { get; set; } 
+
         [Required]
         [Range(0.01, 10000)]
         [DataType(DataType.Currency)]
@@ -30,7 +34,8 @@ namespace Models.MenuItem_Models
         public decimal Price { get; set; }
 
         [Display(Name = "Category")] // Optional: For a nicer label if not using asp-for's default
-        public int? CategoryId { get; set; } // Or 'int CategoryId' if required
+        public int CategoryId { get; set; }
+        public List<CategoryItem> Categories { get; set; } = new List<CategoryItem>();
 
         [Required]
         public bool Availability { get; set; }
@@ -47,13 +52,27 @@ namespace Models.MenuItem_Models
         [Range(0, 5000)]
         public double? Fats { get; set; }
 
-        public List<string> Allergies { get; set; } = new List<string>();
+        public Dictionary<string, bool> Allergies { get; set; } = new();
+
         // Boolean flags match DB for easier mapping in Edit
-        public bool Milk { get; set; }
-        public bool Eggs { get; set; }
-        public bool Fish { get; set; }
-        public bool Peanuts { get; set; }
-        public bool Wheat { get; set; }
-        public bool Soybeans { get; set; }
+        public bool Milk { get; set; } = false;
+        public bool Eggs { get; set; } = false;
+        public bool Fish { get; set; } = false;
+        public bool Peanuts { get; set; } = false;
+        public bool Wheat { get; set; } = false;
+        public bool Soybeans { get; set; } = false;
+
+        public void AddAll()
+        {
+            Allergies.Clear();
+
+            // Use lowercase keys to match your form naming convention
+            Allergies["milk"] = Milk;
+            Allergies["eggs"] = Eggs;
+            Allergies["fish"] = Fish;
+            Allergies["peanuts"] = Peanuts;
+            Allergies["wheat"] = Wheat;
+            Allergies["soybeans"] = Soybeans;
+        }
     }
 }
