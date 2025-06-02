@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
 using System;
 using Stripe;
+using Services;
 using Models;
 using MSSQL;
 using TableTab.Services;
@@ -27,12 +28,14 @@ builder.Services.AddScoped<TableTab.Interfaces.IPaymentService, StripePaymentSer
 builder.Services.AddScoped<RestaurantDB>();
 builder.Services.AddScoped<IngredientService>();
 builder.Services.AddScoped<MSSQL.IngredientManipulationQueries>();
-// *** 1. Configure Session State Services ***
-// Add a distributed cache service to store session data.
-// AddDistributedMemoryCache is the simplest option for single-server apps.
-// For multi-server or scalable scenarios, consider Redis or SQL Server cache.
 builder.Services.AddScoped<TableTab.Services.IngredientService>();
 builder.Services.AddScoped<TableTab.Services.OrderHubService>();
+builder.Services.AddScoped<CategoryItemQueryDb>(provider =>
+{
+    var configuration = provider.GetRequiredService<IConfiguration>();
+    string connectionString = configuration.GetConnectionString("DefaultConnection");
+    return new CategoryItemQueryDb(connectionString);
+});
 
 builder.Services.AddDistributedMemoryCache();
 
@@ -52,6 +55,7 @@ builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
 builder.Services.AddScoped<OrderDB>();
 builder.Services.AddScoped<SaveOrderService>();
+builder.Services.AddScoped<WhitelabelService>();
 
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
