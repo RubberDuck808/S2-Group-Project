@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http; // Needed for CookieBuilder options
 using System;
 using Stripe;
+using Services;
 using Models;
 using MSSQL;
 using TableTab.Services;
@@ -49,6 +50,8 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<ManageMenuDB>();
 builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddScoped<ImageFileService>();
+builder.Services.AddScoped<WhitelabelService>();
+
 
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
