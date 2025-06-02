@@ -49,7 +49,7 @@ main {
 }
 
 .big-container {
-    background-color: #9C2D2F;
+    background-color: var(--color-main);
     padding: 15px;
     border-radius: 10px;
     color: white;
@@ -103,7 +103,7 @@ main {
     }
 
 .order-button {
-    background-color: #AB844B;
+    background-color: var(--color-secondary);
     color: #FFFFFF;
     border-radius: 20px;
     border: none;
