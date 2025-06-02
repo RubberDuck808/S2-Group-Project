@@ -6,11 +6,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
-using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using Microsoft.AspNetCore.Http; 
 using Helpers;
 using MSSQL;
 using TableTab.Services;
-using Microsoft.AspNetCore.Mvc.Rendering; // <--- ADD THIS using directive for your custom extensions
+using Microsoft.AspNetCore.Mvc.Rendering; 
 
 namespace TableTab.Pages
 {

@@ -17,6 +17,12 @@ namespace TableTab.Models
             Id = id; Restaurant = restaurant; Name = name; Description = description; Items = new List<Item>();
         }
 
+        public Menu(int id, string name)
+        {
+            Id = id;
+            Name = name;
+        }
+
         public void ChangeName(string name)
         { this.Name = name; }
 

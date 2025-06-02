@@ -2,8 +2,8 @@
 {
     public enum Status
     {
-        PENDING,
-        PREPARING,
-        DONE
+        Pending,
+        Preparing,
+        Done
     }
 }

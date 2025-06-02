@@ -35,5 +35,6 @@ namespace TableTab.ViewModels // Or your preferred ViewModels namespace
         public double? Fats { get; set; }
 
         public List<string>? Allergies { get; set; } = new List<string>();
+
     }
 }
