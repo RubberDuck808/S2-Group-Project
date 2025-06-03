@@ -2,43 +2,51 @@ using DTO;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Stripe.Checkout;
-using System;
 
 namespace TableTab.Pages
 {
     public class PaymentSuccessModel : PageModel
     {
-        private readonly IHttpContextAccessor _httpContextAccessor;
-
         public decimal AmountPaid { get; set; }
         public string OrderReference { get; set; }
-        public List<BasketItemDTO> Items { get; set; } = new();
 
-        
-
-        public PaymentSuccessModel(IHttpContextAccessor httpContextAccessor)
-        {
-            _httpContextAccessor = httpContextAccessor;
-        }
+        private const string BasketSessionKey = "Basket";
+        private const string KitchenSessionKey = "KitchenOrder";
+        private const string TableOrdersKey = "TableOrders";
 
         public async Task<IActionResult> OnGetAsync(string session_id)
         {
+            if (string.IsNullOrEmpty(session_id))
+            {
+                return RedirectToPage("/Basket");
+            }
+
             try
             {
                 var service = new SessionService();
                 var session = await service.GetAsync(session_id);
 
-                AmountPaid = session.AmountTotal.Value / 100m;
-                OrderReference = session.Id;
+                if (session.PaymentStatus == "paid")
+                {
+                    AmountPaid = session.AmountTotal.Value / 100m;
+                    OrderReference = session.Id;
 
-                // Clear the basket after successful payment
-                _httpContextAccessor.HttpContext.Session.Remove("Basket");
+                    // ? Just use HttpContext.Session directly
+                    HttpContext.Session.Remove(BasketSessionKey);
+                    HttpContext.Session.Remove(KitchenSessionKey);
+                    HttpContext.Session.Remove(TableOrdersKey);
 
-                return Page();
+                    TempData["OrderSuccess"] = "Payment was successful and your basket has been cleared.";
+                    return Page();
+                }
+
+                TempData["Error"] = "Payment not completed.";
+                return RedirectToPage("/Basket");
             }
-            catch
+            catch (Exception ex)
             {
-                return RedirectToPage();
+                TempData["Error"] = "Could not confirm payment.";
+                return RedirectToPage("/Basket");
             }
         }
     }

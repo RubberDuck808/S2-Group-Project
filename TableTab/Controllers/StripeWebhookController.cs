@@ -1,89 +1,67 @@
-﻿//using System.Text.Json;
-//using System.Web.Http;
-//using DTO;
-//using Stripe;
-//using Stripe.Checkout;
-//using Stripe;
-//using Stripe.Checkout;
-//using Stripe.Events;
-//using Microsoft.AspNetCore.Mvc;
-//using Microsoft.Extensions.Configuration;
-//using Microsoft.Extensions.Logging;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Stripe;
+using Stripe.Checkout;
 
-//namespace TableTab.Controllers
-//{
-//    [Microsoft.AspNetCore.Mvc.Route("webhooks")]
-//    [ApiController]
-//    public class StripeWebhookController : ControllerBase
-//    {
-//        private readonly ILogger<StripeWebhookController> _logger;
-//        private readonly string _webhookSecret;
+namespace TableTab.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class StripeWebhookController : ControllerBase
+    {
+        private const string BasketSessionKey = "Basket";
+        private const string KitchenSessionKey = "KitchenOrder";
+        private const string TableOrdersKey = "TableOrders";
+        private readonly ILogger<StripeWebhookController> _logger;
 
-//        public StripeWebhookController(IConfiguration configuration,
-//                                      ILogger<StripeWebhookController> logger)
-//        {
-//            _webhookSecret = configuration["Stripe:WebhookSecret"];
-//            _logger = logger;
-//        }
+        // Your Stripe webhook secret from Stripe dashboard
+        private const string webhookSecret = "whsec_...";
 
-//        [Microsoft.AspNetCore.Mvc.HttpPost("stripe")]
-//        public async Task<IActionResult> StripeWebhook()
-//        {
-//            var json = await new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+        public StripeWebhookController(ILogger<StripeWebhookController> logger)
+        {
+            _logger = logger;
+        }
 
-//            try
-//            {
-//                var stripeEvent = EventUtility.ConstructEvent(
-//                    json,
-//                    Request.Headers["Stripe-Signature"],
-//                    _webhookSecret
-//                );
+        [HttpPost]
+        public IActionResult Post()
+        {
+            var json = new StreamReader(HttpContext.Request.Body).ReadToEnd();
 
-//                _logger.LogInformation($"Stripe webhook event: {stripeEvent.Type}");
+            Stripe.Event stripeEvent;
 
-//                switch (stripeEvent.Type)
-//                {
-//                    case Stripe.Events.CheckoutSessionCompleted:
-//                        var session = stripeEvent.Data.Object as Session;
-//                        await HandleCheckoutSessionCompleted(session);
-//                        break;
+            try
+            {
+                stripeEvent = EventUtility.ConstructEvent(
+                    json,
+                    Request.Headers["Stripe-Signature"],
+                    webhookSecret
+                );
+            }
+            catch (StripeException e)
+            {
+                _logger.LogError("Stripe webhook error: {Message}", e.Message);
+                return BadRequest();
+            }
 
-//                    case Events.PaymentIntentSucceeded:
-//                        var paymentIntent = stripeEvent.Data.Object as PaymentIntent;
-//                        await HandlePaymentSucceeded(paymentIntent);
-//                        break;
+            if (stripeEvent.Type == Stripe.Events.CheckoutSessionCompleted)
+            {
+                var session = stripeEvent.Data.Object as Stripe.Checkout.Session;
 
-//                        // Add more event types as needed
-//                }
+                _logger.LogInformation($"Payment succeeded for session: {session.Id}");
 
-//                return Ok();
-//            }
-//            catch (StripeException e)
-//            {
-//                _logger.LogError(e, "Stripe webhook error");
-//                return BadRequest();
-//            }
-//        }
+                // TODO: Your logic here when payment succeeded, e.g.
+                // - Update order status in database
+                // - Clear session/order cache
+                HttpContext.Session.Remove(BasketSessionKey);
+                HttpContext.Session.Remove(TableOrdersKey);
+                HttpContext.Session.Remove(KitchenSessionKey);
+            }
+            else
+            {
+                _logger.LogInformation($"Unhandled event type: {stripeEvent.Type}");
+            }
 
-//        private async Task HandleCheckoutSessionCompleted(Session session)
-//        {
-//            // Implement your business logic here:
-//            // - Update order status in database
-//            // - Send confirmation email
-//            // - Clear basket session
-//            _logger.LogInformation($"Payment succeeded for session: {session.Id}");
-
-//            // Example: Access basket items from metadata
-//            if (session.Metadata.TryGetValue("basket_items", out var basketItemsJson))
-//            {
-//                var basketItems = JsonSerializer.Deserialize<List<BasketItemDTO>>(basketItemsJson);
-//                // Process items...
-//            }
-//        }
-
-//        private async Task HandlePaymentSucceeded(PaymentIntent paymentIntent)
-//        {
-//            // Additional payment success handling
-//        }
-//    }
-//}
+            return Ok();
+        }
+    }
+}

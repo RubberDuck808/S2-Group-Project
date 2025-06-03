@@ -8,7 +8,9 @@
 
 <div class="d-flex">
     <main class=" col-lg-10 px-md-4" style="margin-left: 120px;">
-
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h3>Total Revenue: <span id="totalRevenueText">Loading...</span></h3>
+        </div>
         <div style="width: 45%; max-width: 500px; display: block; margin: 20px auto;">
             <canvas id="userRolesChart"></canvas>
         </div>
@@ -33,7 +35,15 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     const chartInstances = {};
-
+    fetch('/ManagerMain?handler=TotalRevenue')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('totalRevenueText').textContent = `€${data.revenue.toFixed(2)}`;
+        })
+        .catch(error => {
+            console.error("Failed to load total revenue:", error);
+            document.getElementById('totalRevenueText').textContent = 'Error';
+        });
     async function loadChart(url, canvasId, type, labelText, colors, yMax = null) {
         try {
             const response = await fetch(url);
