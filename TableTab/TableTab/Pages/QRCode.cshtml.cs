@@ -1,20 +1,22 @@
 // Pages/QRCode.cshtml.cs
+using IronBarCode;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;    
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Configuration;
-using Microsoft.AspNetCore.Hosting;    
+using MSSQL;                       
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Threading.Tasks;
-using IronBarCode;                  
-using MSSQL;                       
-using TableTab.Models;              
-using System;
 using System.IO;                    
 using System.Linq;                  
+using System.Threading.Tasks;
+using TableTab.Models;              
 
 namespace TableTab.Pages 
 {
+    [Authorize(Roles = "Admin")]
     public class QRCodeModel : PageModel
     {
         private readonly QRCodeQueryDB _qrCodeDb;

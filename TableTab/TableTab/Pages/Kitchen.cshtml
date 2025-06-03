@@ -4,7 +4,7 @@
     Layout = null;
     ViewData["Title"] = "Kitchen Display";
 }
-
+@Html.AntiForgeryToken()
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,20 +92,6 @@
             .build();
 
         const ordersContainer = document.getElementById("orders-container");
-        // const noOrdersMessage = document.getElementById("no-orders-message"); // Optional
-
-        // Optional: Function to manage visibility of a "no orders" message
-        // function ensureNoOrdersMessageVisibility() {
-        //     if (!ordersContainer || !noOrdersMessage) return;
-        //     const hasOrderCards = Array.from(ordersContainer.children).some(child => child.classList.contains('order-card'));
-        //     noOrdersMessage.style.display = hasOrderCards ? 'none' : 'block';
-        // }
-
-        // 2. Create Order Card HTML
-        // (Based on "DESIGN", incorporates "notes" from "WEB SOCKETS", button logic driven by status)
-
-
-        // VERY IMPORTANT PREVENT FUNCTION SO IT DOENST RELOAD THE PAGE
         function test(e) {
             e.preventDefault();
             const button = e.target;
@@ -149,6 +135,8 @@
                         card.style.display = 'none';
                     }, 500);
                 }, 2000);
+                console.log(card);
+                updateStatusOnServer(card.dataset.orderId, newStatus);
             }
 
 
@@ -175,6 +163,59 @@
 
             console.log(`Status changed to ${newStatus} for order ${card.dataset.orderId}`);
         }
+
+                async function updateStatusOnServer(orderId, newStatus) {
+            try {
+                const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                const token = tokenInput ? tokenInput.value : null;
+
+                const headers = {
+                    "Content-Type": "application/json"
+                };
+
+                if (token) {
+                    headers["RequestVerificationToken"] = token;
+                } else {
+                    console.warn("Antiforgery token not found on the page. POST request will likely fail with 400.");
+                }
+
+                const response = await fetch("/Kitchen?handler=UpdateOrderStatusToServed", {
+                    method: "POST",
+                    headers: headers,
+                    body: JSON.stringify({ OrderId: orderId, NewStatus: newStatus })
+                });
+
+                if (!response.ok) {
+                    let errorData = { message: `Server responded with ${response.status} ${response.statusText}` };
+                    try {
+                        const serverError = await response.json();
+                        errorData = serverError;
+                    } catch (e) {
+                        const textError = await response.text();
+                        if (textError) errorData.message = textError;
+                    }
+
+                    console.error(`Error updating status: ${response.status}`, errorData);
+
+                    let errorMessageThrown = `Server responded with ${response.status}`;
+                    if (errorData && errorData.message && typeof errorData.message === 'string') {
+                        errorMessageThrown += `: ${errorData.message}`;
+                    } else if (errorData && typeof errorData === 'object' && Object.keys(errorData).length > 0) {
+                        errorMessageThrown += `: ${JSON.stringify(errorData)}`;
+                    } else if (response.statusText) {
+                        errorMessageThrown += `: ${response.statusText}`;
+                    }
+                    throw new Error(errorMessageThrown);
+                }
+
+                const result = await response.json();
+                console.log('Server update successful:', result);
+
+            } catch (error) {
+                console.error('Failed to send status update to server:', error);
+            }
+        }
+
 
         // Modified startTimerForCard to use the current time for new statuses
         function startTimerForCard(cardElement) {
@@ -326,47 +367,6 @@
             sortOrderCards();
             // ensureNoOrdersMessageVisibility();
         }
-
-        // 4. Start Timer for Card
-        // (Simplified count-up timer, can be expanded with "DESIGN"s countdown/blinking if needed)
-        
-
-        // 5. Button Click Handler (Invokes server methods)
-        // function handleOrderStatusChange(orderId) {
-        //     const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
-        //     if (!card) {
-        //         console.error(`Card not found for orderId: ${orderId} in handleOrderStatusChange`);
-        //         return;
-        //     }
-        //     const currentStatus = card.dataset.status?.toLowerCase();
-        //     const button = card.querySelector('.complete-btn');
-
-        //     if (button) button.disabled = true; Disable button immediately to prevent double clicks
-
-        //     let actionPromise;
-        //     if (currentStatus === 'pending') {
-        //         console.log(`Client: Requesting server to mark order ${orderId} as 'Preparing'.`);
-        //         actionPromise = connection.invoke("MarkOrderAsPreparing", orderId);
-        //     } else if (currentStatus === 'preparing') {
-        //         console.log(`Client: Requesting server to complete order ${orderId}.`);
-        //         actionPromise = connection.invoke("CompleteOrderOnServer", orderId);
-        //     } else if (currentStatus === 'completed') {
-        //         console.log(`Client: Order ${orderId} is already completed. No action taken by button.`);
-        //         Button remains disabled (already set if status is completed)
-        //         return;
-        //     } else {
-        //         console.warn(`Client: Unknown status '${currentStatus}' for order ${orderId} or no action defined. Button re-enabled.`);
-        //         if (button) button.disabled = false;
-        //         return;
-        //     }
-
-        //     actionPromise
-        //         .catch(err => {
-        //             console.error(`Client: Error invoking server action for order ${orderId} (status: ${currentStatus}):`, err.toString());
-        //             if (button && currentStatus !== 'completed') button.disabled = false; Re-enable button on error, unless it was already completed
-        //         });
-        // }
-
         // 6. SignalR Event Handlers
         connection.on("ReceiveOrder", (orderId, tableId, items, receivedTimeIso, status) => {
             console.log("SignalR: ReceiveOrder event", { orderId, tableId, itemsCount: items?.length, receivedTimeIso, status });
@@ -401,56 +401,6 @@
                 console.warn(`SignalR: Card for completed order ${orderId} not found.`);
             }
         });
-
-        // connection.on("OrderUpdateStatus", (orderId, newStatus) => {
-        //     console.log(`SignalR: Order ${orderId} status updated to ${newStatus}.`);
-        //     const card = ordersContainer.querySelector(`.order-card[data-order-id="${orderId}"]`);
-        //     if (card) {
-        //         const newStatusLower = newStatus.toLowerCase();
-        //         card.dataset.status = newStatusLower;
-
-        //         card.className = `order-card status-${newStatusLower}`; Resets other status classes
-
-        //         const statusIndicator = card.querySelector('.status-indicator');
-        //         if (statusIndicator) statusIndicator.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
-
-        //         const completeButton = card.querySelector('.complete-btn');
-        //         if (completeButton) {
-        //             completeButton.disabled = false; Re-enable button by default
-        //             completeButton.style.backgroundColor = ""; Reset style
-
-        //             if (newStatusLower === 'pending') {
-        //                 completeButton.textContent = 'Start Preparing';
-        //             } else if (newStatusLower === 'preparing') {
-        //                 completeButton.textContent = 'Complete Order';
-        //             } else if (newStatusLower === 'completed') { This case should ideally be covered by OrderWasCompleted
-        //                 completeButton.textContent = 'Completed';
-        //                 completeButton.disabled = true;
-        //                 completeButton.style.backgroundColor = "grey";
-        //             }
-        //         }
-
-        //         Timer handling based on new status
-        //         if (newStatusLower === 'completed') {
-        //             if (card.timerIntervalId) clearInterval(card.timerIntervalId);
-        //             const timerSpan = card.querySelector('.timer');
-        //             if (timerSpan) timerSpan.textContent = "Done";
-        //             card.classList.remove('blink-red');
-        //         } else {
-        //             If timer needs to be reset for 'preparing' (e.g., for a new countdown phase)
-        //             or restarted if it wasn't running.
-        //             For simple count-up, ensure it's running if not completed.
-        //             if (!card.timerIntervalId) {
-        //                 startTimerForCard(card); Will only start if not already completed
-        //             }
-        //         }
-        //         sortOrderCards();
-        //     } else {
-        //         console.warn(`SignalR: Card for order ${orderId} (status update to ${newStatus}) not found.`);
-        //     }
-        // });
-
-        // 7. Sort Order Cards
                 function sortOrderCards() {
             if (!ordersContainer) return;
 
@@ -483,7 +433,6 @@
                     return scoreA - scoreB;
                 }
 
-                // Tie-breaker: older first
                 const timeA = new Date(a.dataset.receivedTime);
                 const timeB = new Date(b.dataset.receivedTime);
                 return timeA - timeB;
@@ -493,17 +442,14 @@
             cards.forEach(card => ordersContainer.appendChild(card));
         }
 
-
-        // 8. Start SignalR Connection and Connection Management
         async function startSignalRConnection() {
             try {
                 await connection.start();
                 console.log("SignalR Connected to OrderHub.");
-                // Initialize/check timers for any cards already on the page when connection is (re)established
                 document.querySelectorAll('#orders-container .order-card').forEach(card => {
                     if (!card.timerIntervalId && card.dataset.status !== 'completed') {
                         startTimerForCard(card);
-                    } else if (card.dataset.status === 'completed') { // Ensure completed cards show "Done"
+                    } else if (card.dataset.status === 'completed') { 
                         const timerSpan = card.querySelector('.timer');
                         if (timerSpan) timerSpan.textContent = "Done";
                         card.classList.remove('blink-red');
@@ -513,27 +459,23 @@
                 // ensureNoOrdersMessageVisibility();
             } catch (err) {
                 console.error("SignalR Connection Error: ", err.toString());
-                setTimeout(startSignalRConnection, 5000); // Retry after 5 seconds
+                setTimeout(startSignalRConnection, 5000); 
             }
         }
 
         connection.onclose(async (error) => {
             console.warn("SignalR connection closed.", error ? `Error: ${error.toString()}` : "Attempting to reconnect...");
-            // Wait a bit before trying to reconnect to avoid hammering the server
-            setTimeout(startSignalRConnection, 5000); // Retry after 5 seconds
+            setTimeout(startSignalRConnection, 5000); 
         });
 
-        // 9. DOMContentLoaded - Initial Setup
         document.addEventListener('DOMContentLoaded', () => {
             if (ordersContainer) {
-                // Initial sort and timer setup for cards rendered by the server (if any)
                 document.querySelectorAll('#orders-container .order-card').forEach(card => {
                     if (card.dataset.status && card.dataset.receivedTime) {
-                        startTimerForCard(card); // Will handle completed state internally
+                        startTimerForCard(card); 
                     }
                 });
                 sortOrderCards();
-                // ensureNoOrdersMessageVisibility();
             } else {
                 console.error("The 'orders-container' element was not found on DOMContentLoaded. UI updates will fail.");
             }

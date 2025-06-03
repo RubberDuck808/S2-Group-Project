@@ -22,6 +22,7 @@ namespace TableTab.Pages
         private readonly CategoryItemQueryDb _categoryItemQuery;
         private readonly IWebHostEnvironment _hostingEnvironment;
         private readonly ILogger<ManageMenuItemsModel> _logger;
+        private readonly IngredientQueryDB _ingredientQueryDb;
 
         public SelectList? CategoriesSelectList { get; private set; }
 
@@ -35,7 +36,8 @@ namespace TableTab.Pages
             ImageFileService imageFileService,
             IWebHostEnvironment hostingEnvironment,
             CategoryItemQueryDb categoryItemQueryDb,
-            ILogger<ManageMenuItemsModel> logger)
+            ILogger<ManageMenuItemsModel> logger,
+            IngredientQueryDB ingredientQueryDb)
         {
             _menuItemService = menuItemService ?? throw new ArgumentNullException(nameof(menuItemService));
             _imageFileService = imageFileService ?? throw new ArgumentNullException(nameof(imageFileService));
@@ -45,6 +47,7 @@ namespace TableTab.Pages
 
             AddModel = new AddMenuItemViewModel();
             EditModel = new EditMenuItemViewModel();
+            _ingredientQueryDb = ingredientQueryDb;
         }
 
         // === Properties for Data Binding ===
@@ -73,12 +76,15 @@ namespace TableTab.Pages
 
         public List<CategoryItem> Categories { get; set; } = new();
 
+        public List<Ingredient> Ingredients { get; set; } = new();
 
-        public async Task OnGetAsync( int? editId)
+
+        public async Task OnGetAsync( int? editId, string searchTerm)
         {
             // Load the select lists first
             var menus = await _menuItemService.GetMenusForSelectListAsync();
             var categories = await _menuItemService.GetCategoriesForSelectListAsync();
+            var ingredienst = await _ingredientQueryDb.GetAllIngredients(menus.Select(x=>x.Restaurant));
 
             // Initialize without selected values first
             MenusSelectList = new SelectList(menus, "Id", "Name");
@@ -94,6 +100,21 @@ namespace TableTab.Pages
                 MenusSelectList = new SelectList(menus, "Id", "Name", EditModel.MenuId);
                 CategorySelectList = new SelectList(categories, "Id", "Name", EditModel.CategoryId);
             }
+
+            //var menus = await _menuItemService.GetMenusForSelectListAsync();
+            //var categories = await _menuItemService.GetCategoriesForSelectListAsync();
+
+            //if (!string.IsNullOrWhiteSpace(searchTerm))
+            //{
+            //    searchTerm = searchTerm.ToLowerInvariant();
+            //    Categories = allCategories.Where(u =>
+            //        (u.Name != null && u.Name.ToLower().Contains(searchTerm))
+            //    ).ToList();
+            //}
+            //else
+            //{
+            //    Categories = allCategories;
+            //}
 
         }
 
@@ -125,7 +146,7 @@ namespace TableTab.Pages
             if (addResult.Success)
             {
                 TempData["SuccessMessage"] = $"Item '{AddModel.Name}' added successfully with ID {addResult.NewItemId}.";
-                return RedirectToPage(new { activeTab = "add" });
+                return Page();
             }
             else
             {
