@@ -7,7 +7,7 @@
 }
 
 <div class="d-flex">
-    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    <main class=" col-lg-10 px-md-4" style="margin-left: 120px;">
 
         <div style="width: 45%; max-width: 500px; display: block; margin: 20px auto;">
             <canvas id="userRolesChart"></canvas>
@@ -28,12 +28,13 @@
     </main>
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     const chartInstances = {};
 
-    async function loadChart(url, canvasId, type, labelText, colors) {
+    async function loadChart(url, canvasId, type, labelText, colors, yMax = null) {
         try {
             const response = await fetch(url);
             if (!response.ok) {
@@ -65,28 +66,28 @@
                         tension: type === 'line' ? 0.3 : 0 // tension typically for line charts
                     }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true, // Pie/doughnut charts often look better with this true
-                    plugins: {
-                        legend: {
-                            position: 'bottom'
-                        },
-                        title: {
-                            display: true,
-                            text: labelText,
-                            font: {
-                                size: 16 // Optional: adjust title font size
-                            }
-                        }
-                    }
-                    // You might want to add scales configuration for bar/line charts if needed
-                    // scales: type === 'bar' || type === 'line' ? {
-                    //     y: {
-                    //         beginAtZero: true
-                    //     }
-                    // } : {}
+                    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            title: {
+                display: true,
+                text: labelText,
+                font: {
+                    size: 16
                 }
+            }
+        },
+        scales: (type === 'bar' || type === 'line') ? {
+            y: {
+                beginAtZero: true,
+                max: yMax 
+            }
+        } : {}
+    }
             });
         } catch (error) {
             console.error("Chart load failed for " + canvasId + ":", error);
@@ -98,8 +99,8 @@
     }
 
     window.onload = () => {
-        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', ['#9966FF', '#FF9F40', '#4BC0C0', '#FFCD56', '#36A2EB']);
-        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']);
-        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', ['#4BC0C0']);
+        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', ['#247ba0', '#735751', '#68A357', '#F18701', '#F6C5AF']);
+        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', ['#7D1D3F', '#5c80bc', '#c89933', '#606d5d', '#DB7F67'], 20);
+        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', ['#4BC0C0'],20);
     };
 </script>

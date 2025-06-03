@@ -220,6 +220,10 @@
         </button>
     </div>
 
+    <div style="max-width: 800px; margin: auto;" class="mb-3">
+            <input type="text" id="liveFilter" class="form-control" placeholder="Search by name..." />
+        </div>
+
     @* <!-- Add Modal --> *@
   <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -383,6 +387,23 @@
             }
         });
     });
+
+    
+            document.getElementById('liveFilter').addEventListener('input', function () {
+                    const filter = this.value.toLowerCase();
+                    const rows = document.querySelectorAll('table tbody tr');
+
+                    rows.forEach(row => {
+                        const cells = Array.from(row.getElementsByTagName('td'));
+                        const rowText = cells.map(td => td.textContent.toLowerCase()).join(' ');
+
+                        if (rowText.includes(filter)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
 
     // Reset form when modal is hidden
     $('#editModal').on('hidden.bs.modal', function() {
