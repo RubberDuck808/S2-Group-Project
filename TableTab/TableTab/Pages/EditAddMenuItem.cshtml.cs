@@ -125,7 +125,7 @@ namespace TableTab.Pages
             if (addResult.Success)
             {
                 TempData["SuccessMessage"] = $"Item '{AddModel.Name}' added successfully with ID {addResult.NewItemId}.";
-                return RedirectToPage(new { activeTab = "add" });
+                return Page();
             }
             else
             {

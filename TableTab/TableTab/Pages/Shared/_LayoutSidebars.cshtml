@@ -1,9 +1,20 @@
-﻿@*
-  File: Pages/Shared/_LayoutWithSidebar.cshtml
-*@
+﻿@using Models
+
+@{
+    var theme = ViewData["Theme"] as WhitelabelSettings ?? new WhitelabelSettings
+            {
+                PrimaryColor = "#9C2D2F",
+                SecondaryColor = "#ab844b"
+            };
+}
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - TableTab</title>
@@ -12,6 +23,14 @@
     <link rel="stylesheet" href="~/TableTab.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --color-main: @theme.PrimaryColor;
+            --color-secondary: @theme.SecondaryColor;
+        }
+    </style>
+
 </head>
 <body class="@ViewData["BodyClass"]">
     @* <header>
@@ -41,12 +60,14 @@
                         <h4 class="mb-4">🍽️ Restaurant</h4>
                         <ul class="nav nav-pills flex-column mb-auto text-decoration-none">
                             <li class="nav-item">
-                                <a href="/ManagerMain" class="nav-link">Dashboard</a>
+                                <a href="/ManagerMain" class="nav-link">
+                                    <i class="bi bi-graph-up-arrow"></i> Dashboard
+                                    </a>
 
                             </li>
                             <li>
                                 <a href="/EditAddMenuItem" class="nav-link">
-                                <i class="bi bi-menu-app"></i>Menu Items
+                                <i class="bi bi-menu-app"></i> Menu Items
                                 </a>
                             </li>
                             <li>
@@ -62,6 +83,16 @@
                             <li>
                                 <a href="/UserManagement" class="nav-link">
                                     <i class="bi bi-person-fill"></i> User Management
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/Whitelabel/1" class="nav-link">
+                                    <i class="bi bi-paint-bucket"></i> Whitelabel
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/CategoryManagement" class="nav-link">
+                                    <i class="bi bi-inboxes"></i> Category Management
                                 </a>
                             </li>
                         </ul>

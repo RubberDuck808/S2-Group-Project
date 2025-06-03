@@ -7,6 +7,46 @@
 
 @* Basic styling (place in site.css for better organization) *@
 <style>
+    /* Action buttons styling */
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    /* Download button styling */
+    .Btn {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+        text-decoration: none;
+        padding: 0.5em;
+    }
+
+        .Btn:hover {
+            background-color: #709255;
+        }
+
+            .Btn:hover .svgIcon {
+                transform: translateY(5px);
+                fill: white;
+            }
+
+            .Btn:hover .icon2 {
+                border-color: rgb(235, 235, 235);
+            }
+
+            .Btn:hover .label {
+                color: white;
+            }
+
+
     body {
     background-color: #fdf7f6;
     }
@@ -36,6 +76,122 @@
     padding: 2px;
     border-radius: 0.25rem;
     }
+
+
+    /* Delete button styling */
+    .delete-button {
+        position: relative;
+        padding: 0.5em;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1em;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .trash-svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        overflow: visible;
+        margin-bottom: 6px;
+    }
+
+    #lid-group {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .delete-button:hover #lid-group {
+        transform: rotate(-28deg) translateY(2px);
+    }
+
+    .delete-button:active #lid-group {
+        transform: rotate(-12deg) scale(0.98);
+    }
+
+    .delete-button:hover .trash-svg {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .delete-button:active .trash-svg {
+        transform: scale(0.96) rotate(-1deg);
+    }
+
+    .Btn-d {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+    }
+
+        .Btn-d:hover {
+            background-color: #9C5663;
+        }
+
+            .Btn-d:hover .label {
+                color: white;
+            }
+
+    .Btn:hover {
+        background-color: #709255;
+    }
+
+        .Btn:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+        .Btn:hover .label {
+            color: white;
+        }
+
+
+        /* table */
+        
+    .table-responsive {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+        background-color: #fff;
+    }
+
+    .thead-light {
+        color: black;
+    }
+
+        .thead-light th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(224, 201, 194, 0.3); /* Light hover effect */
+    }
+
+    .table > :not(:first-child) {
+        border-top: none;
+    }
+
 </style>
 
 <div class="container mt-4 mb-5">
@@ -56,16 +212,21 @@
         <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
 
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-        Add New Menu Item
-    </button>
+    <div class="d-flex justify-content-center mb-4">
+        <!-- New wrapper div for the button -->
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" style="width: 180px;">
+            <i class="bi bi-plus-lg me-2"></i> Add New Item
+        </button>
+    </div>
 
     <!-- Add Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    Add New Menu Item
+                
+                <div class="modal-header">         
+                    <h5 class="modal-title" id="editModalLabel">Add New Menu Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
@@ -295,7 +456,6 @@
                         </div>
 
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                             <button type="submit" class="btn btn-primary">Save Changes</button>
                         </div>
                     </form>
@@ -306,78 +466,99 @@
 
     @if (Model.AllMenuItems != null && Model.AllMenuItems.Any())
     {
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Name</th>
-                    <th>Menu</th>
-                    <th>Description</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Available</th>
-                    <th>Allergens</th>
-                    <th>Nutritions</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.AllMenuItems)
-                {
-                    <tr>
-                        <td><img src=@item.Image style="width:150px; height:100px;" /></td>
-                        <td>@item.Name</td>
-                        <td>@item.Menus.FirstOrDefault()?.Name</td>
-                        <td>@item.Description</td>
-                        <td>@item.Categories.FirstOrDefault()?.Name</td>
-                        <td>@item.Price.ToString("C")</td>
-                        
-                        <td>@(item.Availability ? "Yes":"No")</td>
-                        <td>
-                            @foreach(var allergen in item.Allergies)
-                            {
-                                @if (allergen.Value != false)
-                                {
-                                    <p>@allergen.Key</p>
-                                }
-                            }
-                           
-                        </td>
-                        <td>
-                           Calories: @item.Calories<br />
-                           Carbohydrates: @item.Carbohydrates<br />
-                           Proteins: @item.Proteins<br />
-                           Fats: @item.Fats
+         <div class="table-responsive">
+             <table class="table table-hover align-middle mb-0">
+    <thead class="thead-light">
+        <tr>
+            <th class="ps-4">Image</th>
+            <th>Name</th>
+            <th>Menu</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Allergens</th>
+            <th>Nutritions</th>
+            <th class="text-end pe-4">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.AllMenuItems)
+        {
+            <tr>
+                <td class="ps-4"><img src="@item.Image" style="width:150px; height:100px;" /></td>
+                <td>@item.Name</td>
+                <td>@item.Menus.FirstOrDefault()?.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Categories.FirstOrDefault()?.Name</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@(item.Availability ? "Yes" : "No")</td>
+                <td>
+                    @foreach (var allergen in item.Allergies)
+                    {
+                        if (allergen.Value != false)
+                        {
+                            <p>@allergen.Key</p>
+                        }
+                    }
+                </td>
+                <td>
+                    Calories: @item.Calories<br />
+                    Carbohydrates: @item.Carbohydrates<br />
+                    Proteins: @item.Proteins<br />
+                    Fats: @item.Fats
+                </td>
+                <td class="text-end pe-4">
+                    <div class="action-buttons">
+                        <button type="button" class="Btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editModal"
+                                data-id="@item.Id"
+                                data-name="@item.Name"
+                                data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                data-description="@item.Description"
+                                data-menuid="@item.MenuId"
+                                data-categoryid="@item.CategoryId"
+                                data-availability="@item.Availability"
+                                data-calories="@item.Calories"
+                                data-carbohydrates="@item.Carbohydrates"
+                                data-proteins="@item.Proteins"
+                                data-fats="@item.Fats"
+                                data-allergens='@System.Text.Json.JsonSerializer.Serialize(item.Allergies)'
+                                data-image="@item.Image">
+                            <i class="bi bi-pencil"></i>
+                            <span class="label">Edit</span>
+                        </button>
 
-                        </td>
-                        <td>
-                            <button class="btn btn-primary btn-sm edit-btn"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#editModal"
-                                    data-id="@item.Id"
-                                    data-name="@item.Name"
-                                    data-price="@item.Price"
-                                    data-description="@item.Description"
-                                    data-menuid="@item.MenuId"
-                                    data-categoryid="@item.CategoryId"
-                                    data-availability="@item.Availability"
-                                    data-calories="@item.Calories"
-                                    data-carbohydrates="@item.Carbohydrates"
-                                    data-proteins="@item.Proteins"
-                                    data-fats="@item.Fats"
-                                    data-allergens='@System.Text.Json.JsonSerializer.Serialize(item.Allergies)'
-                                    data-image="@item.Image">
-                                Edit
+                        <form method="post" asp-page-handler="Remove"
+                              onsubmit="return confirm('Are you sure you want to delete this item?');"
+                              style="display:inline;">
+                            <input type="hidden" name="ItemToRemoveId" value="@item.Id" />
+                            <button type="submit" class="delete-button Btn-d" aria-label="Delete item">
+                                <svg class="trash-svg"
+                                     viewBox="0 -10 64 74"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g id="trash-can">
+                                        <rect x="12.5" y="20" width="45" height="50" rx="3" ry="3" fill="#820000"></rect>
+                                        <g transform-origin="12 18" id="lid-group">
+                                            <rect x="9.5" y="8" width="54" height="6" rx="2" ry="2" fill="#9F1212"></rect>
+                                            <rect x="24" y="3.5" width="24" height="4" rx="2" ry="2" fill="#9F1212"></rect>
+                                        </g>
+                                    </g>
+                                </svg>
+                                <span class="label">Delete</span>
                             </button>
-                            <form method="post" asp-page-handler="Remove" class="d-inline">
-                                <input type="hidden" name="ItemToRemoveId" value="@item.Id" />
-                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
-                            </form>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+         </div>
+        
+
     }
     else
     {
@@ -396,7 +577,7 @@
             let lastClickedEditButton = null;
 
             // Handle edit button clicks
-            document.querySelectorAll('.edit-btn').forEach(button => {
+            document.querySelectorAll('.Btn').forEach(button => {
                 button.addEventListener('click', function() {
                     lastClickedEditButton = this;
 
