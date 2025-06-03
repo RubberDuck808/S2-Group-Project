@@ -51,9 +51,22 @@ namespace TableTab.Pages
             _qrCodeDb = new QRCodeQueryDB(connectionString);
         }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(string searchTerm)
         {
-            await LoadTablesAsync();
+            var allQRs = await _qrCodeDb.GetTablesByRestaurantAsync(_currentRestaurantId);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.ToLowerInvariant();
+                TablesForDisplay = allQRs.Where(u =>
+                    (u.UserInputTableNumber != null && u.UserInputTableNumber.ToLower().Contains(searchTerm))
+                ).ToList();
+            }
+            else
+            {
+                await LoadTablesAsync();
+            }
+            
         }
 
         private async Task LoadTablesAsync()

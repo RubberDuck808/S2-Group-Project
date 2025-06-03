@@ -207,6 +207,9 @@
         </button>
     </div>
 
+    <div style="max-width: 700px; margin: auto;" class="mb-3">
+        <input type="text" id="liveFilter" class="form-control" placeholder="Search by table number..." />
+    </div>
 
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
     {
@@ -406,6 +409,22 @@
                 toast.show();
             });
         });
+
+         document.getElementById('liveFilter').addEventListener('input', function () {
+                    const filter = this.value.toLowerCase();
+                    const rows = document.querySelectorAll('table tbody tr');
+
+                    rows.forEach(row => {
+                        const cells = Array.from(row.getElementsByTagName('td'));
+                        const rowText = cells.map(td => td.textContent.toLowerCase()).join(' ');
+
+                        if (rowText.includes(filter)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
 
     </script>
 }
