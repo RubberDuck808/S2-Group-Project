@@ -41,7 +41,8 @@ namespace TableTab.Pages
             _ingredientManipulator = ingredientManipulator;
         }
 
-        // This property will hold the items for display in the view
+        [BindProperty(SupportsGet = true)]
+        public string? Qr { get; set; }
         public List<Item> BasketItems { get; set; } = new List<Item>();
         public double Total { get; set; }
         public Table CurrentTable { get; set; }
@@ -87,7 +88,7 @@ namespace TableTab.Pages
             if (currentOrderInSession == null || !currentOrderInSession.Items.Any())
             {
                 TempData["OrderMessage"] = "Cannot place an empty order.";
-                return RedirectToPage(new { qr });
+                return Page();
             }
 
             _logger.LogInformation("Placing order for QR '{QrCode}' with {Count} items.", qr, currentOrderInSession.Items.Count);
@@ -122,10 +123,12 @@ namespace TableTab.Pages
             HttpContext.Session.Remove(BasketSessionKey);
 
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
-            return RedirectToPage(new { qr });
+            TempData["BasketUpdated"] = true;  // Set this flag
+
+            return Page();
         }
 
-        public IActionResult OnPostRemoveItem(int id)
+        public IActionResult OnPostRemoveItem([FromQuery] string? qr, int id)
         {
             var basket = HttpContext.Session.Get<Order>(BasketSessionKey);
             if (basket != null)
@@ -134,7 +137,8 @@ namespace TableTab.Pages
                 HttpContext.Session.Set(BasketSessionKey, basket);
             }
 
-            return RedirectToPage(); // Reload page after removal
+            TempData["BasketUpdated"] = true;
+            return Page();
         }
 
 
@@ -146,7 +150,7 @@ namespace TableTab.Pages
             if (!tableOrders.Any())
             {
                 TempData["Error"] = "No orders to pay for";
-                return RedirectToPage(new { qr });
+                return Page();
             }
 
             try
@@ -162,13 +166,14 @@ namespace TableTab.Pages
                 HttpContext.Session.Remove(TableOrdersKey);
                 HttpContext.Session.Remove(KitchenSessionKey);
 
-                return new RedirectResult(sessionUrl);
+                TempData["BasketUpdated"] = true;
+                return Page();
             }
             catch (Exception e)
             {
                 _logger.LogError(e, "Payment failed");
                 TempData["Error"] = "Payment processing failed";
-                return RedirectToPage(new { qr });
+                return Page();
             }
         }
 
@@ -187,7 +192,7 @@ namespace TableTab.Pages
             HttpContext.Session.Set(KitchenSessionKey, baskets);
 
             TempData["OrderMessage"] = "Your basket has been cleared.";
-            return RedirectToPage(new { qr });
+            return Page();
         }
 
 
