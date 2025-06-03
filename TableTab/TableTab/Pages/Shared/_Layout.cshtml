@@ -4,7 +4,11 @@
 @inject TableTab.Services.WhitelabelService ThemeService
 
 @{
-    var theme = ThemeService.GetTheme();
+    var theme = ViewData["Theme"] as WhitelabelSettings ?? new WhitelabelSettings
+            {
+                PrimaryColor = "#9C2D2F",
+                SecondaryColor = "#ab844b"
+            };
 
     int basketItemCount = 0;
     var basketJson = HttpContextAccessor.HttpContext?.Session.GetString("Basket");

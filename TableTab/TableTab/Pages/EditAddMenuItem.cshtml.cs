@@ -84,7 +84,7 @@ namespace TableTab.Pages
             // Load the select lists first
             var menus = await _menuItemService.GetMenusForSelectListAsync();
             var categories = await _menuItemService.GetCategoriesForSelectListAsync();
-            var ingredienst = await _ingredientQueryDb.GetAllIngredients(menus.Select(x=>x.Restaurant));
+            //var ingredienst = await _ingredientQueryDb.GetAllIngredients(menus.Select(x=>x.Restaurant));
 
             // Initialize without selected values first
             MenusSelectList = new SelectList(menus, "Id", "Name");
