@@ -162,10 +162,7 @@ namespace TableTab.Pages
 
                 var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
 
-                // Clear all session data after successful payment initiation
-                HttpContext.Session.Remove(BasketSessionKey);
-                HttpContext.Session.Remove(TableOrdersKey);
-                HttpContext.Session.Remove(KitchenSessionKey);
+                // Clear all session data after successful payment 
 
                 return new RedirectResult(sessionUrl);
             }
