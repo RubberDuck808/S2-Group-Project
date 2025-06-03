@@ -270,5 +270,24 @@ namespace MSSQL
             }
             return userRoles;
         }
+        public async Task<double> GetTotalRevenueAsync()
+        {
+            double totalRevenue = 0;
+
+            string query = "SELECT SUM(total_price) FROM [dbi546325_dbtabletap].[dbo].[Orders]";
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                await connection.OpenAsync();
+                var result = await command.ExecuteScalarAsync();
+                if (result != DBNull.Value)
+                {
+                    totalRevenue = Convert.ToDouble(result);
+                }
+            }
+
+            return totalRevenue;
+        }
     }
 }

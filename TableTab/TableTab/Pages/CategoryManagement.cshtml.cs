@@ -39,9 +39,21 @@ namespace TableTab.Pages
 
         public List<CategoryItem> Categories { get; private set; } = new List<CategoryItem>();
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(string searchTerm)
         {
-            Categories = await _categoryItemQueryDb.GetCategoriesAsync();
+            var allCategories = await _categoryItemQueryDb.GetCategoriesAsync();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.ToLowerInvariant();
+                Categories = allCategories.Where(u =>
+                    (u.Name != null && u.Name.ToLower().Contains(searchTerm))
+                ).ToList();
+            }
+            else
+            {
+                Categories = allCategories;
+            }
         }
 
         public async Task<IActionResult> OnPostAddAsync()
