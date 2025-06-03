@@ -163,7 +163,7 @@ namespace TableTab.Pages
                 var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
 
                 // Clear all session data after successful payment 
-
+                
                 return new RedirectResult(sessionUrl);
             }
             catch (Exception e)
