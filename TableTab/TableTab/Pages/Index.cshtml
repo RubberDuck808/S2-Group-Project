@@ -8,14 +8,6 @@
 
 }
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ErrorMessage"]
-    </div>
-}
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,36 +21,44 @@
     <div class="screen">
 
         <!-- Scrollable category container -->
-        <div class="scroll-wrapper">
-            <div class="scroll-container">
-                @foreach (var category in Model.Categories)
-                {
-                    <div class="scroll-item">
-                        <div class="scroll-card">
-                            <img src="@GetImageUrl(category.Name)" alt="@category.Name" class="scroll-image">
-                            <div class="scroll-title">@category.Name</div>
-                        </div>
-                    </div>
-                }
+        <div class="scroll-container">
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://png.pngtree.com/png-vector/20240129/ourmid/pngtree-traditional-japanese-food-sushi-sashimi-png-image_11512832.png?w=200&h=160&fit=crop" alt="Sushi & Sashimi" class="scroll-image">
+                    <div class="scroll-title">Sushi & Sashimi</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://www.darumasushi.com/wp-content/uploads/2020/06/Daruma-R_Wok-Yakisoba-scaled-1200x900.jpg?w=200&h=160&fit=crop" alt="Noodles" class="scroll-image">
+                    <div class="scroll-title">Noodles</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.18_dcus78COTrDzzfZ4z1wHaD9?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Rice Dishes" class="scroll-image">
+                    <div class="scroll-title">Rice Dishes</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.Qp1HGNnQM1RTncWPI0kDBQHaHa?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Dim Sum" class="scroll-image">
+                    <div class="scroll-title">Dim Sum</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://th.bing.com/th/id/OIP.TvqQC35L_JZzaGmTF97AfwHaEO?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop" alt="Curry & Soups" class="scroll-image">
+                    <div class="scroll-title">Curry & Soups</div>
+                </div>
+            </div>
+            <div class="scroll-item">
+                <div class="scroll-card">
+                    <img src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-sakura-manju-japanese-dessert-and-sweets-png-image_10252638.png?w=200&h=160&fit=crop" alt="Desserts" class="scroll-image">
+                    <div class="scroll-title">Desserts</div>
+                </div>
             </div>
         </div>
-
-
-        @functions {
-            private string GetImageUrl(string? name)
-            {
-                return name switch
-                {
-                    "Sushi & Sashimi" => "https://png.pngtree.com/png-vector/20240129/ourmid/pngtree-traditional-japanese-food-sushi-sashimi-png-image_11512832.png?w=200&h=160&fit=crop",
-                    "Noodles" => "https://www.darumasushi.com/wp-content/uploads/2020/06/Daruma-R_Wok-Yakisoba-scaled-1200x900.jpg?w=200&h=160&fit=crop",
-                    "Rice Dishes" => "https://th.bing.com/th/id/OIP.18_dcus78COTrDzzfZ4z1wHaD9?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop",
-                    "Dim Sum" => "https://th.bing.com/th/id/OIP.Qp1HGNnQM1RTncWPI0kDBQHaHa?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop",
-                    "Curry & Soups" => "https://th.bing.com/th/id/OIP.TvqQC35L_JZzaGmTF97AfwHaEO?rs=1&pid=ImgDetMain?w=200&h=160&fit=crop",
-                    "Desserts" => "https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-sakura-manju-japanese-dessert-and-sweets-png-image_10252638.png?w=200&h=160&fit=crop",
-                    _ => "/images/default-category.png"
-                };
-            }
-        }
     </div>
 
 

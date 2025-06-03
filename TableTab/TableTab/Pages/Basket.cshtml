@@ -15,7 +15,7 @@
                     <span>
                         @item.Name - Price: @item.Price.ToString("C")
                     </span>
-                    <form method="post" asp-page-handler="RemoveItem" asp-route-qr="@IndexModel.Qr">
+                    <form method="post" asp-page-handler="RemoveItem">
                         <input type="hidden" name="id" value="@item.Id" />
                         <button type="submit" class="btn btn-danger btn-sm" title="Remove item" style="margin-left: 10px;">X</button>
                     </form>
@@ -35,7 +35,7 @@
     </div>
 
     <div class="order-now-button">
-        <form method="post" asp-page="/Basket" asp-route-qr="@IndexModel.Qr">
+        <form method="post">
             <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
         </form>
 
@@ -51,7 +51,7 @@
     @*     <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a> *@
     @* </div>       PREVOUS BUTTON*@
 
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr">
+    <form method="post" asp-page-handler="CompletePayment" target="_blank">
         <button type="submit" class="btn btn-primary">Complete Payment</button>
     </form>
 
@@ -59,12 +59,3 @@
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
-
-@if (TempData["BasketUpdated"] != null)
-{
-    <script>
-        window.parent.dispatchEvent(new CustomEvent('basketUpdated'));
-    </script>
-}
-
- 
