@@ -1,5 +1,7 @@
-﻿using Models.MenuItem_Models;
+﻿using Models;
+using Models.MenuItem_Models;
 using MSSQL; // Your DAL namespace
+using Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,32 +11,6 @@ using TableTab.ViewModels; // Your ViewModels namespace
 
 namespace TableTab.Services // Or your preferred Services namespace
 {
-    // Result object for Add operation
-    public class AddItemResult
-    {
-        public bool Success { get; set; }
-        public int NewItemId { get; set; }
-        public string? ErrorMessage { get; set; }
-    }
-
-    // Result object for Update operation
-    public class UpdateItemResult
-    {
-        public bool Success { get; set; }
-        public string? ErrorMessage { get; set; }
-        public string? OldImagePathToPotentiallyDelete { get; set; }
-        public int? UpdatedItemId { get; set; }
-    }
-
-    // Result object for Delete operation
-    public class DeleteItemResult
-    {
-        public bool Success { get; set; }
-        public string? ErrorMessage { get; set; }
-        public string? ImagePathToPotentiallyDelete { get; set; } // Path of the image associated with the deleted item
-    }
-
-
     public class MenuItemService
     {
         private readonly ManageMenuDB _menuDb; // DAL

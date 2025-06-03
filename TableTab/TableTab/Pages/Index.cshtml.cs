@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
-using Microsoft.AspNetCore.Http; 
+using Microsoft.AspNetCore.Http;
+using TableTab.Services;
 using Helpers;
 using MSSQL;
 using TableTab.Services;
@@ -21,14 +22,17 @@ namespace TableTab.Pages
         private readonly RestaurantService _serviceRestaurant;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
-
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB, IngredientManipulationQueries ingridientManipulator)
+        private readonly WhitelabelService _whitelabelService;
+        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB,
+                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService)
         {
             _dbHelper = dbHelper;
             _serviceRestaurant = restaurantDB;
             _logger = logger;
             _IngredientManipulator = ingridientManipulator;
+            _whitelabelService = whitelabelService;
         }
+
 
         [BindProperty]
         public int SelectedRestaurantId { get; set; }
@@ -87,6 +91,11 @@ namespace TableTab.Pages
                 {
                     _logger.LogInformation("Successfully loaded data for Restaurant: {RestaurantName}, Table: {TableId}",
                         TableData.Restaurant?.Name ?? "N/A", TableData.Id);
+                    if (TableData.Restaurant?.Id > 0)
+                    {
+                        var theme = await _whitelabelService.GetThemeByRestaurantIdAsync(TableData.Restaurant.Id);
+                        ViewData["Theme"] = theme;
+                    }
                 }
             }
             catch (Exception ex)
@@ -135,6 +144,9 @@ namespace TableTab.Pages
                     Value = r.Id.ToString(),
                     Text = r.Name
                 });
+
+                var theme = await _whitelabelService.GetThemeByRestaurantIdAsync(SelectedRestaurantId);
+                ViewData["Theme"] = theme;
             }
 
             return Page();

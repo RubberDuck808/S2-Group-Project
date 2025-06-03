@@ -881,6 +881,8 @@ select {
     display: none; /* Hidden by default */
 }
 
+
+
 /* Show overlay when menu is active */
 .side-menu.active + .overlay {
     display: block;

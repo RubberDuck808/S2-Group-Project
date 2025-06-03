@@ -5,13 +5,145 @@
     Layout = "_LayoutSidebars";
 }
 
+<style>
+    /* Action buttons styling */
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    /* Download button styling */
+    .Btn {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+        text-decoration: none;
+        padding: 0.5em;
+    }
+
+    .delete-button {
+        position: relative;
+        padding: 0.5em;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1em;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .trash-svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        overflow: visible;
+        margin-bottom: 6px;
+    }
+
+    #lid-group {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .delete-button:hover #lid-group {
+        transform: rotate(-28deg) translateY(2px);
+    }
+
+    .delete-button:active #lid-group {
+        transform: rotate(-12deg) scale(0.98);
+    }
+
+    .delete-button:hover .trash-svg {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .delete-button:active .trash-svg {
+        transform: scale(0.96) rotate(-1deg);
+    }
+
+    .Btn-d {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+    }
+
+        .Btn-d:hover {
+            background-color: #9C5663;
+        }
+
+            .Btn-d:hover .label {
+                color: white;
+            }
+
+    .Btn:hover {
+        background-color: #709255;
+    }
+
+        .Btn:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+        .Btn:hover .label {
+            color: white;
+        }
+
+    /* table */
+
+    .table-responsive {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+        background-color: #fff;
+    }
+
+    .thead-light {
+        color: black;
+    }
+
+        .thead-light th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(224, 201, 194, 0.3); /* Light hover effect */
+    }
+
+    .table > :not(:first-child) {
+        border-top: none;
+    }
+
+
+</style>
+
 <div class="container mt-4">
     <h1>User Management</h1>
-
-    <!-- Add User Button Trigger Modal -->
-    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addUserModal">
-        Add New User
-    </button>
 
     @* Display TempData messages if you have them (from previous example) *@
     @if (TempData["SuccessMessage"] != null)
@@ -28,14 +160,19 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
+    <div class="d-flex justify-content-center mb-4">
+        <!-- New wrapper div for the button -->
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal" style="width: 180px;">
+            <i class="bi bi-plus-lg me-2"></i>  Add New User
+        </button>
+    </div>
 
 
     <!-- Users Table -->
-    <div class="card">
-        <div class="card-body">
-            <table class="table table-striped table-hover">
-                <thead class="table-dark">
-                    @* Added table-dark for better contrast on header *@
+    <div style="max-width: 800px; margin: auto;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="thead-light">
                     <tr>
                         <th>ID</th>
                         <th>Name</th>
@@ -47,26 +184,53 @@
                 <tbody>
                     @if (Model.Users != null && Model.Users.Any())
                     {
-                        @foreach (var user in Model.Users)
+                        foreach (var user in Model.Users)
                         {
+                            var roleClass = user.Role.ToLowerInvariant() switch
+                            {
+                                "admin" => "bg-primary",
+                                "chef" => "bg-success",
+                                _ => "bg-secondary"
+                            };
+
+                            var escapedUserName = user.Name?.Replace("'", "\\'");
+
                             <tr>
                                 <td>@user.Id</td>
                                 <td>@user.Name</td>
                                 <td>@user.Email</td>
                                 <td>
-                                    <span class="badge @(user.Role.ToLowerInvariant() == "admin" ? "bg-primary" : user.Role.ToLowerInvariant() == "chef" ? "bg-success" : "bg-secondary")">
+                                    <span class="badge @roleClass">
                                         @user.Role
                                     </span>
                                 </td>
-                                <td>
-                                    @* TODO: Implement Edit button to open an Edit modal or page *@
-                                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="openEditUserModal(@user.Id)">Edit</button>
+                                <td class="text-end pe-4">
+                                    <div class="action-buttons">
+                                        <button type="button" class="Btn" onclick="openEditUserModal(@user.Id)">
+                                            <i class="bi bi-pencil"></i>
+                                            <span class="label">Edit</span>
+                                        </button>
 
-                                    @* TODO: Implement Delete form/handler *@
-                                    <form method="post" asp-page-handler="DeleteUser" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete user @user.Name?.Replace("'", "\\'")?');">
-                                        <input type="hidden" name="userIdToDelete" value="@user.Id" />
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                                    </form>
+                                        <form method="post" asp-page-handler="DeleteUser"
+                                              onsubmit="return confirm('Are you sure you want to delete user @escapedUserName?');"
+                                              style="display:inline;">
+                                            <input type="hidden" name="userIdToDelete" value="@user.Id" />
+                                            <button type="submit" class="delete-button Btn-d" aria-label="Delete">
+                                                <svg class="trash-svg"
+                                                     viewBox="0 -10 64 74"
+                                                     xmlns="http://www.w3.org/2000/svg">
+                                                    <g id="trash-can">
+                                                        <rect x="12.5" y="20" width="45" height="50" rx="3" ry="3" fill="#820000"></rect>
+                                                        <g transform-origin="12 18" id="lid-group">
+                                                            <rect x="9.5" y="8" width="54" height="6" rx="2" ry="2" fill="#9F1212"></rect>
+                                                            <rect x="24" y="3.5" width="24" height="4" rx="2" ry="2" fill="#9F1212"></rect>
+                                                        </g>
+                                                    </g>
+                                                </svg>
+                                                <span class="label">Delete</span>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -78,10 +242,14 @@
                         </tr>
                     }
                 </tbody>
+
             </table>
         </div>
+
     </div>
-</div>
+    
+
+   
 
 <!-- Add User Modal -->
 <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
@@ -129,7 +297,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">Add User</button>
                 </div>
             </form>
@@ -190,7 +357,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">Save Changes</button>
                 </div>
             </form>
@@ -240,5 +406,4 @@
         //     alert('@TempData["SuccessMessage"]');
         // }
     </script>
-}
 }
