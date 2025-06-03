@@ -540,16 +540,20 @@ select {
 =====================*/
 
 .scroll-wrapper {
-    width: 100%; /* Full width of the parent */
-    display: flex;
-    justify-content: flex-end; /* Push content to the right */
+    position: relative;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 120vw;
     background-color: var(--color-main);
     padding: 10px 0;
     border-top: 4px solid var(--color-secondary);
     border-bottom: 4px solid var(--color-secondary);
+    overflow-x: auto;
     box-sizing: border-box;
-    overflow-x: hidden; /* Don't scroll the wrapper */
+    z-index: 1; /* optional, helps if overlapping issues */
 }
+
+
 
 .scroll-container {
     display: flex;

@@ -13,7 +13,9 @@ class MenuHandler {
         this.updateBasketDisplay();
         this.initMenuScroller();
         this.attachEventListeners();
-        this.showCategory('sushi');
+        this.attachCategoryFilterListeners();
+        this.filterMenuItemsByCategory(""); 
+
     }
 
     attachEventListeners() {
@@ -255,6 +257,30 @@ class MenuHandler {
             this.isJumping = false;
         }, 50);
     }
+    attachCategoryFilterListeners() {
+        const categoryButtons = document.querySelectorAll('.scroll-card');
+
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedCategory = button.getAttribute('data-category');
+                this.filterMenuItemsByCategory(selectedCategory);
+            });
+        });
+    }
+
+    filterMenuItemsByCategory(category) {
+        const allMenuItems = document.querySelectorAll('.menu-item');
+
+        allMenuItems.forEach(item => {
+            const itemCategory = item.getAttribute('data-category');
+            if (!category || itemCategory === category) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
 }
 
 function showTab(tabId, buttonId) {
