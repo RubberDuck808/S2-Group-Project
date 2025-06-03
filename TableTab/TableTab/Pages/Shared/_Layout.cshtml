@@ -1,12 +1,20 @@
-﻿@inject TableTab.Services.WhitelabelService ThemeService
+﻿@using Models
+
+@{
+    var theme = ViewData["Theme"] as WhitelabelSettings ?? new WhitelabelSettings
+            {
+                PrimaryColor = "#9C2D2F",
+                SecondaryColor = "#ab844b"
+            };
+}
+
+
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    @* Theme access must be inside Razor context *@
-    @{
-        var theme = ThemeService.GetTheme();
-    }
+
+
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,8 +46,10 @@
                 </button>
 
                 <a class="Logo" asp-page="/Index">
-                    <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
+                    <img src="@(!string.IsNullOrWhiteSpace(theme.LogoUrl) ? theme.LogoUrl : "/images/logo.svg")"
+                         alt="@theme.CompanyName ?? " TableTab Logo"" class="logo-icon" />
                 </a>
+
 
                 <!-- Basket Icon (Same as before, just added id="basketToggle") -->
                 <a class="basket-link" asp-page="/Basket" id="basketToggle">
