@@ -1,7 +1,9 @@
 ﻿/*=====================
     Base Styles
 =====================*/
-
+.table tbody tr {
+    height: 60px; /* Fixed row height */
+}
 html {
     font-size: 14px;
     position: relative;
@@ -557,23 +559,19 @@ select {
 
 
 .scroll-container {
-    display: flex;
-    white-space: nowrap;
-    gap: 10px;
+    width: 100%;
     overflow-x: auto;
     padding: 15px 10px;
-    max-width: 100%;
+    white-space: nowrap;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    z-index: 10;
 }
 
     .scroll-container::-webkit-scrollbar {
         display: none;
     }
-
-
-
 
 .scroll-item {
     display: inline-block;

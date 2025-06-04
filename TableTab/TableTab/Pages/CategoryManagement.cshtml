@@ -198,19 +198,7 @@
 
     <h2 class="text-center mb-4">@ViewData["Title"]</h2>
 
-    @* Display TempData messages *@
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-    }
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-    }
-    @if (TempData["WarningMessage"] != null)
-    {
-        <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-    }
+    
 
     <div class="d-flex justify-content-center mb-4">
         <!-- New wrapper div for the button -->
@@ -219,6 +207,20 @@
            <i class="bi bi-plus-lg me-2"></i> Add New Category
         </button>
     </div>
+
+    @* Display TempData messages *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" style="width:750px; margin:auto;" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" style="width:750px; margin:auto;" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
+    @if (TempData["WarningMessage"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" style="width:750px; margin:auto;" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    }
 
     <div style="max-width: 800px; margin: auto;" class="mb-3">
             <input type="text" id="liveFilter" class="form-control" placeholder="Search by name..." />

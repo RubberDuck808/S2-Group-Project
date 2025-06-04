@@ -28,6 +28,4 @@
             window.location.href = "/Payment";
         });
     }
-
-
 });

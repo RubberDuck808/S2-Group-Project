@@ -120,8 +120,6 @@ namespace TableTab.Pages
         {
             await PopulateSelectListsAsync(AddModel.MenuId, AddModel.CategoryId);
 
-            
-
             string? relativeImagePath = null;
             if (AddUploadedImage != null && AddUploadedImage.Length > 0)
             {

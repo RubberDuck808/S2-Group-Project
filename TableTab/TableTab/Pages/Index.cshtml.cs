@@ -11,7 +11,7 @@ using TableTab.Services;
 using Helpers;
 using MSSQL;
 using TableTab.Services;
-using Microsoft.AspNetCore.Mvc.Rendering; 
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace TableTab.Pages
 {
@@ -44,9 +44,9 @@ namespace TableTab.Pages
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
         public string? CurrentQrCode { get; private set; }
-        public int BasketItemCount { get; private set; } 
+        public int BasketItemCount { get; private set; }
 
-        static public string Qr {  get; set; }
+        static public string Qr { get; set; }
 
         // --- OnGetAsync ---
         public List<Restaurant> Restaurants { get; private set; }

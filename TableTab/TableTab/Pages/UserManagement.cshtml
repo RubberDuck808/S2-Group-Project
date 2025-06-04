@@ -142,29 +142,31 @@
 </style>
 
 <div class="container mt-4">
-    <h1>User Management</h1>
+    <h1 class="text-center">User Management</h1>
 
-    @* Display TempData messages if you have them (from previous example) *@
-    @if (TempData["SuccessMessage"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            @TempData["SuccessMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
+    
+   
     <div class="d-flex justify-content-center mb-4">
         <!-- New wrapper div for the button -->
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal" style="width: 180px;">
             <i class="bi bi-plus-lg me-2"></i>  Add New User
         </button>
     </div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+        <div class="alert alert-success alert-dismissible fade show" style="width:300px; margin:auto;" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+        <div class="alert alert-danger alert-dismissible fade show" style="width:300px; margin:auto;" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+}
 
     <div style="max-width: 800px; margin: auto;" class="mb-3">
         <input type="text" id="liveFilter" class="form-control" placeholder="Search by name, email, or role..." />
