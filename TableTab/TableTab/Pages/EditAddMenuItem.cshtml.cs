@@ -183,15 +183,16 @@ namespace TableTab.Pages
             await PopulateSelectListsAsync(EditModel.MenuId, EditModel.CategoryId);
             EditModel.Allergies ??= new Dictionary<string, bool>();
 
-            foreach (var allergen in ManageMenuItemsModel.AvailableAllergens)
+            foreach (var allergenName in ManageMenuItemsModel.AvailableAllergens)
             {
-                var key = allergen.ToLowerInvariant();
+                var key = allergenName.ToLowerInvariant();
                 var formValue = Request.Form[$"EditModel.Allergies[{key}]"];
-                EditModel.Allergies[key] = formValue == "true";
+                EditModel.Allergies[key] = !string.IsNullOrEmpty(formValue) && formValue.ToString().Split(',').Contains("true", StringComparer.OrdinalIgnoreCase);
             }
-          
 
-           
+            EditModel.UpdateAllergenBooleansFromDictionary();
+            _logger.LogInformation("After UpdateAllergenBooleansFromDictionary: Milk={Milk}, Eggs={Eggs}", EditModel.Milk, EditModel.Eggs);
+
 
             string? relativeImagePath = null;
             if (EditUploadedImage != null && EditUploadedImage.Length > 0)
