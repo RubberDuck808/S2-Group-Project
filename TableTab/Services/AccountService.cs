@@ -1,4 +1,5 @@
 ﻿using Interfaces;
+using TableTab.Helpers;
 using TableTab.Models;
 
 
@@ -33,6 +34,11 @@ namespace TableTab.Services
             
             return _loginService.GetAccountById(id); 
         }
+        public Account GetAccountByEmail(string email)
+        {
+            return _loginService.GetAccountByEmail(email);
+        }
+
 
         // Update Profile 
         public bool UpdateUserProfile(int accountId, string newName, string newEmail)
@@ -40,6 +46,26 @@ namespace TableTab.Services
             
             return _loginService.UpdateUserProfile(accountId, newName, newEmail); 
         }
+        public async Task<bool> UpdatePasswordAsync(int accountId, string newPlainPassword)
+        {
+            if (string.IsNullOrWhiteSpace(newPlainPassword))
+                return false;
+
+            string hashedPassword = PasswordHelper.HashPassword(newPlainPassword);
+
+            var account = _loginService.GetAccountById(accountId);
+            if (account == null) return false;
+
+            return await _loginService.UpdateAccountAsync(
+                account.Id,
+                account.Name,
+                account.Email,
+                account.Role,
+                hashedPassword
+            );
+        }
+
+
 
         // --- Registration Delegations ---
 

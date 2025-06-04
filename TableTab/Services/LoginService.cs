@@ -67,14 +67,30 @@ namespace TableTab.Services
         // Placeholder for updating basic profile info (not password).
         public bool UpdateUserProfile(int accountId, string newName, string newEmail)
         {
-            if (accountId <= 0 || string.IsNullOrWhiteSpace(newName) || string.IsNullOrWhiteSpace(newEmail))
-            {
-                Console.WriteLine("UpdateUserProfile Error: Invalid input provided.");
-                return false;
-            }
-            Console.WriteLine("UpdateUserProfile requires implementation in AccountQueryDB.");
-            // Example: bool success = _dbHelper.UpdateAccountDetails(accountId, newName, newEmail);
-            return false; // Placeholder
+            var account = GetAccountById(accountId);
+            if (account == null) return false;
+
+            // Async DB update must be waited on or returned as Task<bool>
+            return _accountQueryDB.UpdateAccountAsync(
+                account.Id,
+                newName,
+                newEmail,
+                account.Role,
+                null // No password update
+            ).Result; // <- sync over async (use .Result or refactor to async if preferred)
         }
+        public async Task<bool> UpdateAccountAsync(int id, string name, string email, string role, string? newPasswordHash)
+        {
+            return await _accountQueryDB.UpdateAccountAsync(id, name, email, role, newPasswordHash);
+        }
+        public Account GetAccountByEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return null;
+
+            return _accountQueryDB.GetAccountByEmail(email);
+        }
+
+
     }
 }
