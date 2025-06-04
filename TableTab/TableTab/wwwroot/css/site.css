@@ -540,13 +540,19 @@ select {
 =====================*/
 
 .scroll-wrapper {
-    width: 100vw;
+    position: relative;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    width: 120vw;
     background-color: var(--color-main);
     padding: 10px 0;
     border-top: 4px solid var(--color-secondary);
     border-bottom: 4px solid var(--color-secondary);
     overflow-x: auto;
+    box-sizing: border-box;
+    z-index: 1; /* optional, helps if overlapping issues */
 }
+
 
 
 .scroll-container {
