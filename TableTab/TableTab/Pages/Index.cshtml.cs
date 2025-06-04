@@ -11,7 +11,7 @@ using TableTab.Services;
 using Helpers;
 using MSSQL;
 using TableTab.Services;
-using Microsoft.AspNetCore.Mvc.Rendering; 
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace TableTab.Pages
 {
@@ -20,20 +20,21 @@ namespace TableTab.Pages
         private readonly DBHelper _dbHelper;
         private readonly IngredientManipulationQueries _IngredientManipulator;
         private readonly RestaurantService _serviceRestaurant;
+        private readonly CategoryItemQueryDb _categoryDb;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
-
         private readonly WhitelabelService _whitelabelService;
         public List<CategoryItem> Categories { get; private set; } = new List<CategoryItem>();
 
         public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB,
-                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService)
+                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService, CategoryItemQueryDb categoryDb)
         {
             _dbHelper = dbHelper;
             _serviceRestaurant = restaurantDB;
             _logger = logger;
             _IngredientManipulator = ingridientManipulator;
             _whitelabelService = whitelabelService;
+            _categoryDb = categoryDb;
         }
 
 
@@ -43,9 +44,9 @@ namespace TableTab.Pages
         public Table? TableData { get; private set; }
         public string? ErrorMessage { get; private set; }
         public string? CurrentQrCode { get; private set; }
-        public int BasketItemCount { get; private set; } 
+        public int BasketItemCount { get; private set; }
 
-        static public string Qr {  get; set; }
+        static public string Qr { get; set; }
 
         // --- OnGetAsync ---
         public List<Restaurant> Restaurants { get; private set; }
@@ -58,6 +59,7 @@ namespace TableTab.Pages
             CurrentQrCode = qr;
             Qr = qr;
             Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
+            Categories = await _categoryDb.GetCategories();
 
             var currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey);
             // Assign to the property, not a local variable with the same name

@@ -64,7 +64,7 @@
         transition: background-color 0.3s ease;
         width: 70px;
         text-decoration: none;
-
+        padding:8px;
     }
 
     .svgIcon {
@@ -85,7 +85,6 @@
     }
 
     .label {
-        margin-top: 8px;
         color: #243010;
         font-size: 14px;
         letter-spacing: 0.5px;
@@ -107,6 +106,9 @@
 
         .Btn:hover .label {
             color: white;
+        }
+        i{
+        margin-bottom: 2px;
         }
 
     /* Delete button styling */
@@ -193,7 +195,21 @@
         <div class="text-center mb-4">
             <!-- Added text-center class here -->
             <h1 class="h3 mb-1">@ViewData["Title"]</h1> <!-- Changed mb-0 to mb-1 -->
-            <p class="text-muted mb-3">Manage your inventory items</p> <!-- Changed mb-0 to mb-3 -->
+            <p class="text-muted mb-3">Manage your inventory items</p>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                foreach (var modelError in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div class="alert alert-danger">@modelError.ErrorMessage</div>
+                }
+            }
             <div class="d-flex justify-content-center">
                 <!-- New wrapper div for the button -->
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal" style="width: 180px;">

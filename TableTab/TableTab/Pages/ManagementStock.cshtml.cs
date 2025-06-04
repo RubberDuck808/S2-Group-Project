@@ -41,22 +41,45 @@ namespace TableTab.Pages
 
         public IActionResult OnPostDelete()
         {
-            _ingredientService.DeleteIngredient(DeleteId);
-            return RedirectToPage();
+            try
+            {
+                _ingredientService.DeleteIngredient(DeleteId);
+                TempData["SuccessMessage"] = "Ingredient deleted successfully.";
+                return RedirectToPage();
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while deleting the ingredient.");
+                return Page();
+            }
         }
-
         public IActionResult OnPostEditItem()
         {
-            Ingredient ingredient = new Ingredient
+            try
             {
-                Id = EditId,
-                Name = EditName,
-                Quantity = EditQuantity
-            };
+                if (string.IsNullOrWhiteSpace(EditName) || EditQuantity < 0)
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid name or quantity.");
+                    return Page();
+                }
 
-            _ingredientService.UpdateIngredient(ingredient);
+                Ingredient ingredient = new Ingredient
+                {
+                    Id = EditId,
+                    Name = EditName,
+                    Quantity = EditQuantity
+                };
 
-            return RedirectToPage();
+                _ingredientService.UpdateIngredient(ingredient);
+                TempData["SuccessMessage"] = "Ingredient updated successfully.";
+
+                return RedirectToPage();
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while updating the ingredient.");
+                return Page();
+            }
         }
         public async Task OnGetAsync(string searchTerm)
         {
@@ -76,15 +99,32 @@ namespace TableTab.Pages
         }
         public IActionResult OnPostAddItem()
         {
-            
-            Console.WriteLine($"Received: {ItemName}, {ItemQuantity}");
+            try
+            {
+                if (string.IsNullOrWhiteSpace(ItemName) || ItemQuantity < 0)
+                {
+                    ModelState.AddModelError(string.Empty, "Invalid item name or quantity.");
+                    return Page();
+                }
 
-            Ingredient ingredient = new Ingredient();
-            ingredient.Name = ItemName;
-            ingredient.Quantity = ItemQuantity;
-            _ingredientService.AddIngredient(ingredient);
+                Ingredient ingredient = new Ingredient
+                {
+                    Name = ItemName,
+                    Quantity = ItemQuantity
+                };
 
-            return RedirectToPage(); 
+                _ingredientService.AddIngredient(ingredient);
+
+                TempData["SuccessMessage"] = "Ingredient added successfully.";
+                return RedirectToPage();
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while adding the ingredient.");
+                return Page();
+            }
         }
+
+
     }
 }
