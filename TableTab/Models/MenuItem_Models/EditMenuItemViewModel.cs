@@ -79,6 +79,18 @@ namespace Models.MenuItem_Models
             Allergies["soybeans"] = Soybeans;
         }
 
+        
+        public void UpdateAllergenBooleansFromDictionary()
+        {
+            Milk = Allergies.GetValueOrDefault("milk", false);
+            Eggs = Allergies.GetValueOrDefault("eggs", false);
+            Fish = Allergies.GetValueOrDefault("fish", false);
+            Peanuts = Allergies.GetValueOrDefault("peanuts", false);
+            Wheat = Allergies.GetValueOrDefault("wheat", false);
+            Soybeans = Allergies.GetValueOrDefault("soybeans", false);
+            
+        }
+
         [Required(ErrorMessage = "Please select a ingredients.")]
         public List<Ingredient> Ingredients { get; set; } = new List<Ingredient>();
     }
