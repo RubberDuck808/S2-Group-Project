@@ -33,8 +33,8 @@ namespace TableTab.Pages
         private readonly IngredientManipulationQueries _ingredientManipulator;
         private readonly SaveOrderService _orderService;
 
-        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, 
-            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator,SaveOrderService orderService1)
+        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext,
+            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator, SaveOrderService orderService1)
         {
             _logger = logger;
             _orderHub = orderService;
@@ -45,7 +45,8 @@ namespace TableTab.Pages
             _orderService = orderService1;
         }
 
-        // This property will hold the items for display in the view
+        [BindProperty(SupportsGet = true)]
+        public string? Qr { get; set; }
         public List<Item> BasketItems { get; set; } = new List<Item>();
         public double Total { get; set; }
         public Table CurrentTable { get; set; }
@@ -91,7 +92,7 @@ namespace TableTab.Pages
             if (currentOrderInSession == null || !currentOrderInSession.Items.Any())
             {
                 TempData["OrderMessage"] = "Cannot place an empty order.";
-                return RedirectToPage(new { qr });
+                return Page();
             }
 
             _logger.LogInformation("Placing order for QR '{QrCode}' with {Count} items.", qr, currentOrderInSession.Items.Count);
@@ -124,13 +125,15 @@ namespace TableTab.Pages
 
             // Clear current basket
             HttpContext.Session.Remove(BasketSessionKey);
-            
+
             _orderService.SaveOrder(order);
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
-            return RedirectToPage(new { qr });
+            TempData["BasketUpdated"] = true;  // Set this flag
+
+            return Page();
         }
 
-        public IActionResult OnPostRemoveItem(int id)
+        public IActionResult OnPostRemoveItem([FromQuery] string? qr, int id)
         {
             var basket = HttpContext.Session.Get<Models.Order>(BasketSessionKey);
             if (basket != null)
@@ -188,7 +191,7 @@ namespace TableTab.Pages
             HttpContext.Session.Set(KitchenSessionKey, baskets);
 
             TempData["OrderMessage"] = "Your basket has been cleared.";
-            return RedirectToPage(new { qr });
+            return Page();
         }
 
 

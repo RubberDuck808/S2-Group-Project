@@ -22,26 +22,18 @@ namespace TableTab.Pages
         private readonly RestaurantService _serviceRestaurant;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
-<<<<<<< HEAD
+
         private readonly WhitelabelService _whitelabelService;
         public List<CategoryItem> Categories { get; private set; } = new List<CategoryItem>();
 
         public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB,
-                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService, CategoryItemQueryDb categoryDb)
-=======
-
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB, IngredientManipulationQueries ingridientManipulator)
->>>>>>> parent of cf49f8e (local changes before pull)
+                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService)
         {
             _dbHelper = dbHelper;
             _serviceRestaurant = restaurantDB;
             _logger = logger;
             _IngredientManipulator = ingridientManipulator;
-<<<<<<< HEAD
             _whitelabelService = whitelabelService;
-            _categoryDb = categoryDb;
-=======
->>>>>>> parent of cf49f8e (local changes before pull)
         }
 
 
