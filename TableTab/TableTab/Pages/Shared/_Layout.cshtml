@@ -77,16 +77,64 @@
                 </div>
             </div>
         </nav>
-
-        <div id="sideMenu" class="side-menu">
-            <ul>
-                <li><a href="/">Menu</a></li>
-                <li><a href="/Login">Login</a></li>
-                <li><a href="/Registration">Register</a></li>
-            </ul>
-        </div>
-        <div id="overlay" class="overlay"></div>
     </header>
+
+    <!-- Sidebar Menu -->
+    <div id="sideMenu" class="side-menu">
+        <div class="side-menu-content">
+            @if (User.Identity.IsAuthenticated)
+            {
+
+                var userName = User.Identity.Name;
+                var userRole = User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value;
+                
+                <div class="user-profile">
+                    <a href="/AccountSettings" class="btn profile-btn">
+                        <i class="bi bi-person-circle me-1"></i> Account Settings
+                    </a>
+
+                    @if (!string.IsNullOrEmpty(userName))
+                    {
+                        <div class="user-info-text">@userName</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(userRole))
+                    {
+                        <div class="user-role-text">@userRole</div>
+                    }
+                    @if (!string.IsNullOrEmpty(userRole) && userRole.ToLower() == "admin")
+                    {
+                        <a href="/ManagerMain" class="btn dashboard-btn">
+                            <i class="bi bi-speedometer2 me-1"></i> Manager View
+                        </a>
+                    }
+                    @if (!string.IsNullOrEmpty(userRole) && userRole.ToLower() == "chef")
+                    {
+                        <a href="/Kitchen" class="btn kitchen-btn">
+                            <i class="bi bi-egg-fried me-1"></i> Kitchen View
+                        </a>
+                    }
+                    <form method="post" asp-page="/LogoutSideMenu">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn logout-btn-matching w-100">
+                            <i class="bi bi-box-arrow-right me-1"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <ul>
+                    <li><a href="/Menu">Menu</a></li>
+                    <li><a href="/Login">Login</a></li>
+                    <li><a href="/Registration">Register</a></li>
+                </ul>
+            }
+                
+        </div>
+
+    </div>
+    <div id="overlay" class="overlay"></div>
 
     <div class="container">
         <main role="main" class="pb-3">

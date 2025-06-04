@@ -207,36 +207,26 @@
         </button>
     </div>
 
-    <div style="max-width: 700px; margin: auto;" class="mb-3">
-        <input type="text" id="liveFilter" class="form-control" placeholder="Search by table number..." />
-    </div>
-
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
     {
-        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-            <div class="toast align-items-center text-white bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
-                <div class="d-flex">
-                    <div class="toast-body">
-                        @Model.SuccessMessage
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-            </div>
+        <div class="alert alert-success alert-dismissible fade show mb-1" style="max-width: 700px; margin:auto;" role="alert">
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
-        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-            <div class="toast align-items-center text-white bg-danger border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
-                <div class="d-flex">
-                    <div class="toast-body">
-                        @Model.ErrorMessage
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-            </div>
+        <div class="alert alert-danger alert-dismissible fade show" style="max-width: 700px; margin: auto;" role="alert">
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
+
+    <div style="max-width: 700px; margin: auto;" class="mb-3">
+        <input type="text" id="liveFilter" class="form-control" placeholder="Search by table number..." />
+    </div>
+
+   
 
     @if (Model.TablesForDisplay == null || !Model.TablesForDisplay.Any())
     {
@@ -402,13 +392,6 @@
             }
         });
 
-        document.addEventListener('DOMContentLoaded', function () {
-            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
-            toastElList.forEach(function (toastEl) {
-                var toast = new bootstrap.Toast(toastEl, { delay: 5000 });
-                toast.show();
-            });
-        });
 
          document.getElementById('liveFilter').addEventListener('input', function () {
                     const filter = this.value.toLowerCase();

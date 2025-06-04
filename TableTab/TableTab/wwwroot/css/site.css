@@ -1,16 +1,20 @@
-/*=====================
+﻿/*=====================
     Base Styles
 =====================*/
-
+.table tbody tr {
+    height: 60px; /* Fixed row height */
+}
 html {
     font-size: 14px;
     position: relative;
     min-height: 100%;
+    overflow-x: hidden;
 }
 
 body {
     margin-bottom: 60px;
     background-color: #F7EBE8;
+    overflow-x: hidden;
 }
 
 /* Responsive root font size */
@@ -94,6 +98,7 @@ body {
     transition: top 0.5s ease-in-out;
     border-radius: 10px;
     overflow-y: auto;
+    scrollbar-width: none;
     z-index: 1000;
     left: 50%;
     transform: translateX(-50%);
@@ -541,7 +546,7 @@ select {
 
 .scroll-wrapper {
     position: relative;
-    width: 100vw;
+    width: 110vw;
     background-color: var(--color-main);
     padding: 10px 0;
     border-top: 4px solid var(--color-secondary);
@@ -902,5 +907,149 @@ select {
     }
 
 
+/* Side Menu Styles */
+.side-menu {
+    width: 280px;
+    background: white;
+    position: fixed;
+    top: 85px;
+    left: -280px;
+    height: calc( 100vh-85px);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
 
+    .side-menu.active {
+        left: 0;
+    }
+
+.side-menu-content {
+    padding: 20px;
+}
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid #343a40; /* Dark gray border */
+    color: #343a40; /* Dark gray text */
+    background-color: #adb5bd; /* Light gray background */
+    border-radius: 6px;
+    width: 80%;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .profile-btn:hover {
+        background-color: #343a40;
+        color: white;
+    }
+.user-info-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #343a40; /* Dark gray for username */
+    margin-top: -70px;
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+.user-role-text {
+    font-size: 0.75rem;
+    color: #6c757d; /* Lighter gray for role */
+    text-align: right;
+    text-transform: capitalize;
+    margin-bottom: 50px;
+}
+.logout-btn-matching {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    background-color: #f1b0b7;
+    border: 2px solid #7e2527; /* Red border */
+    color: #7e2527;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-top: 10px;
+}
+
+    .logout-btn-matching:hover {
+        background-color: #7e2527; 
+        color: white; 
+    }
+.dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--color-main);
+    color: var(--color-main);
+    background-color: #f1b0b7; /* Light neutral background */
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-bottom: 10px;
+}
+
+    .dashboard-btn:hover {
+        background-color: var(--color-main);
+        color: white;
+    }
+.kitchen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #198754; /* Bootstrap's green */
+    color: #198754;
+    background-color: #b6d8c8;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .kitchen-btn:hover {
+        background-color: #198754;
+        color: white;
+    }
+
+
+
+
+.section-header {
+    color: #6c757d;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin: 15px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+}
 

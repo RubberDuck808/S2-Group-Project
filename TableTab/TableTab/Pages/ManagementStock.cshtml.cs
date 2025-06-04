@@ -81,7 +81,7 @@ namespace TableTab.Pages
                 return Page();
             }
         }
-        public async Task OnGetAsync(string searchTerm)
+        public async Task OnGetAsync(string searchTerm = null)
         {
             var allIngredients = _ingredientService.GetIngredients();
 

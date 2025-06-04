@@ -62,6 +62,10 @@ namespace Models.MenuItem_Models
         public bool Wheat { get; set; } = false;
         public bool Soybeans { get; set; } = false;
 
+        public List<ItemIngredientInputModel> ItemIngredients { get; set; } = new List<ItemIngredientInputModel>();
+
+        public List<ItemIngredientInputModel> AssociatedIngredients { get; set; } = new List<ItemIngredientInputModel>();
+
         public void AddAll()
         {
             Allergies.Clear();
