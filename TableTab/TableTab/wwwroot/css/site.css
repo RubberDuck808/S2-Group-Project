@@ -733,7 +733,6 @@ select {
 }
 
 .sidebar {
-    height: 100vh;
     position: sticky;
     top: 0;
     border-right: 1px solid #e5e5e5;

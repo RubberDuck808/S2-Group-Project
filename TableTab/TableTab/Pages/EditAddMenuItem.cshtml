@@ -507,8 +507,9 @@
             <th>Price</th>
             <th>Available</th>
             <th>Allergens</th>
-            <th>Nutritions</th>
             <th>INGREDIENTS</th> 
+            <th>Nutritions</th>
+            
             <th class="text-end pe-4">Actions</th>
         </tr>
     </thead>
@@ -535,7 +536,7 @@
                             <td>
                                 @if (item.AssociatedIngredients != null && item.AssociatedIngredients.Any())
                                 {
-                                    <ul class="list-unstyled mb-0" style="font-size: 0.85em;">
+                                    <ul class="list-unstyled mb-0" >
                                         @foreach (var ing in item.AssociatedIngredients)
                                         {
                                             <li>@ing.IngredientName (@ing.QuantityRequired.ToString("0.##"))</li>
@@ -544,7 +545,7 @@
                                 }
                                 else
                                 {
-                                    <small class="text-muted">None</small>
+                                    <small>None</small>
                                 }
                             </td>
                 <td>
@@ -640,7 +641,7 @@
 
                     selectedIngredients.forEach((ingredient, index) => {
                         const tagHtml = `
-                            <span class="badge bg-info text-dark me-2 mb-2 p-2 d-inline-flex align-items-center">
+                            <span class="badge bg-light text-dark me-2 mb-2 p-2 d-inline-flex align-items-center">
                                 <span class="me-2">${ingredient.name}</span>
                                 <input type="number" value="${ingredient.quantityRequired.toFixed(2)}" min="0.01" step="0.01" class="form-control form-control-sm ingredient-quantity-input" style="width: 80px;" data-id="${ingredient.id}">
                                 <button type="button" class="btn-close btn-sm ms-2 remove-ingredient-btn" data-id="${ingredient.id}" aria-label="Remove"></button>
@@ -862,6 +863,4 @@
 
         }); // End of $(document).ready()
     </script>
-}
-}
 }
