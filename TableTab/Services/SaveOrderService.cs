@@ -45,5 +45,10 @@ namespace Services
             Dictionary<string,int> roles = await _orderDB.GetUserRoles();
             return roles;
         }
+        public async Task<double> GetTotalRevenue()
+        {
+            double revenue = await _orderDB.GetTotalRevenueAsync();
+            return revenue;
+        }
     }
 }

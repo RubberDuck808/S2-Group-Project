@@ -16,7 +16,6 @@ namespace TableTab.Pages
     public class UserManagementModel : PageModel
     {
         private readonly UserService _userService;
-        // private readonly ILogger<UserManagementModel> _logger; // Optional for logging
 
         public List<UserViewModel> Users { get; set; }
 
@@ -32,26 +31,37 @@ namespace TableTab.Pages
         public int UserIdToDelete { get; set; }
 
 
-        public UserManagementModel(UserService userService /*, ILogger<UserManagementModel> logger*/)
+        public UserManagementModel(UserService userService)
         {
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
-            // _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
             Users = new List<UserViewModel>();
             AddUserModel = new AddUserViewModel();
             EditUserModel = new EditUserViewModel(); // Initialize
         }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(string searchTerm)
         {
-            // _logger.LogInformation("UserManagement page OnGetAsync called.");
-            Users = await _userService.GetAllUsersAsync();
+            var allUsers = await _userService.GetAllUsersAsync();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.ToLowerInvariant();
+                Users = allUsers.Where(u =>
+                    (u.Name != null && u.Name.ToLower().Contains(searchTerm)) ||
+                    (u.Email != null && u.Email.ToLower().Contains(searchTerm)) ||
+                    (u.Role != null && u.Role.ToLower().Contains(searchTerm))
+                ).ToList();
+            }
+            else
+            {
+                Users = allUsers;
+            }
         }
 
         // Handler to get user details for the Edit modal (called via AJAX)
         public async Task<IActionResult> OnGetUserDetailsAsync(int id)
         {
-            // _logger.LogInformation("Fetching details for user ID: {UserId}", id);
             if (id <= 0)
             {
                 return BadRequest("Invalid user ID.");
@@ -60,7 +70,6 @@ namespace TableTab.Pages
             var userToEdit = await _userService.GetUserByIdForEditAsync(id);
             if (userToEdit == null)
             {
-                // _logger.LogWarning("User with ID {UserId} not found for edit.", id);
                 return NotFound(); // Returns a 404
             }
             return new JsonResult(userToEdit); // Return data as JSON
@@ -76,13 +85,11 @@ namespace TableTab.Pages
 
             if (result.Success)
             {
-                // _logger.LogInformation("User {Email} added successfully with ID {NewUserId}.", AddUserModel.Email, result.NewUserId);
                 TempData["SuccessMessage"] = result.ErrorMessage ?? "User added successfully.";
                 return RedirectToPage(); // Reload the page to see the new user
             }
             else
             {
-                // _logger.LogError("Failed to add user {Email}: {ErrorMessage}", AddUserModel.Email, result.ErrorMessage);
                 ModelState.AddModelError(string.Empty, result.ErrorMessage ?? "An unexpected error occurred while adding the user.");
                 Users = await _userService.GetAllUsersAsync(); // Repopulate user list
                 return Page(); // Return to page, errors shown in modal (requires modal to be re-opened or handled with JS)
@@ -100,12 +107,10 @@ namespace TableTab.Pages
 
             if (result.Success)
             {
-                // _logger.LogInformation("User ID {UserId} updated successfully.", EditUserModel.Id);
                 TempData["SuccessMessage"] = result.ErrorMessage ?? "User updated successfully.";
             }
             else
             {
-                // _logger.LogError("Failed to update user ID {UserId}: {ErrorMessage}", EditUserModel.Id, result.ErrorMessage);
                 TempData["ErrorMessage"] = result.ErrorMessage ?? "An unexpected error occurred while updating the user.";
             }
             return RedirectToPage(); // Reload the page to see changes
@@ -114,11 +119,9 @@ namespace TableTab.Pages
         // Parameter name "userIdToDelete" must match the 'name' attribute of the input field in the delete form
         public async Task<IActionResult> OnPostDeleteUserAsync() // Changed to take no direct parameter, will use [BindProperty] UserIdToDelete
         {
-            // _logger.LogInformation("Attempting to delete user ID: {UserId}", UserIdToDelete);
             if (UserIdToDelete <= 0)
             {
                 TempData["ErrorMessage"] = "Invalid User ID provided for deletion.";
-                // _logger.LogWarning("Invalid User ID for deletion: {UserId}", UserIdToDelete);
                 return RedirectToPage();
             }
 
@@ -129,7 +132,6 @@ namespace TableTab.Pages
                 if (adminId == UserIdToDelete)
                 {
                     TempData["ErrorMessage"] = "You cannot delete your own administrator account.";
-                    // _logger.LogWarning("Admin user {AdminId} attempted to delete their own account.", adminId);
                     return RedirectToPage();
                 }
             }
@@ -138,12 +140,10 @@ namespace TableTab.Pages
 
             if (result.Success)
             {
-                // _logger.LogInformation("User ID {UserId} deleted successfully.", UserIdToDelete);
                 TempData["SuccessMessage"] = result.ErrorMessage ?? "User deleted successfully.";
             }
             else
             {
-                // _logger.LogError("Failed to delete user ID {UserId}: {ErrorMessage}", UserIdToDelete, result.ErrorMessage);
                 TempData["ErrorMessage"] = result.ErrorMessage ?? "An unexpected error occurred while deleting the user.";
             }
             return RedirectToPage(); // Reload the page

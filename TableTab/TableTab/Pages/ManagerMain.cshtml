@@ -7,8 +7,10 @@
 }
 
 <div class="d-flex">
-    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-
+    <main class=" col-lg-10 px-md-4" style="margin-left: 120px;">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h3>Total Revenue: <span id="totalRevenueText">Loading...</span></h3>
+        </div>
         <div style="width: 45%; max-width: 500px; display: block; margin: 20px auto;">
             <canvas id="userRolesChart"></canvas>
         </div>
@@ -33,12 +35,23 @@
 <script>
     const chartInstances = {};
 
-    async function loadChart(url, canvasId, type, labelText, colors) {
+    fetch('/ManagerMain?handler=TotalRevenue')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('totalRevenueText').textContent = `€${data.revenue.toFixed(2)}`;
+        })
+        .catch(error => {
+            console.error("Failed to load total revenue:", error);
+            document.getElementById('totalRevenueText').textContent = 'Error';
+        });
+
+    async function loadChart(url, canvasId, type, labelText, colors, yMax = null) {
         try {
             const response = await fetch(url);
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status} for ${url}`);
             }
+
             const data = await response.json();
 
             if (chartInstances[canvasId]) {
@@ -59,15 +72,15 @@
                         label: labelText,
                         data: data.values,
                         backgroundColor: colors,
-                        borderColor: '#333', // A single color for all borders, or make it an array
+                        borderColor: '#666666',
                         borderWidth: 1,
                         fill: type === 'line' ? false : true,
-                        tension: type === 'line' ? 0.3 : 0 // tension typically for line charts
+                        tension: type === 'line' ? 0.3 : 0
                     }]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true, // Pie/doughnut charts often look better with this true
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
                             position: 'bottom'
@@ -76,16 +89,16 @@
                             display: true,
                             text: labelText,
                             font: {
-                                size: 16 // Optional: adjust title font size
+                                size: 16
                             }
                         }
-                    }
-                    // You might want to add scales configuration for bar/line charts if needed
-                    // scales: type === 'bar' || type === 'line' ? {
-                    //     y: {
-                    //         beginAtZero: true
-                    //     }
-                    // } : {}
+                    },
+                    scales: (type === 'bar' || type === 'line') ? {
+                        y: {
+                            beginAtZero: true,
+                            max: yMax
+                        }
+                    } : {}
                 }
             });
         } catch (error) {
@@ -98,8 +111,14 @@
     }
 
     window.onload = () => {
-        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', ['#9966FF', '#FF9F40', '#4BC0C0', '#FFCD56', '#36A2EB']);
-        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF']);
-        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', ['#4BC0C0']);
+        // Updated pastel color palettes with more contrast
+        const pastel1 = ['#6EB5FF', '#FFB3C6', '#FFD6A5', '#A0E7E5', '#BDB2FF'];
+        const pastel2 = ['#FF8FAB', '#FDCB6E', '#A29BFE', '#81ECEC', '#FAB1A0'];
+        const pastel3 = ['#74B9FF', '#E17055', '#55EFC4', '#D63031', '#FFEAA7'];
+        const pastel4 = ['#FFADAD', '#FFD6A5', '#CAFFBF', '#9BF6FF', '#B28DFF'];
+
+        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', pastel1);
+        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', pastel2, 20);
+        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', pastel3, 20);
     };
 </script>

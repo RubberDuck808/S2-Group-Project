@@ -78,5 +78,8 @@ namespace Models.MenuItem_Models
             Allergies["wheat"] = Wheat;
             Allergies["soybeans"] = Soybeans;
         }
+
+        [Required(ErrorMessage = "Please select a ingredients.")]
+        public List<Ingredient> Ingredients { get; set; } = new List<Ingredient>();
     }
 }

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Data.SqlClient;
 using Services;
 
 namespace TableTab.Pages
@@ -43,6 +44,13 @@ namespace TableTab.Pages
             var values = roles.Values.ToArray();
 
             return new JsonResult(new { labels, values });
+        }
+        public async Task<IActionResult> OnGetTotalRevenueAsync()
+        {
+            double totalRevenue = await _saveOrderService.GetTotalRevenue();
+
+
+            return new JsonResult(new { revenue = totalRevenue });
         }
     }
 }

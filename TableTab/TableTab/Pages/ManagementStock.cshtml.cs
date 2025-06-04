@@ -31,8 +31,6 @@ namespace TableTab.Pages
              _categoryItemQueryDb = new CategoryItemQueryDb(connectionString);
             _ingredientService = ingredientService;
         }
-
-        public List<CategoryItem> Categories { get; private set; }
         public List<Ingredient> Ingredients { get; private set; }
 
         [BindProperty] public int EditId { get; set; }
@@ -60,10 +58,21 @@ namespace TableTab.Pages
 
             return RedirectToPage();
         }
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(string searchTerm)
         {
-           Categories = await _categoryItemQueryDb.GetCategories();
-           Ingredients = _ingredientService.GetIngredients();
+            var allIngredients = _ingredientService.GetIngredients();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.ToLowerInvariant();
+                Ingredients = allIngredients.Where(u =>
+                    (u.Name != null && u.Name.ToLower().Contains(searchTerm))  
+                ).ToList();
+            }
+            else
+            {
+                Ingredients = allIngredients;
+            }
         }
         public IActionResult OnPostAddItem()
         {

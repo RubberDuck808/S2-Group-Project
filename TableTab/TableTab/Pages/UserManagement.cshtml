@@ -9,7 +9,6 @@
     /* Action buttons styling */
     .action-buttons {
         display: flex;
-        justify-content: flex-end;
         gap: 8px;
     }
 
@@ -167,6 +166,9 @@
         </button>
     </div>
 
+    <div style="max-width: 800px; margin: auto;" class="mb-3">
+        <input type="text" id="liveFilter" class="form-control" placeholder="Search by name, email, or role..." />
+    </div>
 
     <!-- Users Table -->
     <div style="max-width: 800px; margin: auto;">
@@ -401,9 +403,20 @@
                 });
         }
 
-        // Your existing script for TempData success message (optional)
-        // if ('@TempData["SuccessMessage"]' !== '') {
-        //     alert('@TempData["SuccessMessage"]');
-        // }
+                document.getElementById('liveFilter').addEventListener('input', function () {
+                const filter = this.value.toLowerCase();
+                const rows = document.querySelectorAll('table tbody tr');
+
+                rows.forEach(row => {
+                    const cells = Array.from(row.getElementsByTagName('td'));
+                    const rowText = cells.map(td => td.textContent.toLowerCase()).join(' ');
+
+                    if (rowText.includes(filter)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
     </script>
 }
