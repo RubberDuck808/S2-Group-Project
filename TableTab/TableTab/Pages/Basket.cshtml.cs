@@ -140,7 +140,11 @@ namespace TableTab.Pages
                 HttpContext.Session.Set(BasketSessionKey, basket);
             }
 
+<<<<<<< HEAD
             return RedirectToPage(); // Reload page after removal
+=======
+            return new OkResult();
+>>>>>>> 02357c733e6a9716262d79dc6d37b94aef9eccaf
         }
 
 
@@ -165,7 +169,11 @@ namespace TableTab.Pages
 
                 // Clear all session data after successful payment initiation
 
+<<<<<<< HEAD
 
+=======
+                TempData["BasketUpdated"] = true;
+>>>>>>> 02357c733e6a9716262d79dc6d37b94aef9eccaf
                 return new RedirectResult(sessionUrl);
             }
             catch (Exception e)

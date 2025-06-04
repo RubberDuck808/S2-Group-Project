@@ -1,5 +1,6 @@
 ﻿@page
 @model TableTab.Pages.BasketModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
     ViewData["BodyClass"] = "hide-navbar";
 }
@@ -7,18 +8,22 @@
     <h1 class="basket-title">Basket</h1>
 
     <div class="basket-items">
+        @Html.AntiForgeryToken()
         @if (Model.BasketItems.Any())
         {
-            @foreach (var item in Model.BasketItems)
+            foreach (var item in Model.BasketItems)
             {
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
                     <span>
                         @item.Name - Price: @item.Price.ToString("C")
                     </span>
-                    <form method="post" asp-page-handler="RemoveItem" asp-route-qr="@IndexModel.Qr">
-                        <input type="hidden" name="id" value="@item.Id" />
-                        <button type="submit" class="btn btn-danger btn-sm" title="Remove item" style="margin-left: 10px;">X</button>
-                    </form>
+                    <button type="button"
+                            class="btn btn-danger btn-sm d-inline-flex align-items-center justify-content-center"
+                            title="Remove item"
+                            style="margin-left: 10px; width: 28px; height: 28px; padding: 0;"
+                            onclick="removeItem(@item.Id)">
+                        X
+                    </button>
                 </div>
             }
         }
@@ -27,35 +32,35 @@
             <span style="display: block;">No items in your basket.</span>
         }
     </div>
+
     <div class="total-table-wrapper">
         <p class="total-table">
             Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
-            Table number: @(Model.CurrentTable?.Id.ToString() ?? "Not assigned") 
+            Table number: @(Model.CurrentTable?.Id.ToString() ?? "Not assigned")
         </p>
     </div>
 
     <div class="order-now-button">
-        <form method="post" asp-page="/Basket" asp-route-qr="@IndexModel.Qr">
+        <form id="orderNowForm">
+            <input type="hidden" name="__RequestVerificationToken"
+                   value="@Antiforgery.GetTokens(HttpContext).RequestToken" />
             <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
         </form>
 
-        @if (TempData["OrderSuccess"] != null)
-        {
-            <p class="order-message" style="text-align: center; font-weight: bold;">
-                @TempData["OrderSuccess"]
-            </p>
-        }
+        <p id="orderSuccessMessage" class="order-message" style="display:none; text-align: center; font-weight: bold;"></p>
     </div>
 
+<<<<<<< HEAD
     @* <div class="pay-bill-button"> *@
     @*     <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a> *@
     @* </div>       PREVOUS BUTTON*@
 
     <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model">
+=======
+    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr" target="_blank">
+>>>>>>> 02357c733e6a9716262d79dc6d37b94aef9eccaf
         <button type="submit" class="btn btn-primary">Complete Payment</button>
     </form>
-
-
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
@@ -67,4 +72,69 @@
     </script>
 }
 
- 
+<script>
+    window.addEventListener('basketUpdated', function () {
+        const popup = document.getElementById("basket-popup");
+        if (popup) {
+            popup.style.display = "block";
+        }
+    });
+
+    function removeItem(itemId) {
+        const qr = '@Model.Qr';
+        fetch(`/Basket?handler=RemoveItem&qr=${qr}&id=${itemId}`, {
+            method: 'POST',
+            headers: {
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                refreshBasket();
+            } else {
+                console.error('Failed to remove item');
+            }
+        });
+    }
+
+    function refreshBasket() {
+        const qr = '@Model.Qr';
+        fetch(`/Basket?qr=${qr}`)
+            .then(response => response.text())
+            .then(html => {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+                document.querySelector('.basket-items').innerHTML =
+                    tempDiv.querySelector('.basket-items').innerHTML;
+                document.querySelector('.total-table-wrapper').innerHTML =
+                    tempDiv.querySelector('.total-table-wrapper').innerHTML;
+            });
+    }
+
+    // Order Now form submission without refresh
+    document.getElementById("orderNowForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent full-page reload
+
+        const qr = '@Model.Qr';
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        fetch(`/Basket?qr=${qr}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "RequestVerificationToken": token
+            },
+            body: `__RequestVerificationToken=${encodeURIComponent(token)}`
+        })
+        .then(response => response.ok ? response.text() : Promise.reject())
+        .then(() => {
+            const message = document.getElementById("orderSuccessMessage");
+            message.innerText = "Order placed successfully!";
+            message.style.display = "block";
+            refreshBasket();
+        })
+        .catch(() => {
+            alert("Failed to place order.");
+        });
+    });
+</script>
