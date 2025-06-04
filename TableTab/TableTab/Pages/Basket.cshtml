@@ -51,7 +51,7 @@
     @*     <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a> *@
     @* </div>       PREVOUS BUTTON*@
 
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr">
+    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model">
         <button type="submit" class="btn btn-primary">Complete Payment</button>
     </form>
 
