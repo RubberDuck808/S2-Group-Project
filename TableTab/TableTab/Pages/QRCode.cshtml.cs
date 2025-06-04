@@ -103,9 +103,11 @@ namespace TableTab.Pages
                     return Page();
                 }
 
+                string newUniqueId = Guid.NewGuid().ToString();
+
                 // 1. Define the data to be encoded in the QR code
                 string siteBaseUrl = _configuration["AppSettings:SiteBaseUrl"] ?? "https://your-app.com";
-                string qrDataToEncode = $"{siteBaseUrl}/menu?restaurantId={_currentRestaurantId}&table={Uri.EscapeDataString(FormInputTableNumber)}";
+                string qrDataToEncode = $"{siteBaseUrl}/?qr={newUniqueId}";
 
                 // 2. Generate QR Code object using QRCoder
                 QRCodeGenerator qrGenerator = new QRCodeGenerator();
