@@ -1,5 +1,6 @@
 ﻿@page
 @model TableTab.Pages.BasketModel
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
     ViewData["BodyClass"] = "hide-navbar";
 }
@@ -40,19 +41,16 @@
     </div>
 
     <div class="order-now-button">
-        <form method="post" asp-page="/Basket" asp-route-qr="@Model.Qr">
+        <form id="orderNowForm">
+            <input type="hidden" name="__RequestVerificationToken"
+                   value="@Antiforgery.GetTokens(HttpContext).RequestToken" />
             <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
         </form>
 
-        @if (TempData["OrderSuccess"] != null)
-        {
-            <p class="order-message" style="text-align: center; font-weight: bold;">
-                @TempData["OrderSuccess"]
-            </p>
-        }
+        <p id="orderSuccessMessage" class="order-message" style="display:none; text-align: center; font-weight: bold;"></p>
     </div>
 
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr">
+    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr" target="_blank">
         <button type="submit" class="btn btn-primary">Complete Payment</button>
     </form>
 
@@ -104,4 +102,31 @@
                     tempDiv.querySelector('.total-table-wrapper').innerHTML;
             });
     }
+
+    // Order Now form submission without refresh
+    document.getElementById("orderNowForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent full-page reload
+
+        const qr = '@Model.Qr';
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        fetch(`/Basket?qr=${qr}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "RequestVerificationToken": token
+            },
+            body: `__RequestVerificationToken=${encodeURIComponent(token)}`
+        })
+        .then(response => response.ok ? response.text() : Promise.reject())
+        .then(() => {
+            const message = document.getElementById("orderSuccessMessage");
+            message.innerText = "Order placed successfully!";
+            message.style.display = "block";
+            refreshBasket();
+        })
+        .catch(() => {
+            alert("Failed to place order.");
+        });
+    });
 </script>
