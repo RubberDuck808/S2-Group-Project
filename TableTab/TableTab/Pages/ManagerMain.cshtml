@@ -30,11 +30,11 @@
     </main>
 </div>
 
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     const chartInstances = {};
+
     fetch('/ManagerMain?handler=TotalRevenue')
         .then(response => response.json())
         .then(data => {
@@ -44,12 +44,14 @@
             console.error("Failed to load total revenue:", error);
             document.getElementById('totalRevenueText').textContent = 'Error';
         });
+
     async function loadChart(url, canvasId, type, labelText, colors, yMax = null) {
         try {
             const response = await fetch(url);
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status} for ${url}`);
             }
+
             const data = await response.json();
 
             if (chartInstances[canvasId]) {
@@ -70,34 +72,34 @@
                         label: labelText,
                         data: data.values,
                         backgroundColor: colors,
-                        borderColor: '#333', // A single color for all borders, or make it an array
+                        borderColor: '#666666',
                         borderWidth: 1,
                         fill: type === 'line' ? false : true,
-                        tension: type === 'line' ? 0.3 : 0 // tension typically for line charts
+                        tension: type === 'line' ? 0.3 : 0
                     }]
                 },
-                    options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-            legend: {
-                position: 'bottom'
-            },
-            title: {
-                display: true,
-                text: labelText,
-                font: {
-                    size: 16
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: labelText,
+                            font: {
+                                size: 16
+                            }
+                        }
+                    },
+                    scales: (type === 'bar' || type === 'line') ? {
+                        y: {
+                            beginAtZero: true,
+                            max: yMax
+                        }
+                    } : {}
                 }
-            }
-        },
-        scales: (type === 'bar' || type === 'line') ? {
-            y: {
-                beginAtZero: true,
-                max: yMax 
-            }
-        } : {}
-    }
             });
         } catch (error) {
             console.error("Chart load failed for " + canvasId + ":", error);
@@ -109,8 +111,14 @@
     }
 
     window.onload = () => {
-        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', ['#247ba0', '#735751', '#68A357', '#F18701', '#F6C5AF']);
-        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', ['#7D1D3F', '#5c80bc', '#c89933', '#606d5d', '#DB7F67'], 20);
-        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', ['#4BC0C0'],20);
+        // Updated pastel color palettes with more contrast
+        const pastel1 = ['#6EB5FF', '#FFB3C6', '#FFD6A5', '#A0E7E5', '#BDB2FF'];
+        const pastel2 = ['#FF8FAB', '#FDCB6E', '#A29BFE', '#81ECEC', '#FAB1A0'];
+        const pastel3 = ['#74B9FF', '#E17055', '#55EFC4', '#D63031', '#FFEAA7'];
+        const pastel4 = ['#FFADAD', '#FFD6A5', '#CAFFBF', '#9BF6FF', '#B28DFF'];
+
+        loadChart('/ManagerMain?handler=UserRoles', 'userRolesChart', 'pie', 'User Roles', pastel1);
+        loadChart('/ManagerMain?handler=OrdersPerItem', 'ordersPerItemChart', 'bar', 'Orders per Item', pastel2, 20);
+        loadChart('/ManagerMain?handler=OrdersPerHour', 'ordersPerHourChart', 'line', 'Orders per Hour', pastel3, 20);
     };
 </script>

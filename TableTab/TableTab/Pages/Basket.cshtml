@@ -1,6 +1,5 @@
 ﻿@page
 @model TableTab.Pages.BasketModel
-@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
     ViewData["BodyClass"] = "hide-navbar";
 }
@@ -41,26 +40,19 @@
     </div>
 
     <div class="order-now-button">
-        <form id="orderNowForm">
-            <input type="hidden" name="__RequestVerificationToken"
-                   value="@Antiforgery.GetTokens(HttpContext).RequestToken" />
+        <form method="post" asp-page="/Basket" asp-route-qr="@Model.Qr">
             <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
         </form>
 
-        <p id="orderSuccessMessage" class="order-message" style="display:none; text-align: center; font-weight: bold;"></p>
+        @if (TempData["OrderSuccess"] != null)
+        {
+            <p class="order-message" style="text-align: center; font-weight: bold;">
+                @TempData["OrderSuccess"]
+            </p>
+        }
     </div>
 
-<<<<<<< HEAD
-    @* <div class="pay-bill-button"> *@
-    @*     <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a> *@
-    @* </div>       PREVOUS BUTTON*@
-
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model">
-=======
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr" target="_blank">
->>>>>>> 02357c733e6a9716262d79dc6d37b94aef9eccaf
-        <button type="submit" class="btn btn-primary">Complete Payment</button>
-    </form>
+    <button id="completePaymentBtn" class="btn btn-primary">Complete Payment</button>
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
@@ -110,31 +102,26 @@
                     tempDiv.querySelector('.total-table-wrapper').innerHTML;
             });
     }
+</script>
 
-    // Order Now form submission without refresh
-    document.getElementById("orderNowForm").addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent full-page reload
-
+<script>
+    document.getElementById("completePaymentBtn").addEventListener("click", async () => {
         const qr = '@Model.Qr';
-        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
-
-        fetch(`/Basket?qr=${qr}`, {
-            method: "POST",
+        const response = await fetch(`/Basket?handler=CompletePayment&qr=${qr}`, {
+            method: 'POST',
             headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "RequestVerificationToken": token
-            },
-            body: `__RequestVerificationToken=${encodeURIComponent(token)}`
-        })
-        .then(response => response.ok ? response.text() : Promise.reject())
-        .then(() => {
-            const message = document.getElementById("orderSuccessMessage");
-            message.innerText = "Order placed successfully!";
-            message.style.display = "block";
-            refreshBasket();
-        })
-        .catch(() => {
-            alert("Failed to place order.");
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
         });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Open the payment URL in a new tab
+            window.open(result.url, '_blank');
+        } else {
+            alert(result.message || "Payment failed.");
+        }
     });
 </script>
+
