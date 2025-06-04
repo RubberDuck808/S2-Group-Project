@@ -6,11 +6,13 @@ html {
     font-size: 14px;
     position: relative;
     min-height: 100%;
+    overflow-x: hidden;
 }
 
 body {
     margin-bottom: 60px;
     background-color: #F7EBE8;
+    overflow-x: hidden;
 }
 
 /* Responsive root font size */
@@ -541,7 +543,7 @@ select {
 
 .scroll-wrapper {
     position: relative;
-    width: 100vw;
+    width: 110vw;
     background-color: var(--color-main);
     padding: 10px 0;
     border-top: 4px solid var(--color-secondary);
