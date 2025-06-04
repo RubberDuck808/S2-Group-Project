@@ -9,7 +9,7 @@ namespace Models
     public class AddItemResult
     {
         public bool Success { get; set; }
-        public int NewItemId { get; set; }
+        public int? NewItemId { get; set; }
         public string? ErrorMessage { get; set; }
     }
 }

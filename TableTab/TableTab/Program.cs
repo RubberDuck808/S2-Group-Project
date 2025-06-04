@@ -12,10 +12,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Services; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddScoped<ManageMenuDB>();
+builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddRazorPages();
 builder.Services.AddSignalR();
-
+builder.Services.AddScoped<ItemIngredientQueryDB>();
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<IngredientQueryDB>();
