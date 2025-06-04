@@ -15,6 +15,8 @@ using TableTab.Interfaces;
 using Stripe;
 using Stripe.Checkout;
 using MSSQL;
+using Stripe.Climate;
+using Services;
 
 namespace TableTab.Pages
 {
@@ -29,9 +31,10 @@ namespace TableTab.Pages
         private readonly IHubContext<OrderHubService> _hubContext;
         private readonly IPaymentService _paymentService;
         private readonly IngredientManipulationQueries _ingredientManipulator;
+        private readonly SaveOrderService _orderService;
 
         public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, 
-            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator)
+            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator,SaveOrderService orderService1)
         {
             _logger = logger;
             _orderHub = orderService;
@@ -39,13 +42,15 @@ namespace TableTab.Pages
             _hubContext = hubContext;
             _paymentService = paymentService;
             _ingredientManipulator = ingredientManipulator;
+            _orderService = orderService1;
         }
 
-        // This property will hold the items for display in the view
+        [BindProperty(SupportsGet = true)]
+        public string? Qr { get; set; }
         public List<Item> BasketItems { get; set; } = new List<Item>();
         public double Total { get; set; }
         public Table CurrentTable { get; set; }
-        public List<Order> TableOrders { get; set; } = new List<Order>();
+        public List<Models.Order> TableOrders { get; set; } = new List<Models.Order>();
 
         // --- OnGet ---
         public async Task OnGetAsync()
@@ -62,7 +67,7 @@ namespace TableTab.Pages
             }
 
 
-            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
+            var currentOrderInSession = HttpContext.Session.Get<Models.Order>(BasketSessionKey);
 
             if (currentOrderInSession != null && currentOrderInSession.Items != null && currentOrderInSession.Items.Any())
             {
@@ -75,19 +80,19 @@ namespace TableTab.Pages
                 _logger.LogInformation($"Total: {Total} eur");
             }
 
-            TableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
+            TableOrders = HttpContext.Session.Get<List<Models.Order>>(TableOrdersKey) ?? new List<Models.Order>();
         }
 
         // --- OnPost (Order Now) ---
         public async Task<IActionResult> OnPost([FromQuery] string? qr) // Made async Task for _orderHub call
         {
             // Retrieve the ENTIRE Order object from session
-            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
+            var currentOrderInSession = HttpContext.Session.Get<Models.Order>(BasketSessionKey);
 
             if (currentOrderInSession == null || !currentOrderInSession.Items.Any())
             {
                 TempData["OrderMessage"] = "Cannot place an empty order.";
-                return RedirectToPage(new { qr });
+                return Page();
             }
 
             _logger.LogInformation("Placing order for QR '{QrCode}' with {Count} items.", qr, currentOrderInSession.Items.Count);
@@ -96,12 +101,12 @@ namespace TableTab.Pages
             HttpContext.Session.Remove(BasketSessionKey);
             _logger.LogInformation("Basket cleared for session after placing order.");
             CurrentTable = await _dbHelper.GetTableByQrCodeAsync(IndexModel.Qr);
-            var order = new Order
+            var order = new Models.Order
             {
                 Id = Guid.NewGuid(),
                 Table = CurrentTable,
                 Items = currentOrderInSession.Items, // Directly use the list of items from the session order
-                Status = Status.PENDING,
+                Status = Status.Pending,
                 OrderDate = DateTime.Now
             };
 
@@ -114,61 +119,60 @@ namespace TableTab.Pages
             await _orderHub.SendOrderToKitchen(_hubContext, order); // Added await
 
             // Save to table's order history
-            var tableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
+            var tableOrders = HttpContext.Session.Get<List<Models.Order>>(TableOrdersKey) ?? new List<Models.Order>();
             tableOrders.Add(order);
             HttpContext.Session.Set(TableOrdersKey, tableOrders);
 
             // Clear current basket
             HttpContext.Session.Remove(BasketSessionKey);
-
+            
+            _orderService.SaveOrder(order);
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
-            return RedirectToPage(new { qr });
+            TempData["BasketUpdated"] = true;  // Set this flag
+
+            return Page();
         }
 
-        public IActionResult OnPostRemoveItem(int id)
+        public IActionResult OnPostRemoveItem([FromQuery] string? qr, int id)
         {
-            var basket = HttpContext.Session.Get<Order>(BasketSessionKey);
+            var basket = HttpContext.Session.Get<Models.Order>(BasketSessionKey);
             if (basket != null)
             {
                 basket.RemoveItem(id);
                 HttpContext.Session.Set(BasketSessionKey, basket);
             }
 
-            return RedirectToPage(); // Reload page after removal
+            return new OkResult();
         }
 
 
-        public async Task<IActionResult> OnPostCompletePayment([FromQuery] string? qr)
+        public async Task<IActionResult> OnPostCompletePaymentAsync([FromQuery] string? qr)
         {
-            // Get all orders for this table to calculate total
-            var tableOrders = HttpContext.Session.Get<List<Order>>(TableOrdersKey) ?? new List<Order>();
+            var tableOrders = HttpContext.Session.Get<List<Models.Order>>(TableOrdersKey) ?? new List<Models.Order>();
 
             if (!tableOrders.Any())
             {
-                TempData["Error"] = "No orders to pay for";
-                return RedirectToPage(new { qr });
+                return new JsonResult(new { success = false, message = "No orders to pay for" });
             }
 
             try
             {
-                // Calculate total from all orders
                 var total = tableOrders.Sum(o => o.Items.Sum(i => i.Price));
                 var totalCents = (long)(total * 100);
 
                 var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
 
-                // Clear all session data after successful payment initiation
+                // Clear session data
                 HttpContext.Session.Remove(BasketSessionKey);
                 HttpContext.Session.Remove(TableOrdersKey);
                 HttpContext.Session.Remove(KitchenSessionKey);
 
-                return new RedirectResult(sessionUrl);
+                return new JsonResult(new { success = true, url = sessionUrl });
             }
             catch (Exception e)
             {
                 _logger.LogError(e, "Payment failed");
-                TempData["Error"] = "Payment processing failed";
-                return RedirectToPage(new { qr });
+                return new JsonResult(new { success = false, message = "Payment processing failed" });
             }
         }
 
@@ -176,7 +180,7 @@ namespace TableTab.Pages
         // --- OnPostClearBasket ---
         public IActionResult OnPostClearBasket([FromQuery] string? qr)
         {
-            var currentOrderInSession = HttpContext.Session.Get<Order>(BasketSessionKey);
+            var currentOrderInSession = HttpContext.Session.Get<Models.Order>(BasketSessionKey);
             List<Item> itemsToClear = currentOrderInSession?.Items ?? new List<Item>();
 
             HttpContext.Session.Remove(BasketSessionKey);
@@ -187,7 +191,7 @@ namespace TableTab.Pages
             HttpContext.Session.Set(KitchenSessionKey, baskets);
 
             TempData["OrderMessage"] = "Your basket has been cleared.";
-            return RedirectToPage(new { qr });
+            return Page();
         }
 
 

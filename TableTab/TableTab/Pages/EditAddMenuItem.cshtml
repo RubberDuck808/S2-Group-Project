@@ -7,91 +7,234 @@
 
 @* Basic styling (place in site.css for better organization) *@
 <style>
+    /* Action buttons styling */
+    .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    /* Download button styling */
+    .Btn {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+        text-decoration: none;
+        padding: 0.5em;
+    }
+
+        .Btn:hover {
+            background-color: #709255;
+        }
+
+            .Btn:hover .svgIcon {
+                transform: translateY(5px);
+                fill: white;
+            }
+
+            .Btn:hover .icon2 {
+                border-color: rgb(235, 235, 235);
+            }
+
+            .Btn:hover .label {
+                color: white;
+            }
+
+
     body {
-        background-color: #fdf7f6;
+    background-color: #fdf7f6;
     }
     /* Approximate background from image */
     .form-section {
-        border: 1px solid #eee;
-        border-radius: 0.375rem;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-        background-color: #fff;
-        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid #eee;
+    border-radius: 0.375rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
     }
 
     .nav-tabs .nav-link.active {
-        background-color: #fdf7f6;
-        border-bottom-color: #fdf7f6;
+    background-color: #fdf7f6;
+    border-bottom-color: #fdf7f6;
     }
 
     .tab-content {
-        padding-top: 1.5rem;
+    padding-top: 1.5rem;
     }
 
     .img-thumbnail-preview {
-        max-height: 80px;
-        max-width: 120px;
-        border: 1px solid #dee2e6;
-        padding: 2px;
-        border-radius: 0.25rem;
+    max-height: 80px;
+    max-width: 120px;
+    border: 1px solid #dee2e6;
+    padding: 2px;
+    border-radius: 0.25rem;
     }
+
+
+    /* Delete button styling */
+    .delete-button {
+        position: relative;
+        padding: 0.5em;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 1em;
+        transition: transform 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .trash-svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        overflow: visible;
+        margin-bottom: 6px;
+    }
+
+    #lid-group {
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .delete-button:hover #lid-group {
+        transform: rotate(-28deg) translateY(2px);
+    }
+
+    .delete-button:active #lid-group {
+        transform: rotate(-12deg) scale(0.98);
+    }
+
+    .delete-button:hover .trash-svg {
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    .delete-button:active .trash-svg {
+        transform: scale(0.96) rotate(-1deg);
+    }
+
+    .Btn-d {
+        border: none;
+        border-radius: 12px;
+        background-color: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 70px;
+    }
+
+        .Btn-d:hover {
+            background-color: #9C5663;
+        }
+
+            .Btn-d:hover .label {
+                color: white;
+            }
+
+    .Btn:hover {
+        background-color: #709255;
+    }
+
+        .Btn:hover .svgIcon {
+            transform: translateY(5px);
+            fill: white;
+        }
+
+        .Btn:hover .icon2 {
+            border-color: rgb(235, 235, 235);
+        }
+
+        .Btn:hover .label {
+            color: white;
+        }
+
+
+        /* table */
+        
+    .table-responsive {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+        background-color: #fff;
+    }
+
+    .thead-light {
+        color: black;
+    }
+
+        .thead-light th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(224, 201, 194, 0.3); /* Light hover effect */
+    }
+
+    .table > :not(:first-child) {
+        border-top: none;
+    }
+
 </style>
 
 <div class="container mt-4 mb-5">
-    @* Button/Link to return to Dashboard - SOLID BLUE *@
-    <div class="mb-3 text-start">
-        <a asp-page="/ManagementStock" class="btn btn-sm btn-primary">
-            @* CHANGED HERE *@
-            <i class="bi bi-arrow-left-square me-1"></i>
-            Return to Dashboard
-        </a>
-    </div>
 
     <h2 class="text-center mb-4">@ViewData["Title"]</h2>
 
     @* Display TempData messages *@
     @if (TempData["SuccessMessage"] != null)
     {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">@TempData["SuccessMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
     @if (TempData["ErrorMessage"] != null)
     {
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">@TempData["ErrorMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
     @if (TempData["WarningMessage"] != null)
     {
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">@TempData["WarningMessage"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
     }
 
-    @* Tab Navigation *@
-    <ul class="nav nav-tabs" id="menuItemTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link @(Model.ActiveTab == "add" ? "active" : "")" id="add-tab" data-bs-toggle="tab" data-bs-target="#add-item-tab-pane" type="button" role="tab">Add Item</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link @(Model.ActiveTab == "edit" ? "active" : "")" id="edit-tab" data-bs-toggle="tab" data-bs-target="#edit-item-tab-pane" type="button" role="tab">Edit Item</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link @(Model.ActiveTab == "remove" ? "active" : "")" id="remove-tab" data-bs-toggle="tab" data-bs-target="#remove-item-tab-pane" type="button" role="tab">Remove Item</button>
-        </li>
-    </ul>
+    <div class="d-flex justify-content-center mb-4">
+        <!-- New wrapper div for the button -->
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" style="width: 180px;">
+            <i class="bi bi-plus-lg me-2"></i> Add New Item
+        </button>
+    </div>
 
-    @* Tab Content *@
-    <div class="tab-content" id="menuItemTabsContent">
-
-        @* ================== ADD ITEM TAB ================== *@
-        <div class="tab-pane fade @(Model.ActiveTab == "add" ? "show active" : "")" id="add-item-tab-pane" role="tabpanel">
-            <div class="row justify-content-center">
-                <div class="col-md-10 col-lg-8">
+    <!-- Add Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                
+                <div class="modal-header">         
+                    <h5 class="modal-title" id="editModalLabel">Add New Menu Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
                     <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-                        <h3 class="text-center h4 mb-3">Add New Menu Item</h3>
-
                         @* *** NEW: Menu Selection *** *@
                         <div class="mb-3">
-                            <label asp-for="AddModel.MenuId" class="form-label">Menu</label>
+                            @* <label asp-for="Categories." class="form-label">Menu</label> *@
                             <select asp-for="AddModel.MenuId" asp-items="Model.MenusSelectList" class="form-select">
                                 <option value="">-- Select Menu --</option>
                             </select>
@@ -117,8 +260,8 @@
                             @* *** NEW: Category Input *** *@
                             <div class="col-md-6">
                                 <label asp-for="AddModel.CategoryId" class="form-label">Category</label> @* Label for CategoryId *@
-                                <select asp-for="AddModel.CategoryId" asp-items="Model.CategoriesSelectList" class="form-select">
-                                    <option value="">-- Select Category (Optional) --</option> @* Default empty option *@
+                                <select asp-for="AddModel.CategoryId" asp-items="Model.CategorySelectList" class="form-control">
+                                    <option value="">-- Select Category --</option>
                                 </select>
                                 <span asp-validation-for="AddModel.CategoryId" class="text-danger"></span>
                             </div>
@@ -137,6 +280,20 @@
                             <span asp-validation-for="AddModel.Availability" class="text-danger"></span>
                         </div>
 
+                        <div class="form-section mb-4">
+                            <h5>Ingredients Required </h5>
+                            <div class="mb-2">
+                                <label for="ingredientSearch" class="form-label">Search & Add Ingredient</label>
+                                <input type="text" id="ingredientSearch" class="form-control ingredient-search-input" placeholder="Type ingredient name...">
+                                <div class="ingredient-suggestions list-group" style="position: absolute; z-index: 1051; width: calc(100% - 2rem); max-height: 200px; overflow-y: auto;">
+                                    <!-- Autocomplete suggestions will appear here -->
+                                </div>
+                            </div>
+                            <div class="selected-ingredients-container mt-2">
+                                <!-- Selected ingredient tags will appear here -->
+                            </div>
+                            <div class="no-ingredient-found text-danger mt-1" style="display:none;">Ingredient not found in your inventory.</div>
+                        </div>
 
                         @* Nutrition Section *@
                         <div class="form-section mb-4">
@@ -174,188 +331,537 @@
                                 {
                                     var allergyValue = allergy.ToLowerInvariant();
                                     var inputId = $"addChk_{allergyValue}";
-                                <div class="col">
-                                    <div class="form-check">
-                                        @* Use NAME attribute, not asp-for *@
-                                        <input name="AddModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" />
-                                        <label class="form-check-label" for="@inputId">@allergy</label>
+                                    <div class="col">
+                                        <div class="form-check">
+                                            @* Use NAME attribute, not asp-for *@
+                                            <input name="AddModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" />
+                                            <label class="form-check-label" for="@inputId">@allergy</label>
+                                        </div>
                                     </div>
-                                </div>
                                 }
                             </div>
                             <span asp-validation-for="AddModel.Allergies" class="text-danger"></span>
                         </div>
 
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-dark">Save New Item</button>
-                        </div>
+                        <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
                     </form>
                 </div>
+                
             </div>
         </div>
-        @* --- End Add Item Tab --- *@
+    </div>
 
-        @* ================== EDIT ITEM TAB ================= *@
-        <div class="tab-pane fade @(Model.ActiveTab == "edit" ? "show active" : "")" id="edit-item-tab-pane" role="tabpanel">
-            <div class="row justify-content-center">
-                <div class="col-md-10 col-lg-8">
-                    <h3 class="text-center h4 mb-3">Edit Existing Menu Item</h3>
-
-                    @* --- Item Selection Form (uses GET to reload page) --- *@
-                    <form method="get" id="selectEditItemForm">
-                        <div class="mb-4 input-group">
-                            <label for="selectItemToEdit" class="input-group-text">Item to Edit:</label>
-                            @* The asp-for binds the SelectedItemId property for the GET request *@
-                            <select asp-for="SelectedItemId" asp-items="Model.MenuItemsSelectList" class="form-select" onchange="document.getElementById('selectEditItemForm').submit();">
-                                <option value="">-- Select an Item --</option>
-                            </select>
-                        </div>
-                        @* Hidden input to tell OnGet which tab should be active after selection *@
-                        <input type="hidden" name="targetTab" value="edit" />
-                    </form>
-
-
-                    @* --- Edit Form (only shown if an item is selected) --- *@
-                    @if (Model.EditModel != null && Model.EditModel.Id > 0)
-                    {
-                    <hr class="my-4">
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Edit Menu Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
                     <form method="post" asp-page-handler="Edit" enctype="multipart/form-data">
-                        @* Important: Include hidden field for the ID being edited *@
-                        <input type="hidden" asp-for="EditModel.Id" />
+                        <input type="hidden" asp-for="EditModel.Id" id="editItemId" />
+
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
+                        <!-- Menu Selection -->
                         <div class="mb-3">
-                            <label asp-for="EditModel.Name" class="form-label"></label>
-                            <input asp-for="EditModel.Name" class="form-control" />
+                            <label asp-for="EditModel.MenuId" class="form-label">Menu</label>
+                            <select asp-for="EditModel.MenuId" asp-items="Model.MenusSelectList" class="form-select" id="editMenuId">
+                                <option value="">-- Select Menu --</option>
+                            </select>
+                            <span asp-validation-for="EditModel.MenuId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Basic Info -->
+                        <div class="mb-3">
+                            <label asp-for="EditModel.Name" class="form-label">Name</label>
+                            <input asp-for="EditModel.Name" class="form-control" id="editName" />
                             <span asp-validation-for="EditModel.Name" class="text-danger"></span>
                         </div>
+
                         <div class="mb-3">
-                            <label asp-for="EditModel.Description" class="form-label"></label>
-                            <textarea asp-for="EditModel.Description" class="form-control" rows="3"></textarea>
+                            <label asp-for="EditModel.Description" class="form-label">Description</label>
+                            <textarea asp-for="EditModel.Description" class="form-control" rows="3" id="editDescription"></textarea>
                             <span asp-validation-for="EditModel.Description" class="text-danger"></span>
                         </div>
-                        <div class="mb-3">
-                            <label asp-for="EditModel.Price" class="form-label"></label>
-                            <input asp-for="EditModel.Price" class="form-control" type="number" step="0.01" min="0" />
-                            <span asp-validation-for="EditModel.Price" class="text-danger"></span>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="EditModel.Price" class="form-label">Price</label>
+                                <input asp-for="EditModel.Price" class="form-control" type="number" step="0.01" min="0" id="editPrice" />
+                                <span asp-validation-for="EditModel.Price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EditModel.CategoryId" class="form-label">Category</label>
+                                <select asp-for="EditModel.CategoryId" asp-items="Model.CategorySelectList" class="form-select" id="editCategoryId">
+                                    <option value="">-- Select Category --</option>
+                                </select>
+                                <span asp-validation-for="EditModel.CategoryId" class="text-danger"></span>
+                            </div>
                         </div>
+
+                        <!-- Image -->
                         <div class="mb-4">
-                            <label asp-for="EditUploadedImage" class="form-label">Replace Image (Optional)</label>
+                            <label class="form-label">Current Image</label>
+                            <img id="editCurrentImage" src="" class="img-thumbnail mb-2" style="max-height: 150px;" />
+                            <label asp-for="EditUploadedImage" class="form-label">Change Image (Optional)</label>
                             <input asp-for="EditUploadedImage" class="form-control" type="file" accept="image/*">
                             <span asp-validation-for="EditUploadedImage" class="text-danger"></span>
-
-                            @* Show current image preview *@
-                            @if (!string.IsNullOrEmpty(Model.CurrentEditImageUrl))
-                                {
-                            <div class="mt-2">
-                                <label class="form-label small d-block">Current:</label>
-                                <img src="@Url.Content(Model.CurrentEditImageUrl)" alt="Current image" class="img-thumbnail-preview" />
-                            </div>
-                                }
                         </div>
 
-                        @* Nutrition Section *@
+                        <!-- Availability -->
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" asp-for="EditModel.Availability" class="form-check-input" id="editAvailability" />
+                            <label asp-for="EditModel.Availability" class="form-check-label">Available</label>
+                            <span asp-validation-for="EditModel.Availability" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-section mb-4">
+                            <h5>Ingredients Required</h5>
+                            <div class="mb-2">
+                                <label for="ingredientSearch" class="form-label">Search & Add Ingredient</label>
+                                <input type="text" id="ingredientSearch" class="form-control ingredient-search-input" placeholder="Type ingredient name...">
+                                <div class="ingredient-suggestions list-group" style="position: absolute; z-index: 1051; width: calc(100% - 2rem); max-height: 200px; overflow-y: auto;">
+                                    <!-- Autocomplete suggestions will appear here -->
+                                </div>
+                            </div>
+                            <div class="selected-ingredients-container mt-2">
+                                <!-- Selected ingredient tags will appear here -->
+                            </div>
+                            <div class="no-ingredient-found text-danger mt-1" style="display:none;">Ingredient not found in your inventory.</div>
+                        </div>
+
+                        <!-- Nutrition -->
                         <div class="form-section mb-4">
                             <h5>Nutrition (Optional)</h5>
                             <div class="row g-3">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
+                                    <label asp-for="EditModel.Calories" class="form-label">Calories</label>
+                                    <input asp-for="EditModel.Calories" type="number" step="1" min="0" class="form-control" id="editCalories" />
+                                    <span asp-validation-for="EditModel.Calories" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-3">
                                     <label asp-for="EditModel.Carbohydrates" class="form-label">Carbs (g)</label>
-                                    <input asp-for="EditModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" />
+                                    <input asp-for="EditModel.Carbohydrates" type="number" step="0.1" min="0" class="form-control" id="editCarbohydrates" />
                                     <span asp-validation-for="EditModel.Carbohydrates" class="text-danger"></span>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <label asp-for="EditModel.Proteins" class="form-label">Protein (g)</label>
-                                    <input asp-for="EditModel.Proteins" type="number" step="0.1" min="0" class="form-control" />
+                                    <input asp-for="EditModel.Proteins" type="number" step="0.1" min="0" class="form-control" id="editProteins" />
                                     <span asp-validation-for="EditModel.Proteins" class="text-danger"></span>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <label asp-for="EditModel.Fats" class="form-label">Fat (g)</label>
-                                    <input asp-for="EditModel.Fats" type="number" step="0.1" min="0" class="form-control" />
+                                    <input asp-for="EditModel.Fats" type="number" step="0.1" min="0" class="form-control" id="editFats" />
                                     <span asp-validation-for="EditModel.Fats" class="text-danger"></span>
                                 </div>
                             </div>
                         </div>
 
-                        @* Allergies Section *@
+                        <!-- Allergens -->
                         <div class="form-section mb-4">
                             <h5>Allergens Present (Optional)</h5>
                             <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
                                 @foreach (var allergy in ManageMenuItemsModel.AvailableAllergens)
-                                    {
-                                        var allergyValue = allergy.ToLowerInvariant();
-                                        var inputId = $"editChk_{allergyValue}";
-                                        // Check if this allergy is in the EditModel's list
-                                        var isChecked = Model.EditModel.Allergies?.Contains(allergyValue, StringComparer.OrdinalIgnoreCase) ?? false;
-
-                                <div class="col">
-                                    <div class="form-check">
-                                        @* Bind directly to EditModel.Allergies *@
-                                        <input name="EditModel.Allergies" type="checkbox" value="@allergyValue" id="@inputId" class="form-check-input" checked="@isChecked" />
-                                        <label class="form-check-label" for="@inputId">@allergy</label>
+                                {
+                                    var allergyValue = allergy.ToLowerInvariant();
+                                    <div class="col">
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                   name="EditModel.Allergies[@allergyValue]"
+                                                   value="true"
+                                            @(Model.EditModel.Allergies.ContainsKey(allergyValue) && Model.EditModel.Allergies[allergyValue] ? "checked" : "")
+                                                   class="form-check-input allergen-checkbox"
+                                                   id="editAllergen-@allergyValue" />
+                                            <label class="form-check-label" for="editAllergen-@allergyValue">@allergy</label>
+                                        </div>
                                     </div>
-                                </div>
-                                    }
+                                }
                             </div>
-                            <span asp-validation-for="EditModel.Allergies" class="text-danger"></span>
                         </div>
 
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-dark">Save Changes</button>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
                         </div>
                     </form>
-                    }
-                    else if (Model.SelectedItemId == null && Model.ActiveTab == "edit") // Only show if on edit tab and *nothing* is selected
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.AllMenuItems != null && Model.AllMenuItems.Any())
+    {
+         <div class="table-responsive">
+             <table class="table table-hover align-middle mb-0">
+    <thead class="thead-light">
+        <tr>
+            <th class="ps-4">Image</th>
+            <th>Name</th>
+            <th>Menu</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Available</th>
+            <th>Allergens</th>
+            <th>Nutritions</th>
+            <th>INGREDIENTS</th> 
+            <th class="text-end pe-4">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.AllMenuItems)
+        {
+            <tr>
+                <td class="ps-4"><img src="@item.Image" style="width:150px; height:100px;" /></td>
+                <td>@item.Name</td>
+                <td>@item.Menus.FirstOrDefault()?.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Categories.FirstOrDefault()?.Name</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@(item.Availability ? "Yes" : "No")</td>
+                <td>
+                    @foreach (var allergen in item.Allergies)
                     {
-                    <div class="alert alert-info text-center mt-4">Please select an item from the dropdown above to edit its details.</div>
+                        if (allergen.Value != false)
+                        {
+                            <p>@allergen.Key</p>
+                        }
                     }
+                </td>
+                            <td>
+                                @if (item.AssociatedIngredients != null && item.AssociatedIngredients.Any())
+                                {
+                                    <ul class="list-unstyled mb-0" style="font-size: 0.85em;">
+                                        @foreach (var ing in item.AssociatedIngredients)
+                                        {
+                                            <li>@ing.IngredientName (@ing.QuantityRequired.ToString("0.##"))</li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <small class="text-muted">None</small>
+                                }
+                            </td>
+                <td>
+                    Calories: @item.Calories<br />
+                    Carbohydrates: @item.Carbohydrates<br />
+                    Proteins: @item.Proteins<br />
+                    Fats: @item.Fats
+                </td>
+                <td class="text-end pe-4">
+                    <div class="action-buttons">
+                        <button type="button" class="Btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editModal"
+                                data-id="@item.Id"
+                                data-name="@item.Name"
+                                data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                data-description="@item.Description"
+                                data-menuid="@item.MenuId"
+                                data-categoryid="@item.CategoryId"
+                                data-availability="@item.Availability"
+                                data-calories="@item.Calories"
+                                data-carbohydrates="@item.Carbohydrates"
+                                data-proteins="@item.Proteins"
+                                data-fats="@item.Fats"
+                                data-allergens='@System.Text.Json.JsonSerializer.Serialize(item.Allergies)'
+                                data-image="@item.Image">
+                            <i class="bi bi-pencil"></i>
+                            <span class="label">Edit</span>
+                        </button>
 
+                        <form method="post" asp-page-handler="Remove"
+                              onsubmit="return confirm('Are you sure you want to delete this item?');"
+                              style="display:inline;">
+                            <input type="hidden" name="ItemToRemoveId" value="@item.Id" />
+                            <button type="submit" class="delete-button Btn-d" aria-label="Delete item">
+                                <svg class="trash-svg"
+                                     viewBox="0 -10 64 74"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <g id="trash-can">
+                                        <rect x="12.5" y="20" width="45" height="50" rx="3" ry="3" fill="#820000"></rect>
+                                        <g transform-origin="12 18" id="lid-group">
+                                            <rect x="9.5" y="8" width="54" height="6" rx="2" ry="2" fill="#9F1212"></rect>
+                                            <rect x="24" y="3.5" width="24" height="4" rx="2" ry="2" fill="#9F1212"></rect>
+                                        </g>
+                                    </g>
+                                </svg>
+                                <span class="label">Delete</span>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
 
-                </div>
-            </div>
-        </div>
+         </div>
+        
 
-        @* ================= REMOVE ITEM TAB ================ *@
-        <div class="tab-pane fade @(Model.ActiveTab == "remove" ? "show active" : "")" id="remove-item-tab-pane" role="tabpanel">
-            <div class="row justify-content-center">
-                <div class="col-md-10 col-lg-8">
-                    <h3 class="text-center h4 mb-3">Remove Menu Item</h3>
-                    <p class="text-center text-muted">Select an item from the list below and click remove.</p>
+    }
+    else
+    {
+        <p>No menu items found.</p>
+    }
 
-                    @* --- Remove Item Form (Uses POST) --- *@
-                    <form method="post" asp-page-handler="Remove" id="removeItemForm">
-                        <div class="mb-3 input-group">
-                            <label for="selectItemToRemove" class="input-group-text">Item to Remove:</label>
-                            @* asp-for binds the ItemToRemoveId property for the POST request *@
-                            <select asp-for="ItemToRemoveId" asp-items="Model.MenuItemsSelectList" class="form-select" required>
-                                <option value="">-- Select an Item --</option>
-                            </select>
-                        </div>
-                        <span asp-validation-for="ItemToRemoveId" class="text-danger d-block mb-3"></span> @* Validation message for dropdown *@
-
-
-                        <div class="d-grid mt-4">
-                            @{
-                                // Prepare confirmation script safely
-                                string removeConfirmScript = "return confirm('Are you sure you want to permanently remove the selected item? This cannot be undone.');";
-                            }
-                            <button type="submit" class="btn btn-danger" onclick="@removeConfirmScript">Remove Selected Item</button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
-
-    </div> @* End Tab Content *@
-
-</div> @* End Container *@
+</div> 
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-        // Optional: Add any client-side enhancements here if needed later
-        console.log("Manage Menu Items page scripts loaded.");
+        $(document).ready(function () { // Main jQuery ready function
+
+            // --- START: Ingredient Selector Logic ---
+            function initializeIngredientSelector(modalId, formPrefix, menuIdFieldSelector) {
+                const modalElement = $(modalId);
+                // Ensure selectors are specific to the current modal instance
+                const searchInput = modalElement.find('.ingredient-search-input');
+                const suggestionsContainer = modalElement.find('.ingredient-suggestions');
+                const selectedContainer = modalElement.find('.selected-ingredients-container');
+                const notFoundMessage = modalElement.find('.no-ingredient-found');
+                let selectedIngredients = []; // Holds {id, name, quantityRequired}
+
+                console.log(`Initializing ingredient selector for: ${modalId}, prefix: ${formPrefix}, menuField: ${menuIdFieldSelector}`);
+                console.log("Search input found:", searchInput.length);
+
+
+                function renderSelectedIngredients() {
+                    selectedContainer.empty();
+                    // Clear any existing hidden inputs for this section before re-adding
+                    modalElement.find(`input[name^="${formPrefix}.ItemIngredients"]`).remove(); // Scope to modal
+
+                    selectedIngredients.forEach((ingredient, index) => {
+                        const tagHtml = `
+                            <span class="badge bg-info text-dark me-2 mb-2 p-2 d-inline-flex align-items-center">
+                                <span class="me-2">${ingredient.name}</span>
+                                <input type="number" value="${ingredient.quantityRequired.toFixed(2)}" min="0.01" step="0.01" class="form-control form-control-sm ingredient-quantity-input" style="width: 80px;" data-id="${ingredient.id}">
+                                <button type="button" class="btn-close btn-sm ms-2 remove-ingredient-btn" data-id="${ingredient.id}" aria-label="Remove"></button>
+                            </span>`;
+                        selectedContainer.append(tagHtml);
+
+                        // Add hidden inputs for form submission
+                        // These need to be appended to a part of the form, selectedContainer is fine.
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].IngredientId" value="${ingredient.id}" />`);
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].QuantityRequired" value="${ingredient.quantityRequired.toFixed(2)}" class="hidden-qty-${ingredient.id}" />`);
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].IngredientName" value="${ingredient.name}" />`);
+                    });
+                }
+
+                searchInput.on('keyup', function () {
+                    const searchTerm = $(this).val();
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+
+                    if (searchTerm.length < 2) return;
+
+                    let currentMenuId = modalElement.find(menuIdFieldSelector).val(); // Scope to modal
+                    console.log("Searching ingredients for menuId:", currentMenuId, "term:", searchTerm);
+
+
+                    $.ajax({
+                        url: '@Url.Page(null, "SearchIngredients")',
+                        type: 'GET',
+                        data: { term: searchTerm, menuId: currentMenuId },
+                        success: function (data) {
+                            console.log("Ingredient search data:", data);
+                            if (data.error) {
+                                console.error("Error fetching ingredients:", data.error);
+                                notFoundMessage.text(data.error).show();
+                                return;
+                            }
+                            if (data && data.length > 0) {
+                                data.forEach(function (item) {
+                                    if (!selectedIngredients.find(si => si.id === item.id)) {
+                                        suggestionsContainer.append(
+                                            $('<a href="#" class="list-group-item list-group-item-action"></a>')
+                                                .text(item.label)
+                                                .data('ingredient', item)
+                                        );
+                                    }
+                                });
+                                if (suggestionsContainer.children().length > 0) suggestionsContainer.show();
+                                else if (searchTerm) notFoundMessage.text('All matches already added or not found.').show();
+
+                            } else if (searchTerm) {
+                                notFoundMessage.text('No ingredients found matching your search.').show();
+                            }
+                        },
+                        error: function (xhr) {
+                             console.error("AJAX Error fetching ingredients:", xhr.responseText);
+                             notFoundMessage.text('Error fetching ingredients. Check console.').show();
+                        }
+                    });
+                });
+
+                suggestionsContainer.on('click', '.list-group-item', function (e) {
+                    e.preventDefault();
+                    const ingredientData = $(this).data('ingredient');
+                    if (ingredientData && !selectedIngredients.find(si => si.id === ingredientData.id)) {
+                        selectedIngredients.push({
+                            id: ingredientData.id,
+                            name: ingredientData.label,
+                            quantityRequired: 1.00
+                        });
+                        renderSelectedIngredients();
+                    }
+                    searchInput.val('');
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+                });
+
+                selectedContainer.on('click', '.remove-ingredient-btn', function () {
+                    const idToRemove = $(this).data('id');
+                    selectedIngredients = selectedIngredients.filter(ing => ing.id !== idToRemove);
+                    renderSelectedIngredients();
+                });
+
+                selectedContainer.on('change keyup mouseup', '.ingredient-quantity-input', function () {
+                    const idToUpdate = $(this).data('id');
+                    let newQuantity = parseFloat($(this).val());
+                    if (isNaN(newQuantity) || newQuantity < 0.01) newQuantity = 0.01;
+
+                    const ingredient = selectedIngredients.find(ing => ing.id === idToUpdate);
+                    if (ingredient) {
+                        ingredient.quantityRequired = newQuantity;
+                        modalElement.find(`.hidden-qty-${idToUpdate}`).val(newQuantity.toFixed(2)); // Scope to modal
+                    }
+                    $(this).val(newQuantity.toFixed(2));
+                });
+
+                modalElement.data('setIngredients', function(ingredientsData) {
+                    console.log("Setting ingredients for modal:", modalId, ingredientsData);
+                    selectedIngredients = [];
+                    if (ingredientsData && ingredientsData.length > 0) {
+                        ingredientsData.forEach(ing => {
+                            selectedIngredients.push({
+                                id: ing.ingredientId,
+                                name: ing.ingredientName,
+                                quantityRequired: parseFloat(ing.quantityRequired) || 1.00
+                            });
+                        });
+                    }
+                    renderSelectedIngredients();
+                });
+
+                modalElement.on('hidden.bs.modal', function () {
+                    console.log("Modal hidden, clearing ingredients for:", modalId);
+                    searchInput.val('');
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+                    selectedIngredients = [];
+                    renderSelectedIngredients();
+                });
+            }
+
+            // Initialize for Add Modal (Note: IDs are case-sensitive, ensure they match generated HTML)
+            // For <select asp-for="AddModel.MenuId" ...> the ID is typically "AddModel_MenuId"
+            initializeIngredientSelector('#exampleModal', 'AddModel', '#AddModel_MenuId');
+
+            // Initialize for Edit Modal
+            initializeIngredientSelector('#editModal', 'EditModel', '#editMenuId');
+            // --- END: Ingredient Selector Logic ---
+
+
+            // --- START: Edit Modal Population Logic ---
+            let lastClickedEditButton = null;
+
+            // Use the class on your actual edit buttons, which is 'Btn'
+            // And delegate the event to the body in case table rows are dynamically added/removed
+            $('body').on('click', 'button.Btn[data-bs-target="#editModal"]', function() {
+                lastClickedEditButton = this; // Store the button that was clicked
+
+                const itemId = $(this).data('id'); // Get item ID from the button
+
+                console.log("Edit button clicked for item ID:", itemId);
+
+                // AJAX call to get full item details, including ingredients
+                $.ajax({
+                    url: '@Url.Page(null, "ItemDetails")', // Ensure this handler exists and returns itemIngredients
+                    type: 'GET',
+                    data: { itemId: itemId },
+                    success: function(response) {
+                        console.log("ItemDetails response:", response);
+                        if (!response) {
+                            alert('Could not load item details.');
+                            return;
+                        }
+
+                        // Populate standard fields from response
+                        $('#editItemId').val(response.id);
+                        $('#editMenuId').val(response.menuId); // Will be set again on 'shown.bs.modal' for reliability
+                        $('#editName').val(response.name);
+                        $('#editDescription').val(response.description);
+                        $('#editPrice').val(response.price); // Ensure price is just number, not formatted with "C"
+                        $('#editCategoryId').val(response.categoryId); // Will be set again on 'shown.bs.modal'
+                        $('#editCurrentImage').attr('src', response.imagePath || '/images/placeholder.png').toggle(!!response.imagePath);
+                        $('#editAvailability').prop('checked', response.availability);
+                        $('#editCalories').val(response.calories || '');
+                        $('#editCarbohydrates').val(response.carbohydrates || '');
+                        $('#editProteins').val(response.proteins || '');
+                        $('#editFats').val(response.fats || '');
+
+                        // Populate allergens
+                        $('#editModal .allergen-checkbox').prop('checked', false); // Clear existing
+                        if(response.allergies) {
+                            for (const allergyKey in response.allergies) {
+                                if (response.allergies[allergyKey]) {
+                                     $(`#editModal input.allergen-checkbox[id='editAllergen-${allergyKey.toLowerCase()}']`).prop('checked', true);
+                                }
+                            }
+                        }
+
+                        // Set ingredients using the exposed method from initializeIngredientSelector
+                        $('#editModal').data('setIngredients')(response.itemIngredients || []);
+
+                        // Now show the modal
+                        $('#editModal').modal('show');
+                    },
+                    error: function(xhr) {
+                        console.error("Failed to load item details for editing:", xhr.responseText);
+                        alert('Failed to load item details for editing. Check console.');
+                    }
+                });
+            });
+
+            $('#editModal').on('shown.bs.modal', function() {
+                if (!lastClickedEditButton) return; // Safety check
+
+                // Re-set select dropdowns here to ensure they are correctly selected
+                // after the modal is fully visible and options are rendered.
+                const itemMenuId = $(lastClickedEditButton).data('menuid');
+                const itemCategoryId = $(lastClickedEditButton).data('categoryid');
+
+                const menuSelect = document.getElementById('editMenuId');
+                if (menuSelect) menuSelect.value = itemMenuId || '';
+
+                const categorySelect = document.getElementById('editCategoryId');
+                if (categorySelect) categorySelect.value = itemCategoryId || '';
+            });
+
+            $('#editModal').on('hidden.bs.modal', function() {
+                lastClickedEditButton = null; // Reset
+                // The ingredient selector's own 'hidden.bs.modal' will clear its state
+            });
+            // --- END: Edit Modal Population Logic ---
+
+
+            // Hide suggestions when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.ingredient-search-input, .ingredient-suggestions').length) {
+                    $('.ingredient-suggestions').empty().hide();
+                }
+            });
+
+        }); // End of $(document).ready()
     </script>
+}
+}
 }

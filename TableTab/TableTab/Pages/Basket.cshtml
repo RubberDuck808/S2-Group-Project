@@ -1,4 +1,5 @@
 ﻿@page
+@using System.Globalization
 @model TableTab.Pages.BasketModel
 @{
     ViewData["BodyClass"] = "hide-navbar";
@@ -7,18 +8,22 @@
     <h1 class="basket-title">Basket</h1>
 
     <div class="basket-items">
+        @Html.AntiForgeryToken()
         @if (Model.BasketItems.Any())
         {
-            @foreach (var item in Model.BasketItems)
+            foreach (var item in Model.BasketItems)
             {
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
                     <span>
-                        @item.Name - Price: @item.Price.ToString("C")
+                        @item.Name - Price: @item.Price.ToString("C", new CultureInfo("nl-NL"))
                     </span>
-                    <form method="post" asp-page-handler="RemoveItem">
-                        <input type="hidden" name="id" value="@item.Id" />
-                        <button type="submit" class="btn btn-danger btn-sm" title="Remove item" style="margin-left: 10px;">X</button>
-                    </form>
+                    <button type="button"
+                            class="btn btn-danger btn-sm d-inline-flex align-items-center justify-content-center"
+                            title="Remove item"
+                            style="margin-left: 10px; width: 28px; height: 28px; padding: 0;"
+                            onclick="removeItem(@item.Id)">
+                        X
+                    </button>
                 </div>
             }
         }
@@ -27,15 +32,16 @@
             <span style="display: block;">No items in your basket.</span>
         }
     </div>
+
     <div class="total-table-wrapper">
         <p class="total-table">
-            Total: @(Model.Total > 0 ? Model.Total.ToString("C") : "---") <br />
-            Table number: @(Model.CurrentTable?.Id.ToString() ?? "Not assigned") 
+            Total: @(Model.Total > 0 ? Model.Total.ToString("C", new CultureInfo("nl-NL")) : "---") <br />
+            Table number: @(Model.CurrentTable?.Id.ToString() ?? "Not assigned")
         </p>
     </div>
 
     <div class="order-now-button">
-        <form method="post">
+        <form method="post" asp-page="/Basket" asp-route-qr="@Model.Qr">
             <button id="orderNowButton" class="btn btn-primary" type="submit">Order Now</button>
         </form>
 
@@ -47,15 +53,76 @@
         }
     </div>
 
-    @* <div class="pay-bill-button"> *@
-    @*     <a asp-page="/Payment" class="btn btn-secondary" target="_top">Pay Table Bill</a> *@
-    @* </div>       PREVOUS BUTTON*@
-
-    <form method="post" asp-page-handler="CompletePayment" target="_blank">
-        <button type="submit" class="btn btn-primary">Complete Payment</button>
-    </form>
-
-
+    <button id="completePaymentBtn" class="btn btn-primary">Complete Payment</button>
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
+
+@if (TempData["BasketUpdated"] != null)
+{
+    <script>
+        window.parent.dispatchEvent(new CustomEvent('basketUpdated'));
+    </script>
+}
+
+<script>
+    window.addEventListener('basketUpdated', function () {
+        const popup = document.getElementById("basket-popup");
+        if (popup) {
+            popup.style.display = "block";
+        }
+    });
+
+    function removeItem(itemId) {
+        const qr = '@Model.Qr';
+        fetch(`/Basket?handler=RemoveItem&qr=${qr}&id=${itemId}`, {
+            method: 'POST',
+            headers: {
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                refreshBasket();
+            } else {
+                console.error('Failed to remove item');
+            }
+        });
+    }
+
+    function refreshBasket() {
+        const qr = '@Model.Qr';
+        fetch(`/Basket?qr=${qr}`)
+            .then(response => response.text())
+            .then(html => {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+                document.querySelector('.basket-items').innerHTML =
+                    tempDiv.querySelector('.basket-items').innerHTML;
+                document.querySelector('.total-table-wrapper').innerHTML =
+                    tempDiv.querySelector('.total-table-wrapper').innerHTML;
+            });
+    }
+</script>
+
+<script>
+    document.getElementById("completePaymentBtn").addEventListener("click", async () => {
+        const qr = '@Model.Qr';
+        const response = await fetch(`/Basket?handler=CompletePayment&qr=${qr}`, {
+            method: 'POST',
+            headers: {
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Open the payment URL in a new tab
+            window.open(result.url, '_blank');
+        } else {
+            alert(result.message || "Payment failed.");
+        }
+    });
+</script>
+

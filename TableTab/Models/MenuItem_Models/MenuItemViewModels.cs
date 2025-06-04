@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Models.MenuItem_Models;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -35,5 +36,7 @@ namespace TableTab.ViewModels // Or your preferred ViewModels namespace
         public double? Fats { get; set; }
 
         public List<string>? Allergies { get; set; } = new List<string>();
+        public List<ItemIngredientInputModel> ItemIngredients { get; set; } = new List<ItemIngredientInputModel>();
     }
+
 }

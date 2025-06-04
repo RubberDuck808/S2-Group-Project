@@ -1,42 +1,92 @@
-﻿@page
+﻿@page "{restaurantId:int}"
 @model TableTab.Pages.WhitelabelModel
 @{
     ViewData["Title"] = "Whitelabel Settings";
+    Layout = null;
+    Layout = "_LayoutSidebars";
 }
 
 <div class="container mt-4">
-     <h1>Whitelabel Settings</h1> 
+    <h1>Whitelabel Settings</h1>
 
-     <form method="post" class="mt-4"> 
-         <div class="row">
+    <form method="post" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" asp-for="Settings.RestaurantId" />
+
+        <div class="row">
             <div class="col-md-6">
+                <!-- Primary/Secondary Colors -->
                 <div class="form-group mb-3">
                     <label asp-for="Settings.PrimaryColor">Primary Color</label>
-                    <input type="color" asp-for="Settings.PrimaryColor" class="form-control form-control-color" />
-                    <span asp-validation-for="Settings.PrimaryColor" class="text-danger"></span>
+                    <input type="color" asp-for="Settings.PrimaryColor" class="form-control" />
                 </div>
-
                 <div class="form-group mb-3">
                     <label asp-for="Settings.SecondaryColor">Secondary Color</label>
-                    <input type="color" asp-for="Settings.SecondaryColor" class="form-control form-control-color" />
-                    <span asp-validation-for="Settings.SecondaryColor" class="text-danger"></span>
+                    <input type="color" asp-for="Settings.SecondaryColor" class="form-control" />
+                </div>
+
+                <!-- Company Name, Theme, Font -->
+                <div class="form-group mb-3">
+                    <label asp-for="Settings.CompanyName">Company Name</label>
+                    <input asp-for="Settings.CompanyName" class="form-control" />
+                </div>
+                <div class="form-group mb-3 d-none">
+                    <label asp-for="Settings.Theme">Theme</label>
+                    <input asp-for="Settings.Theme" class="form-control" />
+                </div>
+                <div class="form-group mb-3 d-none">
+                    <label asp-for="Settings.FontFamily">Font Family</label>
+                    <input asp-for="Settings.FontFamily" class="form-control" />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <!-- Upload Logo -->
+                <div class="form-group mb-3">
+                    <label for="LogoFile">Upload Logo</label>
+                    <input type="file" name="LogoFile" class="form-control" accept=".svg,.png,.jpg,.jpeg" />
+                </div>
+
+                <div class="form-group mb-3 d-none">
+                    <label asp-for="Settings.FaviconUrl">Favicon URL</label>
+                    <input asp-for="Settings.FaviconUrl" class="form-control" />
+                </div>
+
+                <!-- Custom Code Blocks -->
+                <div class="form-group mb-3 d-none">
+                    <label asp-for="Settings.CustomCss">Custom CSS</label>
+                    <textarea asp-for="Settings.CustomCss" class="form-control"></textarea>
+                </div>
+                <div class="form-group mb-3 d-none">
+                    <label asp-for="Settings.CustomJs">Custom JS</label>
+                    <textarea asp-for="Settings.CustomJs" class="form-control"></textarea>
                 </div>
             </div>
         </div>
 
-        
+        <!-- Other Fields -->
+        <div class="form-group mb-3 d-none">
+            <label asp-for="Settings.HeaderHtml">Header HTML</label>
+            <textarea asp-for="Settings.HeaderHtml" class="form-control"></textarea>
+        </div>
+        <div class="form-group mb-3 d-none">
+            <label asp-for="Settings.FooterHtml">Footer HTML</label>
+            <textarea asp-for="Settings.FooterHtml" class="form-control"></textarea>
+        </div>
+        <div class="form-group mb-3 d-none">
+            <label asp-for="Settings.CustomMetaTags">Custom Meta Tags</label>
+            <textarea asp-for="Settings.CustomMetaTags" class="form-control"></textarea>
+        </div>
 
+        <!-- Submit -->
         <div class="mt-4">
             <button type="submit" class="btn btn-primary">Save Changes</button>
-            <a href="/" class="btn btn-secondary">Cancel</a>
         </div>
     </form>
 
+
     @if (!string.IsNullOrEmpty(Model.Message))
     {
-        <div class="alert alert-info mt-3">
-            @Model.Message
-        </div>
+        <div class="alert alert-info mt-3">@Model.Message</div>
     }
 </div>
 

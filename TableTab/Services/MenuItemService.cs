@@ -1,58 +1,57 @@
-﻿using Models.MenuItem_Models;
+﻿using DTO;
+// using Microsoft.Data.SqlClient; // No longer directly needed in this service
+using Models;
+using Models.MenuItem_Models;
 using MSSQL; // Your DAL namespace
+using Services;
+
+// using Services; // Usually, a class in the Services namespace doesn't reference the namespace itself
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using TableTab.ViewModels; // Your ViewModels namespace
+using TableTab.Models;
+using TableTab.ViewModels;
 
-namespace TableTab.Services // Or your preferred Services namespace
+namespace TableTab.Services
 {
-    // Result object for Add operation
-    public class AddItemResult
-    {
-        public bool Success { get; set; }
-        public int NewItemId { get; set; }
-        public string? ErrorMessage { get; set; }
-    }
-
-    // Result object for Update operation
-    public class UpdateItemResult
-    {
-        public bool Success { get; set; }
-        public string? ErrorMessage { get; set; }
-        public string? OldImagePathToPotentiallyDelete { get; set; } // Path of the image that was replaced
-    }
-
-    // Result object for Delete operation
-    public class DeleteItemResult
-    {
-        public bool Success { get; set; }
-        public string? ErrorMessage { get; set; }
-        public string? ImagePathToPotentiallyDelete { get; set; } // Path of the image associated with the deleted item
-    }
-
-
     public class MenuItemService
     {
         private readonly ManageMenuDB _menuDb; // DAL
+        private readonly ItemIngredientQueryDB _itemIngredientQueryDB;
 
-        public MenuItemService(ManageMenuDB menuDb)
+        // Remove _connectionString field from here, ManageMenuDB handles its own.
+        // private readonly string _connectionString;
+
+        public MenuItemService(ManageMenuDB menuDb, ItemIngredientQueryDB itemIngredientQueryDB)
         {
             _menuDb = menuDb ?? throw new ArgumentNullException(nameof(menuDb));
+            _itemIngredientQueryDB = itemIngredientQueryDB ?? throw new ArgumentNullException(nameof(itemIngredientQueryDB));
         }
-        public async Task<IEnumerable<dynamic>> GetCategoriesForSelectListAsync()
+
+        public async Task<List<Menu>> GetCategoriesForSelectListAsync()
         {
-            // Assuming _menuDb has a method to fetch categories
-            // This is similar to GetItemsForSelectListAsync or GetMenusForSelectListAsync
-            return await _menuDb.GetCategoriesFromDbForSelectListAsync(); // You'll need to implement this in ManageMenuDB
+            // Assuming _menuDb has a method to fetch categories that returns List<Menu>
+            // (as per your previous working setup)
+            return await _menuDb.GetCategoriesFromDbForSelectListAsync();
         }
+
+        // ***** THIS IS THE CRITICAL CHANGE *****
+        public async Task<MenuDetailsDto?> GetMenuDetailsByIdAsync(int menuId)
+        {
+            if (menuId <= 0) return null; // Basic validation
+
+            // Delegate the database call to the ManageMenuDB service
+            // The GetMenuDetailsFromDbAsync method needs to exist in ManageMenuDB.cs
+            return await _menuDb.GetMenuDetailsFromDbAsync(menuId);
+        }
+        // ***** END OF CRITICAL CHANGE *****
+
 
         public async Task<AddItemResult> AddMenuItemAsync(AddMenuItemViewModel model, string? relativeImagePath)
         {
             if (model == null) throw new ArgumentNullException(nameof(model));
 
-            // Map ViewModel Allergens (List<string>) to Boolean Flags
             var allergiesLower = model.Allergies?.Select(a => a.ToLowerInvariant()).ToHashSet() ?? new HashSet<string>();
             bool milk = allergiesLower.Contains("milk");
             bool eggs = allergiesLower.Contains("eggs");
@@ -89,58 +88,77 @@ namespace TableTab.Services // Or your preferred Services namespace
 
         public async Task<UpdateItemResult> UpdateMenuItemAsync(EditMenuItemViewModel model, string? newRelativeImagePath)
         {
-            if (model == null) throw new ArgumentNullException(nameof(model));
-
-            // --- Map List<string> Allergies back to boolean flags for DAL ---
-            var allergiesLower = model.Allergies?.Select(a => a.ToLowerInvariant()).ToHashSet() ?? new HashSet<string>();
-            bool milk = allergiesLower.Contains("milk");
-            bool eggs = allergiesLower.Contains("eggs");
-            bool fish = allergiesLower.Contains("fish");
-            bool peanuts = allergiesLower.Contains("peanuts");
-            bool wheat = allergiesLower.Contains("wheat");
-            bool soybeans = allergiesLower.Contains("soybeans");
-            // --- End allergy mapping ---
-
-            string? oldImagePathFromDb = null;
-            bool isNewImageProvided = !string.IsNullOrWhiteSpace(newRelativeImagePath);
-            // Fetch current image path only if ID is valid
-            string? imagePathToSaveInDb = model.Id > 0 ? await _menuDb.GetItemImageUrlAsync(model.Id) : null;
-
-            if (isNewImageProvided)
-            {
-                oldImagePathFromDb = imagePathToSaveInDb;
-                imagePathToSaveInDb = newRelativeImagePath;
-            }
+            if (model == null)
+                throw new ArgumentNullException(nameof(model));
 
             try
             {
-                // Pass the mapped boolean flags to the DAL
+                model.AddAll();
+
+                bool milk = model.Allergies.GetValueOrDefault("milk", false);
+                bool eggs = model.Allergies.GetValueOrDefault("eggs", false);
+                bool fish = model.Allergies.GetValueOrDefault("fish", false);
+                bool peanuts = model.Allergies.GetValueOrDefault("peanuts", false);
+                bool wheat = model.Allergies.GetValueOrDefault("wheat", false);
+                bool soybeans = model.Allergies.GetValueOrDefault("soybeans", false);
+
+                string? oldImagePath = null;
+                string? imagePathToUse = await _menuDb.GetItemImageUrlAsync(model.Id); // Get current before potentially changing
+
+                if (!string.IsNullOrWhiteSpace(newRelativeImagePath))
+                {
+                    oldImagePath = imagePathToUse; // Store the old one if a new one is provided
+                    imagePathToUse = newRelativeImagePath;
+                }
+                // If newRelativeImagePath is null/whitespace, imagePathToUse remains the current image path.
+                // If you want to allow clearing the image, this logic might need adjustment
+                // or pass an explicit signal to _menuDb.UpdateItemAsync.
+
                 bool success = await _menuDb.UpdateItemAsync(
-                    id: model.Id, name: model.Name,
-                    description: model.Description, price: model.Price, /*category: model.CategoryId,*/
-                    imageUrl: imagePathToSaveInDb,
-                    availability: model.Availability, calories: model.Calories, proteins: model.Proteins,
-                    carbohydrates: model.Carbohydrates, fats: model.Fats,
-                    milk: milk, eggs: eggs, fish: fish, // Use mapped booleans
-                    peanuts: peanuts, wheat: wheat, soybeans: soybeans // Use mapped booleans
+                    id: model.Id,
+                    name: model.Name,
+                    description: model.Description,
+                    price: model.Price,
+                    imageUrl: imagePathToUse, // Pass the determined image path
+                    availability: model.Availability,
+                    calories: model.Calories,
+                    proteins: model.Proteins,
+                    carbohydrates: model.Carbohydrates,
+                    fats: model.Fats,
+                    menu: model.MenuId,
+                    category: model.CategoryId,
+                    milk: milk,
+                    eggs: eggs,
+                    fish: fish,
+                    peanuts: peanuts,
+                    wheat: wheat,
+                    soybeans: soybeans
                 );
 
-                if (success)
+                if (!success)
                 {
                     return new UpdateItemResult
                     {
-                        Success = true,
-                        OldImagePathToPotentiallyDelete = isNewImageProvided ? oldImagePathFromDb : null
+                        Success = false,
+                        ErrorMessage = "Failed to update the item in database."
                     };
                 }
-                else
+
+                return new UpdateItemResult
                 {
-                    return new UpdateItemResult { Success = false, ErrorMessage = "Failed to update the item in the database." };
-                }
+                    Success = true,
+                    OldImagePathToPotentiallyDelete = oldImagePath, // Only non-null if image was changed
+                    UpdatedItemId = model.Id
+                };
             }
             catch (Exception ex)
             {
-                return new UpdateItemResult { Success = false, ErrorMessage = $"An unexpected error occurred while updating the item: {ex.Message}" };
+                // Log ex
+                return new UpdateItemResult
+                {
+                    Success = false,
+                    ErrorMessage = $"An error occurred while updating the item: {ex.Message}"
+                };
             }
         }
 
@@ -172,20 +190,14 @@ namespace TableTab.Services // Or your preferred Services namespace
 
         public async Task<EditMenuItemViewModel?> GetMenuItemForEditAsync(int itemId)
         {
-            var itemFromDb = await _menuDb.GetItemByIdAsync(itemId); // This already gets the boolean flags
+            var itemFromDb = await _menuDb.GetItemByIdAsync(itemId);
 
             if (itemFromDb != null)
             {
-                // --- Populate the Allergies list from the boolean flags ---
-                var selectedAllergens = new List<string>();
-                if (itemFromDb.Milk) selectedAllergens.Add("Milk");
-                if (itemFromDb.Eggs) selectedAllergens.Add("Eggs");
-                if (itemFromDb.Fish) selectedAllergens.Add("Fish");
-                if (itemFromDb.Peanuts) selectedAllergens.Add("Peanuts");
-                if (itemFromDb.Wheat) selectedAllergens.Add("Wheat");
-                if (itemFromDb.Soybeans) selectedAllergens.Add("Soybeans");
-                itemFromDb.Allergies = selectedAllergens; // Assign to the new property
-                // --- End allergy list population ---
+                // The Allergies dictionary is populated by the AddAll() method in EditMenuItemViewModel
+                // which should be called when the boolean flags are set (as they are in GetItemByIdAsync).
+                // Calling it here again ensures it if it wasn't.
+                itemFromDb.AddAll();
             }
             return itemFromDb;
         }
@@ -194,23 +206,31 @@ namespace TableTab.Services // Or your preferred Services namespace
             return await _menuDb.GetItemImageUrlAsync(itemId);
         }
 
-        // These methods just pass through to the DAL.
-        // The DAL should return a type that can be easily used to create a SelectList in the PageModel.
-        // Typically IEnumerable of an anonymous type or a simple DTO with Id and Name.
-        public async Task<IEnumerable<dynamic>> GetItemsForSelectListAsync()
+        public async Task<IEnumerable<dynamic>> GetItemsForSelectListAsync() // This seems to be for a different dropdown
         {
             return await _menuDb.GetItemsForSelectListAsync();
         }
 
-        public async Task<IEnumerable<dynamic>> GetMenusForSelectListAsync()
+        public async Task<List<Menu>> GetMenusForSelectListAsync()
         {
             return await _menuDb.GetMenusForSelectListAsync();
         }
 
         public async Task<List<EditMenuItemViewModel>> GetMenuItemsAsync()
         {
-            return await _menuDb.GetItemsAsync();
-
+            {
+                var items = await _menuDb.GetItemsAsync(); // This should return List<EditMenuItemViewModel>
+                if (items != null)
+                {
+                    foreach (var itemVm in items)
+                    {
+                        itemVm.AddAll(); // For Allergies dictionary
+                                         // *** THIS IS CRITICAL FOR DISPLAYING INGREDIENTS IN THE LIST ***
+                        itemVm.AssociatedIngredients = await _itemIngredientQueryDB.GetIngredientsForItemAsync(itemVm.Id);
+                    }
+                }
+                return items ?? new List<EditMenuItemViewModel>();
+            }
         }
     }
 }

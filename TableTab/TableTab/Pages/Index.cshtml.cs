@@ -6,11 +6,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using TableTab.Data;
 using TableTab.Models;
-using Microsoft.AspNetCore.Http; // Needed for HttpContext.Session
+using Microsoft.AspNetCore.Http;
+using TableTab.Services;
 using Helpers;
 using MSSQL;
 using TableTab.Services;
-using Microsoft.AspNetCore.Mvc.Rendering; // <--- ADD THIS using directive for your custom extensions
+using Microsoft.AspNetCore.Mvc.Rendering; 
 
 namespace TableTab.Pages
 {
@@ -19,16 +20,23 @@ namespace TableTab.Pages
         private readonly DBHelper _dbHelper;
         private readonly IngredientManipulationQueries _IngredientManipulator;
         private readonly RestaurantService _serviceRestaurant;
+        private readonly CategoryItemQueryDb _categoryDb;
         private readonly ILogger<IndexModel> _logger;
         private const string BasketSessionKey = "Basket";
+        private readonly WhitelabelService _whitelabelService;
+        public List<CategoryItem> Categories { get; private set; } = new List<CategoryItem>();
 
-        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB, IngredientManipulationQueries ingridientManipulator)
+        public IndexModel(DBHelper dbHelper, ILogger<IndexModel> logger, RestaurantService restaurantDB,
+                          IngredientManipulationQueries ingridientManipulator, WhitelabelService whitelabelService, CategoryItemQueryDb categoryDb)
         {
             _dbHelper = dbHelper;
             _serviceRestaurant = restaurantDB;
             _logger = logger;
             _IngredientManipulator = ingridientManipulator;
+            _whitelabelService = whitelabelService;
+            _categoryDb = categoryDb;
         }
+
 
         [BindProperty]
         public int SelectedRestaurantId { get; set; }
@@ -51,6 +59,7 @@ namespace TableTab.Pages
             CurrentQrCode = qr;
             Qr = qr;
             Restaurants = await _serviceRestaurant.GetRestaurantsAsync();
+            Categories = await _categoryDb.GetCategories();
 
             var currentBasket = HttpContext.Session.Get<Order>(BasketSessionKey);
             // Assign to the property, not a local variable with the same name
@@ -87,6 +96,11 @@ namespace TableTab.Pages
                 {
                     _logger.LogInformation("Successfully loaded data for Restaurant: {RestaurantName}, Table: {TableId}",
                         TableData.Restaurant?.Name ?? "N/A", TableData.Id);
+                    if (TableData.Restaurant?.Id > 0)
+                    {
+                        var theme = await _whitelabelService.GetThemeByRestaurantIdAsync(TableData.Restaurant.Id);
+                        ViewData["Theme"] = theme;
+                    }
                 }
             }
             catch (Exception ex)
@@ -135,6 +149,9 @@ namespace TableTab.Pages
                     Value = r.Id.ToString(),
                     Text = r.Name
                 });
+
+                var theme = await _whitelabelService.GetThemeByRestaurantIdAsync(SelectedRestaurantId);
+                ViewData["Theme"] = theme;
             }
 
             return Page();

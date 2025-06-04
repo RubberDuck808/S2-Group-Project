@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TableTab.Models;
+using DTO;
 
 namespace MSSQL
 {
@@ -138,6 +139,44 @@ namespace MSSQL
                     command.ExecuteNonQuery();
                 }
             }
+        }
+
+        public List<IngredientSuggestion> SearchIngredientsByName(int restaurantId, string searchTerm)
+        {
+            var suggestions = new List<IngredientSuggestion>();
+            if (string.IsNullOrWhiteSpace(searchTerm) || searchTerm.Length < 2) // Minimum search term length
+            {
+                return suggestions;
+            }
+
+            using (SqlConnection conn = new SqlConnection(_connection))
+            {
+                conn.Open();
+                // Query to find ingredients by name for a specific restaurant
+                string sql = @"
+            SELECT id, name
+            FROM Ingredients
+            WHERE restaurant_id = @restaurantId AND name LIKE @searchTerm + '%';";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@restaurantId", restaurantId);
+                    cmd.Parameters.AddWithValue("@searchTerm", searchTerm.Trim()); // Trim search term
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            suggestions.Add(new IngredientSuggestion
+                            {
+                                Id = reader.GetInt32(0),
+                                Name = reader.GetString(1)
+                            });
+                        }
+                    }
+                }
+            }
+            return suggestions;
         }
         public void DeleteIngredient(int id)
         {

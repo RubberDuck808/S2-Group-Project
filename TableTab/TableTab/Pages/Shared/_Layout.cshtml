@@ -1,13 +1,39 @@
-﻿@inject TableTab.Services.WhitelabelService ThemeService
+@using Newtonsoft.Json
+@using TableTab.Models
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@inject TableTab.Services.WhitelabelService ThemeService
+
+@{
+    var theme = ViewData["Theme"] as WhitelabelSettings ?? new WhitelabelSettings
+            {
+                PrimaryColor = "#9C2D2F",
+                SecondaryColor = "#ab844b"
+            };
+
+    int basketItemCount = 0;
+    var basketJson = HttpContextAccessor.HttpContext?.Session.GetString("Basket");
+
+    if (!string.IsNullOrEmpty(basketJson))
+    {
+        try
+        {
+            var currentBasket = JsonConvert.DeserializeObject<Order>(basketJson);
+            if (currentBasket?.Items != null)
+            {
+                basketItemCount = currentBasket.Items.Count;
+            }
+        }
+        catch
+        {
+            // Optionally log this
+            basketItemCount = 0;
+        }
+    }
+}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    @* Theme access must be inside Razor context *@
-    @{
-        var theme = ThemeService.GetTheme();
-    }
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - TableTab</title>
@@ -20,9 +46,7 @@
     <style>
         :root {
             --color-main: @theme.PrimaryColor;
-            
             --color-secondary: @theme.SecondaryColor;
-
         }
     </style>
 </head>
@@ -31,20 +55,20 @@
     <header>
         <nav class="navbar navbar-custom border-bottom box-shadow mb-3">
             <div class="container navbar-container">
-                <!-- Sidebar Toggle Button -->
-                <button class="arrow-button me-2" id="sidebarToggle">
-                    <i class="bi bi-list"></i>
+                <button class="arrow-button me-2">
+                    <i class="bi bi-arrow-right"></i>
                 </button>
 
                 <a class="Logo" asp-page="/Index">
-                    <img src="/images/logo.svg" alt="TableTab Logo" class="logo-icon" />
+                    <img src="@(!string.IsNullOrWhiteSpace(theme.LogoUrl) ? theme.LogoUrl : "/images/logo.svg")"
+                         alt="@theme.CompanyName ?? " TableTab Logo"" class="logo-icon" />
                 </a>
 
                 <a class="basket-link" asp-page="/Basket" id="basketToggle">
                     <span class="basket-wrapper">
                         <img src="/images/basket.svg" alt="Shopping Basket" class="basket-icon icon-default">
                         <img src="/images/basket_open.svg" alt="Open Basket" class="basket-icon icon-active">
-                        <span class="basket-count">0</span>
+                        <span class="basket-count">@basketItemCount</span>
                     </span>
                 </a>
 
@@ -132,6 +156,14 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/basket.js" asp-append-version="true"></script>
     <script src="~/js/SideMenu.js" asp-append-version="true"></script>
+
+    <script>
+        window.addEventListener('basketUpdated', function () {
+            console.log("Basket updated — refreshing parts of the page...");
+            location.reload(); // Or better: use AJAX to update only basket count
+        });
+    </script>
+
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
