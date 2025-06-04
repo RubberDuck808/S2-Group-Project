@@ -541,9 +541,7 @@ select {
 
 .scroll-wrapper {
     position: relative;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    width: 120vw;
+    width: 100vw;
     background-color: var(--color-main);
     padding: 10px 0;
     border-top: 4px solid var(--color-secondary);
