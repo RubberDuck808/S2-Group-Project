@@ -142,8 +142,7 @@ namespace TableTab.Pages
                 HttpContext.Session.Set(BasketSessionKey, basket);
             }
 
-            TempData["BasketUpdated"] = true;
-            return Page();
+            return new OkResult();
         }
 
 
