@@ -52,9 +52,7 @@
         }
     </div>
 
-    <form method="post" asp-page-handler="CompletePayment" asp-route-qr="@Model.Qr">
-        <button type="submit" class="btn btn-primary">Complete Payment</button>
-    </form>
+    <button id="completePaymentBtn" class="btn btn-primary">Complete Payment</button>
 
     <p class="final-message">This ends your stay at the restaurant</p>
 </div>
@@ -105,3 +103,25 @@
             });
     }
 </script>
+
+<script>
+    document.getElementById("completePaymentBtn").addEventListener("click", async () => {
+        const qr = '@Model.Qr';
+        const response = await fetch(`/Basket?handler=CompletePayment&qr=${qr}`, {
+            method: 'POST',
+            headers: {
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+            }
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Open the payment URL in a new tab
+            window.open(result.url, '_blank');
+        } else {
+            alert(result.message || "Payment failed.");
+        }
+    });
+</script>
+

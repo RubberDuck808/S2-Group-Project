@@ -146,38 +146,33 @@ namespace TableTab.Pages
         }
 
 
-        public async Task<IActionResult> OnPostCompletePayment([FromQuery] string? qr)
+        public async Task<IActionResult> OnPostCompletePaymentAsync([FromQuery] string? qr)
         {
-            // Get all orders for this table to calculate total
             var tableOrders = HttpContext.Session.Get<List<Models.Order>>(TableOrdersKey) ?? new List<Models.Order>();
 
             if (!tableOrders.Any())
             {
-                TempData["Error"] = "No orders to pay for";
-                return Page();
+                return new JsonResult(new { success = false, message = "No orders to pay for" });
             }
 
             try
             {
-                // Calculate total from all orders
                 var total = tableOrders.Sum(o => o.Items.Sum(i => i.Price));
                 var totalCents = (long)(total * 100);
 
                 var sessionUrl = _paymentService.CreateCheckoutSession(totalCents, "Restaurant Order");
 
-                // Clear all session data after successful payment initiation
+                // Clear session data
                 HttpContext.Session.Remove(BasketSessionKey);
                 HttpContext.Session.Remove(TableOrdersKey);
                 HttpContext.Session.Remove(KitchenSessionKey);
 
-                TempData["BasketUpdated"] = true;
-                return Page();
+                return new JsonResult(new { success = true, url = sessionUrl });
             }
             catch (Exception e)
             {
                 _logger.LogError(e, "Payment failed");
-                TempData["Error"] = "Payment processing failed";
-                return Page();
+                return new JsonResult(new { success = false, message = "Payment processing failed" });
             }
         }
 
