@@ -71,7 +71,7 @@ namespace MSSQL
             return tables;
         }
 
-        public async Task<int> AddTableAsync(int restaurantId, string userInputTableNumberString, string relativeImagePathToStore)
+        public async Task<int> AddTableAsync(int restaurantId, string userInputTableNumberString, string relativeImagePathToStore, string uniqueId = null)
         {
             if (string.IsNullOrWhiteSpace(userInputTableNumberString))
             {
@@ -86,27 +86,27 @@ namespace MSSQL
                 throw new ArgumentOutOfRangeException(nameof(relativeImagePathToStore), "Image path exceeds 255 characters.");
             }
 
-            string newUniqueId = Guid.NewGuid().ToString();
+
+            string newUniqueId = uniqueId ?? Guid.NewGuid().ToString();
             if (newUniqueId.Length > 255) // Should not happen with standard GUID string, but a safeguard
             {
                 newUniqueId = newUniqueId.Substring(0, 255);
             }
 
-
             using (var connection = new SqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
-                
+
                 var commandText = @"
-                    INSERT INTO Tables (restaurant_id, qr_code, table_number, unique_id_UUID, CreatedDate)
-                    OUTPUT INSERTED.id
-                    VALUES (@RestaurantId, @RelativeImagePath, @UserInputTableNumber, @UniqueId, @CreatedDateString);";
+            INSERT INTO Tables (restaurant_id, qr_code, table_number, unique_id_UUID, CreatedDate)
+            OUTPUT INSERTED.id
+            VALUES (@RestaurantId, @RelativeImagePath, @UserInputTableNumber, @UniqueId, @CreatedDateString);";
 
                 using (var command = new SqlCommand(commandText, connection))
                 {
                     command.Parameters.AddWithValue("@RestaurantId", restaurantId);
                     command.Parameters.AddWithValue("@RelativeImagePath", (object)relativeImagePathToStore ?? DBNull.Value);
-                    command.Parameters.AddWithValue("@UserInputTableNumber", userInputTableNumberString); // Pass as STRING
+                    command.Parameters.AddWithValue("@UserInputTableNumber", userInputTableNumberString);
                     command.Parameters.AddWithValue("@UniqueId", (object)newUniqueId ?? DBNull.Value);
                     // Format DateTime.UtcNow to "yyyy-MM-dd" for nchar(10) column
                     command.Parameters.AddWithValue("@CreatedDateString", (object)DateTime.UtcNow.ToString(DateFormatForDb) ?? DBNull.Value);
