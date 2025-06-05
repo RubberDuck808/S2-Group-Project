@@ -103,19 +103,20 @@ namespace TableTab.Pages
                     return Page();
                 }
 
+                // Generate ONE UUID and use it consistently
                 string newUniqueId = Guid.NewGuid().ToString();
 
                 // 1. Define the data to be encoded in the QR code
                 string siteBaseUrl = _configuration["AppSettings:SiteBaseUrl"] ?? "https://your-app.com";
                 string qrDataToEncode = $"{siteBaseUrl}/?qr={newUniqueId}";
 
-                // 2. Generate QR Code object using QRCoder
+                // 2. Generate QR Code
                 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-                QRCodeData qrCodeData = qrGenerator.CreateQrCode(qrDataToEncode, QRCodeGenerator.ECCLevel.M); // M for Medium error correction
+                QRCodeData qrCodeData = qrGenerator.CreateQrCode(qrDataToEncode, QRCodeGenerator.ECCLevel.M);
+                PngByteQRCode qrCode = new PngByteQRCode(qrCodeData);
+                byte[] qrCodeAsPngBytes = qrCode.GetGraphic(20);
 
-                
-
-                // 3. Define file path and name for the image
+                // 3. Prepare file path
                 string imagesDirectoryName = "images";
                 string webRootPath = _hostingEnvironment.WebRootPath;
                 string imagesDirectoryPath = Path.Combine(webRootPath, imagesDirectoryName);
@@ -129,14 +130,8 @@ namespace TableTab.Pages
                 string fileName = $"QR_{_currentRestaurantId}_{safeTableNumber}_{Guid.NewGuid().ToString().Substring(0, 6)}.png";
                 string physicalFilePath = Path.Combine(imagesDirectoryPath, fileName);
 
-                // 4. Save the QR code as a PNG image file using QRCoder
-                PngByteQRCode qrCode = new PngByteQRCode(qrCodeData);
-                byte[] qrCodeAsPngBytes = qrCode.GetGraphic(20); // 20 pixels per module
-
-                // Save the byte array to a file
                 await System.IO.File.WriteAllBytesAsync(physicalFilePath, qrCodeAsPngBytes);
 
-                // 5. Create the relative path to store in the database
                 string relativeImagePathForDb = $"/{imagesDirectoryName}/{fileName}";
 
                 if (relativeImagePathForDb.Length > 255)
@@ -147,24 +142,18 @@ namespace TableTab.Pages
                     return Page();
                 }
 
-                // 6. Save the table info to Database
-                await _qrCodeDb.AddTableAsync(_currentRestaurantId, FormInputTableNumber, relativeImagePathForDb);
+                // 4. Save to DB (pass the SAME UUID)
+                await _qrCodeDb.AddTableAsync(_currentRestaurantId, FormInputTableNumber, relativeImagePathForDb, newUniqueId);
+
                 SuccessMessage = $"Table '{FormInputTableNumber}' added successfully.";
-            }
-            catch (ArgumentOutOfRangeException ex) // Can be thrown by string operations or GUID substring
-            {
-                ErrorMessage = ex.Message;
-                // Log the exception (ex)
             }
             catch (Exception ex)
             {
                 ErrorMessage = $"Error adding table: {ex.Message}";
-                // Log the exception (ex)
             }
 
             return RedirectToPage();
         }
-
         public async Task<IActionResult> OnPostDeleteTableAsync(int tableDbId)
         {
             try
