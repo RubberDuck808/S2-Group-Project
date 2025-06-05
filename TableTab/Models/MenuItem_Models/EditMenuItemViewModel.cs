@@ -62,6 +62,10 @@ namespace Models.MenuItem_Models
         public bool Wheat { get; set; } = false;
         public bool Soybeans { get; set; } = false;
 
+        public List<ItemIngredientInputModel> ItemIngredients { get; set; } = new List<ItemIngredientInputModel>();
+
+        public List<ItemIngredientInputModel> AssociatedIngredients { get; set; } = new List<ItemIngredientInputModel>();
+
         public void AddAll()
         {
             Allergies.Clear();
@@ -73,6 +77,18 @@ namespace Models.MenuItem_Models
             Allergies["peanuts"] = Peanuts;
             Allergies["wheat"] = Wheat;
             Allergies["soybeans"] = Soybeans;
+        }
+
+        
+        public void UpdateAllergenBooleansFromDictionary()
+        {
+            Milk = Allergies.GetValueOrDefault("milk", false);
+            Eggs = Allergies.GetValueOrDefault("eggs", false);
+            Fish = Allergies.GetValueOrDefault("fish", false);
+            Peanuts = Allergies.GetValueOrDefault("peanuts", false);
+            Wheat = Allergies.GetValueOrDefault("wheat", false);
+            Soybeans = Allergies.GetValueOrDefault("soybeans", false);
+            
         }
 
         [Required(ErrorMessage = "Please select a ingredients.")]

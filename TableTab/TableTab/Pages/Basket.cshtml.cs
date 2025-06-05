@@ -33,8 +33,8 @@ namespace TableTab.Pages
         private readonly IngredientManipulationQueries _ingredientManipulator;
         private readonly SaveOrderService _orderService;
 
-        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext, 
-            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator,SaveOrderService orderService1)
+        public BasketModel(ILogger<BasketModel> logger, OrderHubService orderService, DBHelper dbHelper, IHubContext<OrderHubService> hubContext,
+            IPaymentService paymentService, IngredientManipulationQueries ingredientManipulator, SaveOrderService orderService1)
         {
             _logger = logger;
             _orderHub = orderService;
@@ -125,7 +125,7 @@ namespace TableTab.Pages
 
             // Clear current basket
             HttpContext.Session.Remove(BasketSessionKey);
-            
+
             _orderService.SaveOrder(order);
             TempData["OrderSuccess"] = "Your order has been placed and is being prepared!";
             TempData["BasketUpdated"] = true;  // Set this flag

@@ -162,9 +162,10 @@
         /* table */
         
     .table-responsive {
+        max-height: 70vh; /* 70% of viewport height */
+        overflow-y: auto;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         border-radius: 8px;
-        overflow: hidden;
     }
 
     .table {
@@ -191,6 +192,8 @@
     .table > :not(:first-child) {
         border-top: none;
     }
+
+
 
 </style>
 
@@ -220,17 +223,17 @@
     </div>
 
     <!-- Add Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
                 <div class="modal-header">         
                     <h5 class="modal-title" id="editModalLabel">Add New Menu Item</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="post" asp-page-handler="Add" enctype="multipart/form-data">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
 
                         @* *** NEW: Menu Selection *** *@
                         <div class="mb-3">
@@ -259,7 +262,7 @@
                             </div>
                             @* *** NEW: Category Input *** *@
                             <div class="col-md-6">
-                                <label asp-for="Categories" class="form-label">Category</label> @* Label for CategoryId *@
+                                <label asp-for="AddModel.CategoryId" class="form-label">Category</label> @* Label for CategoryId *@
                                 <select asp-for="AddModel.CategoryId" asp-items="Model.CategorySelectList" class="form-control">
                                     <option value="">-- Select Category --</option>
                                 </select>
@@ -280,6 +283,20 @@
                             <span asp-validation-for="AddModel.Availability" class="text-danger"></span>
                         </div>
 
+                        <div class="form-section mb-4">
+                            <h5>Ingredients Required </h5>
+                            <div class="mb-2">
+                                <label for="ingredientSearch" class="form-label">Search & Add Ingredient</label>
+                                <input type="text" id="ingredientSearch" class="form-control ingredient-search-input" placeholder="Type ingredient name...">
+                                <div class="ingredient-suggestions list-group" style="position: absolute; z-index: 1051; width: calc(100% - 2rem); max-height: 200px; overflow-y: auto;">
+                                    <!-- Autocomplete suggestions will appear here -->
+                                </div>
+                            </div>
+                            <div class="selected-ingredients-container mt-2">
+                                <!-- Selected ingredient tags will appear here -->
+                            </div>
+                            <div class="no-ingredient-found text-danger mt-1" style="display:none;">Ingredient not found in your inventory.</div>
+                        </div>
 
                         @* Nutrition Section *@
                         <div class="form-section mb-4">
@@ -328,16 +345,16 @@
                             </div>
                             <span asp-validation-for="AddModel.Allergies" class="text-danger"></span>
                         </div>
-
-                        <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Save</button>
-                </div>
-                    </form>
-                </div>
-                
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
+</div>
 
     <!-- Edit Modal -->
     <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
@@ -406,6 +423,21 @@
                             <span asp-validation-for="EditModel.Availability" class="text-danger"></span>
                         </div>
 
+                        <div class="form-section mb-4">
+                            <h5>Ingredients Required</h5>
+                            <div class="mb-2">
+                                <label for="ingredientSearch" class="form-label">Search & Add Ingredient</label>
+                                <input type="text" id="ingredientSearch" class="form-control ingredient-search-input" placeholder="Type ingredient name...">
+                                <div class="ingredient-suggestions list-group" style="position: absolute; z-index: 1051; width: calc(100% - 2rem); max-height: 200px; overflow-y: auto;">
+                                    <!-- Autocomplete suggestions will appear here -->
+                                </div>
+                            </div>
+                            <div class="selected-ingredients-container mt-2">
+                                <!-- Selected ingredient tags will appear here -->
+                            </div>
+                            <div class="no-ingredient-found text-danger mt-1" style="display:none;">Ingredient not found in your inventory.</div>
+                        </div>
+
                         <!-- Nutrition -->
                         <div class="form-section mb-4">
                             <h5>Nutrition (Optional)</h5>
@@ -444,7 +476,7 @@
                                         <div class="form-check">
                                             <input type="checkbox"
                                                    name="EditModel.Allergies[@allergyValue]"
-                                                   value="true"
+                                                   value="false"
                                             @(Model.EditModel.Allergies.ContainsKey(allergyValue) && Model.EditModel.Allergies[allergyValue] ? "checked" : "")
                                                    class="form-check-input allergen-checkbox"
                                                    id="editAllergen-@allergyValue" />
@@ -453,6 +485,8 @@
                                     </div>
                                 }
                             </div>
+
+
                         </div>
 
                         <div class="modal-footer">
@@ -466,6 +500,11 @@
 
     @if (Model.AllMenuItems != null && Model.AllMenuItems.Any())
     {
+
+            <div class="input-group">
+                <input type="text" id="searchInput" class="form-control mb-1" style="width:750px;" placeholder="Search items...">
+            </div>
+   
          <div class="table-responsive">
              <table class="table table-hover align-middle mb-0">
     <thead class="thead-light">
@@ -478,7 +517,9 @@
             <th>Price</th>
             <th>Available</th>
             <th>Allergens</th>
+            <th>INGREDIENTS</th> 
             <th>Nutritions</th>
+            
             <th class="text-end pe-4">Actions</th>
         </tr>
     </thead>
@@ -486,7 +527,7 @@
         @foreach (var item in Model.AllMenuItems)
         {
             <tr>
-                <td class="ps-4"><img src="@item.Image" style="width:150px; height:100px;" /></td>
+                <td class="ps-4"><img src="@item.Image" style="width:100px; height:80px;" /></td>
                 <td>@item.Name</td>
                 <td>@item.Menus.FirstOrDefault()?.Name</td>
                 <td>@item.Description</td>
@@ -502,6 +543,21 @@
                         }
                     }
                 </td>
+                            <td>
+                                @if (item.AssociatedIngredients != null && item.AssociatedIngredients.Any())
+                                {
+                                    <ul class="list-unstyled mb-0" >
+                                        @foreach (var ing in item.AssociatedIngredients)
+                                        {
+                                            <li>@ing.IngredientName (@ing.QuantityRequired.ToString("0.##"))</li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <small>None</small>
+                                }
+                            </td>
                 <td>
                     Calories: @item.Calories<br />
                     Carbohydrates: @item.Carbohydrates<br />
@@ -572,96 +628,272 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
     <script>
-                    document.addEventListener('DOMContentLoaded', function() {
-            // Store the last clicked edit button
+        $(document).ready(function () { // Main jQuery ready function
+
+            // --- START: Ingredient Selector Logic ---
+            function initializeIngredientSelector(modalId, formPrefix, menuIdFieldSelector) {
+                const modalElement = $(modalId);
+                // Ensure selectors are specific to the current modal instance
+                const searchInput = modalElement.find('.ingredient-search-input');
+                const suggestionsContainer = modalElement.find('.ingredient-suggestions');
+                const selectedContainer = modalElement.find('.selected-ingredients-container');
+                const notFoundMessage = modalElement.find('.no-ingredient-found');
+                let selectedIngredients = []; // Holds {id, name, quantityRequired}
+
+                console.log(`Initializing ingredient selector for: ${modalId}, prefix: ${formPrefix}, menuField: ${menuIdFieldSelector}`);
+                console.log("Search input found:", searchInput.length);
+
+
+                function renderSelectedIngredients() {
+                    selectedContainer.empty();
+                    // Clear any existing hidden inputs for this section before re-adding
+                    modalElement.find(`input[name^="${formPrefix}.ItemIngredients"]`).remove(); // Scope to modal
+
+                    selectedIngredients.forEach((ingredient, index) => {
+                        const tagHtml = `
+                            <span class="badge bg-light text-dark me-2 mb-2 p-2 d-inline-flex align-items-center">
+                                <span class="me-2">${ingredient.name}</span>
+                                <input type="number" value="${ingredient.quantityRequired.toFixed(2)}" min="0.01" step="0.01" class="form-control form-control-sm ingredient-quantity-input" style="width: 80px;" data-id="${ingredient.id}">
+                                <button type="button" class="btn-close btn-sm ms-2 remove-ingredient-btn" data-id="${ingredient.id}" aria-label="Remove"></button>
+                            </span>`;
+                        selectedContainer.append(tagHtml);
+
+                        // Add hidden inputs for form submission
+                        // These need to be appended to a part of the form, selectedContainer is fine.
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].IngredientId" value="${ingredient.id}" />`);
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].QuantityRequired" value="${ingredient.quantityRequired.toFixed(2)}" class="hidden-qty-${ingredient.id}" />`);
+                        selectedContainer.append(`<input type="hidden" name="${formPrefix}.ItemIngredients[${index}].IngredientName" value="${ingredient.name}" />`);
+                    });
+                }
+
+                searchInput.on('keyup', function () {
+                    const searchTerm = $(this).val();
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+
+                    if (searchTerm.length < 2) return;
+
+                    let currentMenuId = modalElement.find(menuIdFieldSelector).val(); // Scope to modal
+                    console.log("Searching ingredients for menuId:", currentMenuId, "term:", searchTerm);
+
+
+                    $.ajax({
+                        url: '@Url.Page(null, "SearchIngredients")',
+                        type: 'GET',
+                        data: { term: searchTerm, menuId: currentMenuId },
+                        success: function (data) {
+                            console.log("Ingredient search data:", data);
+                            if (data.error) {
+                                console.error("Error fetching ingredients:", data.error);
+                                notFoundMessage.text(data.error).show();
+                                return;
+                            }
+                            if (data && data.length > 0) {
+                                data.forEach(function (item) {
+                                    if (!selectedIngredients.find(si => si.id === item.id)) {
+                                        suggestionsContainer.append(
+                                            $('<a href="#" class="list-group-item list-group-item-action"></a>')
+                                                .text(item.label)
+                                                .data('ingredient', item)
+                                        );
+                                    }
+                                });
+                                if (suggestionsContainer.children().length > 0) suggestionsContainer.show();
+                                else if (searchTerm) notFoundMessage.text('All matches already added or not found.').show();
+
+                            } else if (searchTerm) {
+                                notFoundMessage.text('No ingredients found matching your search.').show();
+                            }
+                        },
+                        error: function (xhr) {
+                             console.error("AJAX Error fetching ingredients:", xhr.responseText);
+                             notFoundMessage.text('Error fetching ingredients. Check console.').show();
+                        }
+                    });
+                });
+
+                suggestionsContainer.on('click', '.list-group-item', function (e) {
+                    e.preventDefault();
+                    const ingredientData = $(this).data('ingredient');
+                    if (ingredientData && !selectedIngredients.find(si => si.id === ingredientData.id)) {
+                        selectedIngredients.push({
+                            id: ingredientData.id,
+                            name: ingredientData.label,
+                            quantityRequired: 1.00
+                        });
+                        renderSelectedIngredients();
+                    }
+                    searchInput.val('');
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+                });
+
+                selectedContainer.on('click', '.remove-ingredient-btn', function () {
+                    const idToRemove = $(this).data('id');
+                    selectedIngredients = selectedIngredients.filter(ing => ing.id !== idToRemove);
+                    renderSelectedIngredients();
+                });
+
+                selectedContainer.on('change keyup mouseup', '.ingredient-quantity-input', function () {
+                    const idToUpdate = $(this).data('id');
+                    let newQuantity = parseFloat($(this).val());
+                    if (isNaN(newQuantity) || newQuantity < 0.01) newQuantity = 0.01;
+
+                    const ingredient = selectedIngredients.find(ing => ing.id === idToUpdate);
+                    if (ingredient) {
+                        ingredient.quantityRequired = newQuantity;
+                        modalElement.find(`.hidden-qty-${idToUpdate}`).val(newQuantity.toFixed(2)); // Scope to modal
+                    }
+                    $(this).val(newQuantity.toFixed(2));
+                });
+
+                modalElement.data('setIngredients', function(ingredientsData) {
+                    console.log("Setting ingredients for modal:", modalId, ingredientsData);
+                    selectedIngredients = [];
+                    if (ingredientsData && ingredientsData.length > 0) {
+                        ingredientsData.forEach(ing => {
+                            selectedIngredients.push({
+                                id: ing.ingredientId,
+                                name: ing.ingredientName,
+                                quantityRequired: parseFloat(ing.quantityRequired) || 1.00
+                            });
+                        });
+                    }
+                    renderSelectedIngredients();
+                });
+
+                modalElement.on('hidden.bs.modal', function () {
+                    console.log("Modal hidden, clearing ingredients for:", modalId);
+                    searchInput.val('');
+                    suggestionsContainer.empty().hide();
+                    notFoundMessage.hide();
+                    selectedIngredients = [];
+                    renderSelectedIngredients();
+                });
+            }
+
+            // Initialize for Add Modal (Note: IDs are case-sensitive, ensure they match generated HTML)
+            // For <select asp-for="AddModel.MenuId" ...> the ID is typically "AddModel_MenuId"
+            initializeIngredientSelector('#exampleModal', 'AddModel', '#AddModel_MenuId');
+
+            // Initialize for Edit Modal
+            initializeIngredientSelector('#editModal', 'EditModel', '#editMenuId');
+            // --- END: Ingredient Selector Logic ---
+
+
+            // --- START: Edit Modal Population Logic ---
             let lastClickedEditButton = null;
 
-            // Handle edit button clicks
-            document.querySelectorAll('.Btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    lastClickedEditButton = this;
+            // Use the class on your actual edit buttons, which is 'Btn'
+            // And delegate the event to the body in case table rows are dynamically added/removed
+            $('body').on('click', 'button.Btn[data-bs-target="#editModal"]', function() {
+                lastClickedEditButton = this; // Store the button that was clicked
 
-                    // Get all data attributes
-                    const itemId = this.getAttribute('data-id');
-                    const itemName = this.getAttribute('data-name');
-                    const itemPrice = this.getAttribute('data-price');
-                    const itemDescription = this.getAttribute('data-description');
-                    const itemMenuId = this.getAttribute('data-menuid');
-                    const itemCategoryId = this.getAttribute('data-categoryid');
-                    const itemAvailability = this.getAttribute('data-availability') === 'True';
-                    const itemCalories = this.getAttribute('data-calories');
-                    const itemCarbs = this.getAttribute('data-carbohydrates');
-                    const itemProteins = this.getAttribute('data-proteins');
-                    const itemFats = this.getAttribute('data-fats');
-                    const itemImage = this.getAttribute('data-image');
-                    const allergensJson = this.getAttribute('data-allergens');
+                const itemId = $(this).data('id'); // Get item ID from the button
 
-                    // Set basic form values
-                    document.getElementById('editItemId').value = itemId;
-                    document.getElementById('editName').value = itemName;
-                    document.getElementById('editPrice').value = itemPrice;
-                    document.getElementById('editDescription').value = itemDescription;
-                    document.getElementById('editAvailability').checked = itemAvailability;
-                    document.getElementById('editCalories').value = itemCalories || '';
-                    document.getElementById('editCarbohydrates').value = itemCarbs || '';
-                    document.getElementById('editProteins').value = itemProteins || '';
-                    document.getElementById('editFats').value = itemFats || '';
+                console.log("Edit button clicked for item ID:", itemId);
 
-                    // Set image
-                    const imgElement = document.getElementById('editCurrentImage');
-                    if (itemImage && imgElement) {
-                        imgElement.src = itemImage;
-                        imgElement.style.display = 'block';
-                    } else if (imgElement) {
-                        imgElement.style.display = 'none';
+                // AJAX call to get full item details, including ingredients
+                $.ajax({
+                    url: '@Url.Page(null, "ItemDetails")', // Ensure this handler exists and returns itemIngredients
+                    type: 'GET',
+                    data: { itemId: itemId },
+                    success: function(response) {
+                        console.log("ItemDetails response:", response);
+                        if (!response) {
+                            alert('Could not load item details.');
+                            return;
+                        }
+
+                        // Populate standard fields from response
+                        $('#editItemId').val(response.id);
+                        $('#editMenuId').val(response.menuId); // Will be set again on 'shown.bs.modal' for reliability
+                        $('#editName').val(response.name);
+                        $('#editDescription').val(response.description);
+                        $('#editPrice').val(response.price); // Ensure price is just number, not formatted with "C"
+                        $('#editCategoryId').val(response.categoryId); // Will be set again on 'shown.bs.modal'
+                        $('#editCurrentImage').attr('src', response.imagePath || '/images/placeholder.png').toggle(!!response.imagePath);
+                        $('#editAvailability').prop('checked', response.availability);
+                        $('#editCalories').val(response.calories || '');
+                        $('#editCarbohydrates').val(response.carbohydrates || '');
+                        $('#editProteins').val(response.proteins || '');
+                        $('#editFats').val(response.fats || '');
+
+                        // Populate allergens
+                        $('#editModal .allergen-checkbox').prop('checked', false); // Clear existing
+                        if(response.allergies) {
+                            for (const allergyKey in response.allergies) {
+                                if (response.allergies[allergyKey]) {
+                                     $(`#editModal input.allergen-checkbox[id='editAllergen-${allergyKey.toLowerCase()}']`).prop('checked', true);
+                                }
+                            }
+                        }
+
+                        // Set ingredients using the exposed method from initializeIngredientSelector
+                        $('#editModal').data('setIngredients')(response.itemIngredients || []);
+
+                        // Now show the modal
+                        $('#editModal').modal('show');
+                    },
+                    error: function(xhr) {
+                        console.error("Failed to load item details for editing:", xhr.responseText);
+                        alert('Failed to load item details for editing. Check console.');
                     }
-
-                    // Handle allergens
-                    if (allergensJson) {
-            try {
-                const allergens = JSON.parse(allergensJson);
-                console.log("Allergens from data:", allergens);
-
-                // Check the appropriate checkboxes
-                for (const [allergen, isPresent] of Object.entries(allergens)) {
-                    const checkbox = document.querySelector(`input[name="EditModel.Allergies[${allergen.toLowerCase()}]"]`);
-                    if (checkbox) {
-                        checkbox.checked = isPresent;
-                        console.log(`Setting ${allergen} to ${isPresent}`);
-                    }
-                }
-            } catch (e) {
-                console.error("Error parsing allergens JSON:", e);
-            }
-        }
                 });
             });
 
-            // This ensures dropdowns are set when the modal is fully shown
             $('#editModal').on('shown.bs.modal', function() {
-                if (!lastClickedEditButton) return;
+                if (!lastClickedEditButton) return; // Safety check
 
-                const itemMenuId = lastClickedEditButton.getAttribute('data-menuid');
-                const itemCategoryId = lastClickedEditButton.getAttribute('data-categoryid');
+                // Re-set select dropdowns here to ensure they are correctly selected
+                // after the modal is fully visible and options are rendered.
+                const itemMenuId = $(lastClickedEditButton).data('menuid');
+                const itemCategoryId = $(lastClickedEditButton).data('categoryid');
 
-                // Set menu dropdown
                 const menuSelect = document.getElementById('editMenuId');
-                if (menuSelect) {
-                    menuSelect.value = itemMenuId || '';
-                    console.log('Setting menu to:', itemMenuId, 'Current value:', menuSelect.value);
-                }
+                if (menuSelect) menuSelect.value = itemMenuId || '';
 
-                // Set category dropdown
                 const categorySelect = document.getElementById('editCategoryId');
-                if (categorySelect) {
-                    categorySelect.value = itemCategoryId || '';
-                    console.log('Setting category to:', itemCategoryId, 'Current value:', categorySelect.value);
+                if (categorySelect) categorySelect.value = itemCategoryId || '';
+            });
+
+            $('#editModal').on('hidden.bs.modal', function() {
+                lastClickedEditButton = null; // Reset
+                // The ingredient selector's own 'hidden.bs.modal' will clear its state
+            });
+            // --- END: Edit Modal Population Logic ---
+
+
+            // Hide suggestions when clicking outside
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.ingredient-search-input, .ingredient-suggestions').length) {
+                    $('.ingredient-suggestions').empty().hide();
                 }
             });
 
-            // Reset when modal is hidden
-            $('#editModal').on('hidden.bs.modal', function() {
-                lastClickedEditButton = null;
+        }); // End of $(document).ready()
+
+        //search
+                $(document).ready(function() {
+            const $searchInput = $('#searchInput');
+            const $clearSearch = $('#clearSearch');
+            const $tableRows = $('.table tbody tr');
+
+            function filterTable() {
+                const searchTerm = $searchInput.val().toLowerCase();
+
+                $tableRows.each(function() {
+                    const $row = $(this);
+                    const rowText = $row.text().toLowerCase();
+                    $row.toggle(rowText.includes(searchTerm));
+                });
+            }
+
+            $searchInput.on('keyup', filterTable);
+
+            $clearSearch.on('click', function() {
+                $searchInput.val('');
+                filterTable();
             });
         });
     </script>

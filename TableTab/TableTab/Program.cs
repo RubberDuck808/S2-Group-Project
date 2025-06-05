@@ -6,22 +6,24 @@ using System;
 using Stripe;
 using Services;
 using Models;
+using Interfaces;
 using MSSQL;
 using TableTab.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Services; // Needed for TimeSpan
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddScoped<ManageMenuDB>();
+builder.Services.AddScoped<MenuItemService>();
 builder.Services.AddRazorPages();
 builder.Services.AddSignalR();
-
+builder.Services.AddScoped<ItemIngredientQueryDB>();
 builder.Services.AddScoped<DBHelper>();
 builder.Services.AddScoped<TableTab.AccountQuery.AccountQueryDB>();
 builder.Services.AddScoped<IngredientQueryDB>();
 builder.Services.AddScoped<RegisterService>();
 builder.Services.AddScoped<LoginService>();
-builder.Services.AddScoped<TableTab.Services.AccountService>();
+builder.Services.AddScoped<Interfaces.IAccountService, TableTab.Services.AccountService>();
 builder.Services.AddScoped<RestaurantService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<TableTab.Interfaces.IPaymentService, StripePaymentService>();

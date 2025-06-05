@@ -1,13 +1,7 @@
 {
   "ExpandedNodes": [
-    "",
-    "\\TableTab",
-    "\\TableTab\\Helpers",
-    "\\TableTab\\Models",
-    "\\TableTab\\Services",
-    "\\TableTab\\TableTab",
-    "\\TableTab\\TableTab\\Pages"
+    ""
   ],
-  "SelectedNode": "\\TableTab\\TableTab\\Pages\\Index.cshtml",
+  "SelectedNode": "\\TableTab.sln",
   "PreviewInSolutionExplorer": false
 }

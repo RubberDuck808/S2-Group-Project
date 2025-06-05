@@ -6,7 +6,8 @@ using System.Data;
 using System.Threading.Tasks;
 using TableTab.ViewModels;
 using Models.MenuItem_Models;
-using TableTab.Models; // Assuming EditMenuItemViewModel is here
+using TableTab.Models;
+using DTO; // Assuming EditMenuItemViewModel is here
 
 namespace MSSQL // Or your preferred namespace for DAL
 {
@@ -14,12 +15,13 @@ namespace MSSQL // Or your preferred namespace for DAL
     {
         private readonly string _connectionString;
 
+        // Constructor for ManageMenuDB - it should get the connection string
         public ManageMenuDB(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("DefaultConnection")
-                ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+                                ?? throw new InvalidOperationException(
+                                    "Connection string 'DefaultConnection' not found in ManageMenuDB configuration.");
         }
-
         public async Task<List<Menu>> GetCategoriesFromDbForSelectListAsync()
         {
             var categories = new List<Menu>();
@@ -336,6 +338,35 @@ namespace MSSQL // Or your preferred namespace for DAL
             }
 
             return menus;
+        }
+        public async Task<MenuDetailsDto?> GetMenuDetailsFromDbAsync(int menuId)
+        {
+            MenuDetailsDto? menuDetails = null;
+            // This query assumes your Menus table has 'Id', 'Name', and 'restaurant_id'
+            string sql = "SELECT id, name, restaurant_id FROM dbo.Menus WHERE id = @MenuId";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                using (var command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@MenuId", menuId);
+                    await connection.OpenAsync();
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            menuDetails = new MenuDetailsDto
+                            {
+                                Id = reader.GetInt32(reader.GetOrdinal("id")),
+                                Name = reader.GetString(reader.GetOrdinal("name")),
+                                // This must match the column name in the SELECT statement
+                                RestaurantId = reader.GetInt32(reader.GetOrdinal("restaurant_id"))
+                            };
+                        }
+                    }
+                }
+            }
+            return menuDetails;
         }
 
         public async Task<List<EditMenuItemViewModel>> GetItemsAsync()

@@ -49,7 +49,6 @@ namespace TableTab.AccountQuery
 
         public async Task<bool> UpdateAccountAsync(int id, string name, string email, string role, string? newPasswordHash)
         {
-            // Build the SET part of the query dynamically if password is not being changed
             string setClause = "name = @Name, email = @Email, type = @Type";
             if (!string.IsNullOrWhiteSpace(newPasswordHash))
             {
@@ -57,6 +56,10 @@ namespace TableTab.AccountQuery
             }
 
             string query = $"UPDATE dbo.Users SET {setClause} WHERE id = @Id;";
+
+            Console.WriteLine($"[DEBUG] Attempting update for user ID={id}");
+            Console.WriteLine($"[DEBUG] Query: {query}");
+            Console.WriteLine($"[DEBUG] Parameters: name={name}, email={email}, role={role}, passwordChanged={(newPasswordHash != null)}");
 
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -66,17 +69,34 @@ namespace TableTab.AccountQuery
                     command.Parameters.AddWithValue("@Name", name);
                     command.Parameters.AddWithValue("@Email", email);
                     command.Parameters.AddWithValue("@Type", role);
+
                     if (!string.IsNullOrWhiteSpace(newPasswordHash))
                     {
                         command.Parameters.AddWithValue("@PasswordHash", newPasswordHash);
                     }
 
-                    await connection.OpenAsync();
-                    int rowsAffected = await command.ExecuteNonQueryAsync();
-                    return rowsAffected > 0;
+                    try
+                    {
+                        await connection.OpenAsync();
+                        int rowsAffected = await command.ExecuteNonQueryAsync();
+                        Console.WriteLine($"[DEBUG] Rows affected: {rowsAffected}");
+
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("[WARNING] Update failed: no rows matched the given ID.");
+                        }
+
+                        return rowsAffected > 0;
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"[ERROR] Exception during UpdateAccountAsync: {ex.Message}");
+                        return false;
+                    }
                 }
             }
         }
+
 
         public async Task<bool> DeleteAccountAsync(int id)
         {
